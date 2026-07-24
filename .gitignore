@@ -1,1 +1,29 @@
+# Compiled SLEIGH output (build artifact; regenerate with support/sleigh)
 *.sla
+*.sla.xml
+
+# Ghidra project / analysis output
+*.rep/
+*.gpr
+*.lock
+*.ghidra/
+ghidra_*/
+.ghidra/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editor / OS cruft
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Scratch
+*.log
