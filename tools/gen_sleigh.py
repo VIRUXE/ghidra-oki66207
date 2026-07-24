@@ -12,8 +12,10 @@ Encoding model (from opcode.pl):
     ADD in word mode, 2-byte ADDB in byte mode), so DD is a tracked context var.
         dd '1': match only when DD==1   '0': only when DD==0
         dd 'S': set DD=1 after          'R': set DD=0 after     'U': unaffected
-Only control-flow instructions get p-code (for correct xrefs / function graph);
-data ops decode with display + length only (empty semantics).
+Data, arithmetic, logic, compare, shift and bit instructions get p-code with
+ZF/CF flag effects so the Ghidra decompiler produces readable C. Flag behaviour
+and the JC condition codes come from the MSM66201 instruction manual (Chapter 3),
+NOT from the transpiler (whose carry polarity is inverted).
 """
 import re, sys, collections
 
@@ -63,28 +65,236 @@ for ln in open(OPFILE).read().splitlines():
 sys.stderr.write("expanded records: %d\n" % len(records))
 
 # ---------------------------------------------------------------------------
-def cond_flag(mnem):
-    return {
-        "JEQ": "ZF", "JNE": "ZF == 0",
-        "JLT": "NF", "JGE": "NF == 0",
-        "JGT": "GTF", "JLE": "GTF == 0",
-        "JBS": "BTF", "JBR": "BTF == 0",
-        "JRNZ": "RNZF",
-    }.get(mnem, "CF")
+# JC condition codes, from MSM66201 manual Table 3-35 (CF is BORROW on sub/cmp):
+#   EQ:Z=1  NE:Z=0  LT:C=1  GE:C=0  LE:Z=1|C=1  GT:Z=0&C=0
+COND = {
+    "JEQ": "(ZF != 0)", "JNE": "(ZF == 0)",
+    "JLT": "(CF != 0)", "JGE": "(CF == 0)",
+    "JGT": "((ZF == 0) & (CF == 0))", "JLE": "((ZF != 0) | (CF != 0))",
+}
 
-REG_INDIRECT = {"DP": "DP", "X1": "X1", "X2": "X2", "USP": "USP",
-                "SSP": "SSP", "LRB": "LRB"}
+REG_INDIRECT = {"DP", "X1", "X2", "USP", "SSP", "LRB"}
 
-def indirect_body(rest, call):
+def indirect_ea(rest):
+    """Effective-address varnode for a J/CAL indirect target, or None."""
     inner = rest.strip()
     m = re.match(r"^\[([A-Za-z0-9]+)\]$", inner)
+    if m and (m.group(1) in REG_INDIRECT or re.match(r"^er[0-3]$", m.group(1))):
+        return m.group(1)
+    return None
+
+def indirect_body(rest, call):
     kw = "call" if call else "goto"
-    if m and m.group(1) in REG_INDIRECT:
-        return "%s [%s];" % (kw, REG_INDIRECT[m.group(1)])
-    if m and re.match(r"^er[0-3]$", m.group(1)):
-        return "%s [%s];" % (kw, m.group(1))
-    # complex indirect (through memory) -> generic indirect
-    return "local t:2 = 0:2; %s [t];" % kw
+    ea = indirect_ea(rest)
+    if ea:
+        return "%s [%s];" % (kw, ea)
+    return "local t:2 = 0:2; %s [t];" % kw  # complex double-indirect
+
+BITOPS = {"SB", "RB", "MB", "MBR", "TBR", "JBS", "JBR"}
+WORDREG = {"A", "X1", "X2", "DP", "USP", "SSP", "LRB", "PSW"}
+
+def width_of(mnem):
+    if mnem in BITOPS:
+        return 1
+    if mnem == "SUB":
+        return 2
+    return 1 if mnem.endswith("B") else 2
+
+def base_op(mnem):
+    if mnem == "SUB" or mnem in BITOPS:
+        return mnem
+    if len(mnem) > 1 and mnem.endswith("B"):
+        return mnem[:-1]
+    return mnem
+
+def fld_read(f, width):
+    if f[0] == "W":
+        return f
+    if f[0] == "S":
+        return "sext(%s:2)" % f if width == 2 else f
+    return "zext(%s:2)" % f if width == 2 else f
+
+def piece_expr(piece, pull, width, eas):
+    """Return dict(read, lhs, mem, bit) for one operand piece; append EA locals."""
+    piece = piece.strip()
+    bit = None
+    m = re.match(r"^(.*)\.([0-7])$", piece)
+    if m:
+        piece, bit = m.group(1).strip(), int(m.group(2))
+    if piece == "C":
+        return dict(read="CF", lhs="CF", mem=False, bit=bit)
+    if re.match(r"^(er[0-3]|r[0-7]|PSWH|PSWL)$", piece) or piece in WORDREG:
+        reg = piece
+        if width == 1 and reg == "A":
+            reg = "AL"
+        if width == 1 and reg == "PSW":
+            reg = "PSWL"
+        return dict(read=reg, lhs=reg, mem=False, bit=bit)
+    if piece.startswith("#"):
+        return dict(read=fld_read(pull(), width), lhs=None, mem=False, bit=bit)
+    ea = None
+    m = re.match(r"^\[(DP|X1|X2|USP|SSP|LRB|er[0-3])\]$", piece)
+    if m:
+        ea = m.group(1)
+    if ea is None:
+        m = re.match(r"^N'?16\[(X1|X2|DP|USP)\]$", piece)
+        if m:
+            ea = "(%s + %s)" % (pull(), m.group(1))
+    if ea is None and re.match(r"^off N'?8$", piece):
+        ea = "(((LRB >> 5) << 8) | zext(%s:2))" % pull()
+    if ea is None and re.match(r"^S8\[USP\]$", piece):
+        ea = "(USP + sext(%s:2))" % pull()
+    if ea is None and re.match(r"^N'?8$", piece):
+        ea = "zext(%s:2)" % pull()
+    if ea is None:
+        return None  # unhandled (e.g. double-indirect) -> caller emits no semantics
+    n = len(eas)
+    eas.append("local ea%d:2 = %s;" % (n, ea))
+    acc = "*:%d ea%d" % (width, n)
+    return dict(read=acc, lhs=acc, mem=True, bit=bit)
+
+def data_semantics(mnem, rest, opsyms):
+    width = width_of(mnem)
+    base = base_op(mnem)
+    fields = iter([nm for (k, nm) in opsyms if k in ("imm16", "n8", "s8")])
+    def pull():
+        return next(fields)
+    eas = []
+    pieces = [p for p in (x.strip() for x in rest.split(",")) if p] if rest else []
+    try:
+        parsed = [piece_expr(p, pull, width, eas) for p in pieces]
+    except StopIteration:
+        return ""
+    if any(p is None for p in parsed):
+        return ""  # some addressing mode we don't model -> decode only
+    hb = width * 8 - 1
+    full = (1 << (width * 8)) - 1
+    cin = "CF" if width == 1 else "zext(CF)"   # carry-in sized to op width
+    S = eas[:]  # statement list starts with EA setups
+
+    def two():
+        return len(parsed) == 2
+
+    if base in ("MOV", "L", "LC") and two():
+        S.append("%s = %s;" % (parsed[0]["lhs"], parsed[1]["read"]))
+    elif base == "ST" and two():
+        S.append("%s = %s;" % (parsed[1]["lhs"], parsed[0]["read"]))
+    elif base == "ADD" and two():
+        d, s = parsed
+        S += ["local _r:%d = %s + %s;" % (width, d["read"], s["read"]),
+              "CF = carry(%s, %s);" % (d["read"], s["read"]),
+              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+    elif base == "ADC" and two():
+        d, s = parsed
+        S += ["local _ci:%d = %s;" % (width, cin),
+              "local _t:%d = %s + %s;" % (width, d["read"], s["read"]),
+              "local _r:%d = _t + _ci;" % width,
+              "CF = carry(%s, %s) | carry(_t, _ci);" % (d["read"], s["read"]),
+              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+    elif base == "SUB" and two():
+        # CF = borrow: C=1 when dest < src (per manual: JC LT tests C=1)
+        d, s = parsed
+        S += ["local _r:%d = %s - %s;" % (width, d["read"], s["read"]),
+              "CF = (%s < %s);" % (d["read"], s["read"]),
+              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+    elif base == "SBC" and two():
+        d, s = parsed
+        S += ["local _bin:%d = %s;" % (width, cin),
+              "local _r:%d = %s - %s - _bin;" % (width, d["read"], s["read"]),
+              "CF = (%s < %s) | ((%s == %s) & (CF != 0));" %
+              (d["read"], s["read"], d["read"], s["read"]),
+              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+    elif base in ("AND", "OR", "XOR") and two():
+        op = {"AND": "&", "OR": "|", "XOR": "^"}[base]
+        d, s = parsed
+        S += ["local _r:%d = %s %s %s;" % (width, d["read"], op, s["read"]),
+              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+    elif base in ("CMP", "CMPC") and two():
+        # first - second; CF = borrow (C=1 when a < b), ZF = (a == b)
+        a, b = parsed
+        S += ["CF = (%s < %s);" % (a["read"], b["read"]),
+              "ZF = (%s == %s);" % (a["read"], b["read"])]
+    elif base in ("INC", "DEC") and len(parsed) == 1:
+        o = parsed[0]
+        op = "+" if base == "INC" else "-"
+        S += ["local _r:%d = %s %s 1;" % (width, o["read"], op),
+              "%s = _r;" % o["lhs"], "ZF = (_r == 0);"]
+    elif base == "CLR" and len(parsed) == 1:
+        S += ["%s = 0;" % parsed[0]["lhs"], "ZF = 1;"]
+    elif base in ("ROL", "ROR", "SLL", "SRL", "SRA") and len(parsed) == 1:
+        o = parsed[0]
+        if base == "ROL":
+            S += ["local _ci:%d = %s;" % (width, cin),
+                  "local _c:1 = ((%s >> %d) & 1) != 0;" % (o["read"], hb),
+                  "local _r:%d = (%s << 1) | _ci;" % (width, o["read"]),
+                  "CF = _c;"]
+        elif base == "ROR":
+            S += ["local _ci:%d = %s << %d;" % (width, cin, hb),
+                  "local _c:1 = (%s & 1) != 0;" % o["read"],
+                  "local _r:%d = (%s >> 1) | _ci;" % (width, o["read"]),
+                  "CF = _c;"]
+        elif base == "SLL":
+            S += ["CF = ((%s >> %d) & 1) != 0;" % (o["read"], hb),
+                  "local _r:%d = %s << 1;" % (width, o["read"])]
+        elif base == "SRA":  # arithmetic (sign-preserving) right shift
+            S += ["CF = (%s & 1) != 0;" % o["read"],
+                  "local _r:%d = %s s>> 1;" % (width, o["read"])]
+        else:  # SRL logical right shift
+            S += ["CF = (%s & 1) != 0;" % o["read"],
+                  "local _r:%d = %s >> 1;" % (width, o["read"])]
+        S += ["%s = _r;" % o["lhs"], "ZF = (_r == 0);"]
+    elif base == "SWAP":
+        S += ["local _t:1 = AL;", "AL = AH;", "AH = _t;"]
+    elif base in ("XCHG", "XNBL") and two() and base == "XCHG":
+        a, b = parsed
+        S += ["local _t:%d = %s;" % (width, a["read"]),
+              "%s = %s;" % (a["lhs"], b["read"]), "%s = _t;" % b["lhs"]]
+    elif base == "SB" and len(parsed) == 1 and parsed[0]["bit"] is not None:
+        # ZF <- (old bit == 0), then set the bit
+        o = parsed[0]
+        S += ["ZF = ((%s >> %d) & 1) == 0;" % (o["read"], o["bit"]),
+              "%s = %s | 0x%x;" % (o["lhs"], o["read"], 1 << o["bit"])]
+    elif base == "RB" and len(parsed) == 1 and parsed[0]["bit"] is not None:
+        o = parsed[0]
+        S += ["ZF = ((%s >> %d) & 1) == 0;" % (o["read"], o["bit"]),
+              "%s = %s & 0x%x;" % (o["lhs"], o["read"], full ^ (1 << o["bit"]))]
+    elif base in ("MB", "MBR") and two():
+        d, s = parsed
+        if d["read"] == "CF" and s["bit"] is not None:
+            S.append("CF = ((%s >> %d) & 1) != 0;" % (s["read"], s["bit"]))
+        elif s["read"] == "CF" and d["bit"] is not None:
+            S.append("%s = (%s & 0x%x) | (CF << %d);" %
+                     (d["lhs"], d["read"], full ^ (1 << d["bit"]), d["bit"]))
+    elif base == "RC":
+        S.append("CF = 0;")
+    elif base == "SC":
+        S.append("CF = 1;")
+    elif base in ("PUSHS", "PUSHU") and len(parsed) == 1:
+        sp = "SSP" if base == "PUSHS" else "USP"
+        S += ["%s = %s - 2;" % (sp, sp), "*:2 %s = %s;" % (sp, parsed[0]["read"])]
+    elif base in ("POPS", "POPU") and len(parsed) == 1:
+        sp = "SSP" if base == "POPS" else "USP"
+        S += ["%s = *:2 %s;" % (parsed[0]["lhs"], sp), "%s = %s + 2;" % (sp, sp)]
+    else:
+        return ""  # DAA/DAS/MUL/DIV/EXTND/TBR/... : decode only
+    return " ".join(S)
+
+def bit_branch_body(mnem, rest, opsyms):
+    """JBS/JBR off.n, rel8 -> conditional branch on a memory/register bit."""
+    fields = iter([nm for (k, nm) in opsyms if k in ("imm16", "n8", "s8")])
+    def pull():
+        return next(fields)
+    eas = []
+    pieces = [p.strip() for p in rest.split(",")]
+    try:
+        o = piece_expr(pieces[0], pull, 1, eas)
+    except StopIteration:
+        return ""
+    if o is None or o["bit"] is None:
+        return ""
+    test = "((%s >> %d) & 1)" % (o["read"], o["bit"])
+    cmp = "!= 0" if mnem == "JBS" else "== 0"
+    return " ".join(eas + ["if (%s %s) goto rel8;" % (test, cmp)])
 
 OPERAND_RE = re.compile(r"off N'8|off N8|#N16|#N8|N'16|N16|N'8|N8|S8|rel8|addr16")
 
@@ -159,28 +369,41 @@ for instr, dd, cond, opc in records:
 
     body = ""
     kinds = [k for k, _ in opsyms]
-    if cond == 'J':
+    if cond == 'J':                       # unconditional jump
         body = "goto rel8;" if 'rel8' in kinds else "goto addr16;" if 'addr16' in kinds else "goto inst_next;"
-    elif cond == 'L':
+    elif cond == 'L':                     # call: push return on system stack, then call
         if 'rel8' in kinds:
-            body = "call rel8;"
+            tgt = "rel8"
         elif 'addr16' in kinds:
-            body = "call addr16;"
+            tgt = "addr16"
         else:
-            body = indirect_body(rest, call=True)
-    elif cond == 'C':
-        if 'rel8' in kinds:
-            body = "if (%s) goto rel8;" % cond_flag(mnem)
+            tgt = None
+        push = "SSP = SSP - 2; *:2 SSP = inst_next; "
+        if tgt:
+            body = push + "call %s;" % tgt
+        else:
+            ea = indirect_ea(rest)
+            body = push + ("call [%s];" % ea if ea else "local t:2 = 0:2; call [t];")
+    elif cond == 'C':                     # conditional / bit-test / loop branch
+        if mnem in COND:
+            body = "if (%s) goto rel8;" % COND[mnem]
+        elif mnem in ("JBS", "JBR"):
+            body = bit_branch_body(mnem, rest, opsyms)
+        elif mnem == "JRNZ":              # DPL <- DPL-1; if DPL != 0 goto
+            body = "DPL = DPL - 1; if (DPL != 0) goto rel8;"
     elif cond == 'I':
-        if mnem in ("RT", "RTI"):
-            body = "SSP = SSP + 2; local ra:2 = *:2 (SSP - 2); return [ra];"
+        if mnem in ("RT", "RTI"):         # pop return address from system stack
+            body = "local ra:2 = *:2 SSP; SSP = SSP + 2; return [ra];"
         elif mnem == "J":
             body = indirect_body(rest, call=False)
-    elif cond == 'V':
+    elif cond == 'V':                     # VCAL n: push return, call via vector table
         m = re.search(r"VCAL\s+(\d)", instr)
         if m:
             vaddr = 0x0028 + 2 * int(m.group(1))
-            body = "local p:2 = *:2 0x%04x:2; call [p];" % vaddr
+            body = ("SSP = SSP - 2; *:2 SSP = inst_next; "
+                    "local p:2 = *:2 0x%04x:2; call [p];" % vaddr)
+    else:                                 # cond 'N' : data / arithmetic / logic / bit
+        body = data_semantics(mnem, rest, opsyms)
 
     key = pattern
     if key in seen:
@@ -201,11 +424,14 @@ define space RAM      type=ram_space      size=2 wordsize=1 default;
 define space register type=register_space size=2;
 
 define register offset=0x00 size=2 [ A X1 X2 DP USP SSP LRB PSW PC ];
+# byte views overlapping the 16-bit registers (little-endian: low byte first)
+define register offset=0x00 size=1 [ AL AH ];
+define register offset=0x06 size=1 [ DPL DPH ];
+define register offset=0x0E size=1 [ PSWL PSWH ];
 define register offset=0x20 size=2 [ er0 er1 er2 er3 ];
 define register offset=0x30 size=1 [ r0 r1 r2 r3 r4 r5 r6 r7 ];
-define register offset=0x40 size=1 [ AL AH PSWL PSWH ];
-# condition-ish flags (not fully computed; present so control flow has edges)
-define register offset=0x50 size=1 [ ZF CF NF GTF BTF RNZF ];
+# PSW flags (per MSM66201 manual): ZF=zero, CF=carry/borrow, HC=half-carry
+define register offset=0x50 size=1 [ ZF CF HC ];
 
 define register offset=0x100 size=4 [ contextreg ];
 define context contextreg

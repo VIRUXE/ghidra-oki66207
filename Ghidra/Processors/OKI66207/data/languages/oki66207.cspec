@@ -3,7 +3,7 @@
   <global>
     <range space="RAM"/>
   </global>
-  <stackpointer register="USP" space="RAM"/>
+  <stackpointer register="SSP" space="RAM"/>
   <default_proto>
     <prototype name="__stdcall" extrapop="2" stackshift="2">
       <input>
@@ -17,7 +17,7 @@
         </pentry>
       </output>
       <unaffected>
-        <register name="USP"/>
+        <register name="SSP"/>
       </unaffected>
     </prototype>
   </default_proto>
