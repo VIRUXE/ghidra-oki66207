@@ -98,6 +98,7 @@ jobs:
       - name: Smoke-test decode, DD tracking and call refs
         run: |
           set -eux
+          mkdir -p /tmp/proj          # analyzeHeadless requires an existing dir
           ~/ghidra/install/support/analyzeHeadless /tmp/proj smoke \
             -import /tmp/smoke.bin -processor "OKI:66207:LE:16:default" \
             -scriptPath tools/ci -postScript SmokeTest.java 2>&1 | tee /tmp/headless.log
