@@ -58,11 +58,15 @@ python3 tools/gen_sleigh.py src/66207.op \
   the `JC` condition codes are exact — importantly `CF` is **borrow** on
   subtract/compare (`JC LT` = `C=1`, `JC GE` = `C=0`), and `JRNZ` decrements the
   low byte `DPL`.
-- **Known limits** — `MUL/DIV/DAA/DAS/XNBL/EXTND` decode but have no p-code;
-  `rN`/`erN` are modeled as fixed registers (the LRB-banked register file is not
-  tracked), so byte ops on the accumulator can surface `extraout_AH` artifacts;
-  VCAL-driven DD changes aren't followed statically. Good enough for reading and
-  reasoning about the code, not a cycle-exact emulator.
+- **Multiply/divide/BCD** — `MUL/MULB` (`(er1,A)=A×er0`), `DIV/DIVB`
+  (`(er0,A)÷er2`, remainder in `er1`), `EXTND` (sign-extend `AL`→`A`) and
+  `DAA/DAS` (BCD adjust, using a computed half-carry `HC`) all emit p-code, so
+  the decompiler renders them as real `*` / `/` / `%` arithmetic.
+- **Known limits** — `XNBL` (nibble exchange) decodes but has no p-code; `rN`/`erN`
+  are modeled as fixed registers (the LRB-banked register file is not tracked), so
+  byte ops on the accumulator can surface `extraout_AH` artifacts; VCAL-driven DD
+  changes aren't followed statically. Good enough for reading and reasoning about
+  the code, not a cycle-exact emulator.
 
 ## Validation
 

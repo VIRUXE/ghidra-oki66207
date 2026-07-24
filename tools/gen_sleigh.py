@@ -182,28 +182,36 @@ def data_semantics(mnem, rest, opsyms):
     elif base == "ADD" and two():
         d, s = parsed
         S += ["local _r:%d = %s + %s;" % (width, d["read"], s["read"]),
-              "CF = carry(%s, %s);" % (d["read"], s["read"]),
-              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+              "CF = carry(%s, %s);" % (d["read"], s["read"])]
+        if width == 1:
+            S.append("HC = ((%s & 0xf) + (%s & 0xf)) > 0xf;" % (d["read"], s["read"]))
+        S += ["%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
     elif base == "ADC" and two():
         d, s = parsed
         S += ["local _ci:%d = %s;" % (width, cin),
               "local _t:%d = %s + %s;" % (width, d["read"], s["read"]),
               "local _r:%d = _t + _ci;" % width,
-              "CF = carry(%s, %s) | carry(_t, _ci);" % (d["read"], s["read"]),
-              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+              "CF = carry(%s, %s) | carry(_t, _ci);" % (d["read"], s["read"])]
+        if width == 1:
+            S.append("HC = ((%s & 0xf) + (%s & 0xf) + %s) > 0xf;" % (d["read"], s["read"], cin))
+        S += ["%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
     elif base == "SUB" and two():
         # CF = borrow: C=1 when dest < src (per manual: JC LT tests C=1)
         d, s = parsed
         S += ["local _r:%d = %s - %s;" % (width, d["read"], s["read"]),
-              "CF = (%s < %s);" % (d["read"], s["read"]),
-              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+              "CF = (%s < %s);" % (d["read"], s["read"])]
+        if width == 1:
+            S.append("HC = (%s & 0xf) < (%s & 0xf);" % (d["read"], s["read"]))
+        S += ["%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
     elif base == "SBC" and two():
         d, s = parsed
         S += ["local _bin:%d = %s;" % (width, cin),
               "local _r:%d = %s - %s - _bin;" % (width, d["read"], s["read"]),
               "CF = (%s < %s) | ((%s == %s) & (CF != 0));" %
-              (d["read"], s["read"], d["read"], s["read"]),
-              "%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
+              (d["read"], s["read"], d["read"], s["read"])]
+        if width == 1:
+            S.append("HC = (%s & 0xf) < (%s & 0xf) + %s;" % (d["read"], s["read"], cin))
+        S += ["%s = _r;" % d["lhs"], "ZF = (_r == 0);"]
     elif base in ("AND", "OR", "XOR") and two():
         op = {"AND": "&", "OR": "|", "XOR": "^"}[base]
         d, s = parsed
@@ -265,6 +273,36 @@ def data_semantics(mnem, rest, opsyms):
         elif s["read"] == "CF" and d["bit"] is not None:
             S.append("%s = (%s & 0x%x) | (CF << %d);" %
                      (d["lhs"], d["read"], full ^ (1 << d["bit"]), d["bit"]))
+    elif base == "MUL":
+        if width == 2:                       # MUL: (er1,A) <- A * er0
+            S += ["local _a:4 = zext(A); local _b:4 = zext(er0);",
+                  "local _p:4 = _a * _b;",
+                  "A = _p(0); er1 = _p(2);", "ZF = (_p == 0);"]
+        else:                                # MULB: A <- AL * r0
+            S += ["local _a:2 = zext(AL); local _b:2 = zext(r0);",
+                  "A = _a * _b;", "ZF = (A == 0);"]
+    elif base == "DIV":
+        if width == 2:                       # DIV: (er0,A)<-(er0,A)/er2 ; er1<-MOD
+            S += ["local _dd:4 = (zext(er0) << 0x10) | zext(A);",
+                  "local _dv:4 = zext(er2);",
+                  "local _q:4 = _dd / _dv; local _rm:4 = _dd % _dv;",
+                  "er0 = _q(2); A = _q(0); er1 = _rm(0);", "ZF = (_q == 0);"]
+        else:                                # DIVB: A<-A/r0 ; r1<-A MOD r0
+            S += ["local _dv:2 = zext(r0);",
+                  "local _q:2 = A / _dv; local _rm:2 = A % _dv;",
+                  "A = _q; r1 = _rm(0);", "ZF = (_q == 0);"]
+    elif base == "EXTND":                    # A[15:8] <- sign(AL); DD<-1 (via ctxset)
+        S.append("A = sext(AL);")
+    elif base in ("DAA", "DAS"):             # BCD adjust of AL using HC/CF (manual 3-30)
+        sgn = "+" if base == "DAA" else "-"
+        S += ["local _hi:1 = ((AL >> 4) >= 10) | (CF != 0);",
+              "local _lo:1 = ((AL & 0xf) >= 10) | (HC != 0);",
+              "local _adj:1 = 0;",
+              "if (_lo == 0) goto <da_hi>;", "_adj = 6;",
+              "<da_hi>",
+              "if (_hi == 0) goto <da_do>;", "_adj = _adj + 0x60; CF = 1;",
+              "<da_do>",
+              "AL = AL %s _adj;" % sgn, "HC = 0;"]
     elif base == "RC":
         S.append("CF = 0;")
     elif base == "SC":

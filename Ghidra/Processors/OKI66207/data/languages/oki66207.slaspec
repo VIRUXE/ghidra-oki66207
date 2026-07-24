@@ -99,71 +99,71 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :ADC_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0x90 ; W3 { local ea0:2 = (USP + sext(S1:2)); local _ci:2 = zext(CF); local _t:2 = *:2 ea0 + W3; local _r:2 = _t + _ci; CF = carry(*:2 ea0, W3) | carry(_t, _ci); *:2 ea0 = _r; ZF = (_r == 0); }
 :ADC_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0x90 ; W3 { local ea0:2 = (W1 + X1); local _ci:2 = zext(CF); local _t:2 = *:2 ea0 + W3; local _r:2 = _t + _ci; CF = carry(*:2 ea0, W3) | carry(_t, _ci); *:2 ea0 = _r; ZF = (_r == 0); }
 :ADC_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0x90 ; W3 { local ea0:2 = (W1 + X2); local _ci:2 = zext(CF); local _t:2 = *:2 ea0 + W3; local _r:2 = _t + _ci; CF = carry(*:2 ea0, W3) | carry(_t, _ci); *:2 ea0 = _r; ZF = (_r == 0); }
-:ADCB_A_imm L1 is DD=0 & L0=0x96 ; L1 { local _ci:1 = CF; local _t:1 = AL + L1; local _r:1 = _t + _ci; CF = carry(AL, L1) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r0 is DD=0 & L0=0x18 { local _ci:1 = CF; local _t:1 = AL + r0; local _r:1 = _t + _ci; CF = carry(AL, r0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r1 is DD=0 & L0=0x19 { local _ci:1 = CF; local _t:1 = AL + r1; local _r:1 = _t + _ci; CF = carry(AL, r1) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r2 is DD=0 & L0=0x1A { local _ci:1 = CF; local _t:1 = AL + r2; local _r:1 = _t + _ci; CF = carry(AL, r2) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r3 is DD=0 & L0=0x1B { local _ci:1 = CF; local _t:1 = AL + r3; local _r:1 = _t + _ci; CF = carry(AL, r3) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r4 is DD=0 & L0=0x1C { local _ci:1 = CF; local _t:1 = AL + r4; local _r:1 = _t + _ci; CF = carry(AL, r4) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r5 is DD=0 & L0=0x1D { local _ci:1 = CF; local _t:1 = AL + r5; local _r:1 = _t + _ci; CF = carry(AL, r5) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r6 is DD=0 & L0=0x1E { local _ci:1 = CF; local _t:1 = AL + r6; local _r:1 = _t + _ci; CF = carry(AL, r6) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_r7 is DD=0 & L0=0x1F { local _ci:1 = CF; local _t:1 = AL + r7; local _r:1 = _t + _ci; CF = carry(AL, r7) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x92 { local _ci:1 = CF; local _t:1 = AL + PSWH; local _r:1 = _t + _ci; CF = carry(AL, PSWH) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x92 { local _ci:1 = CF; local _t:1 = AL + PSWL; local _r:1 = _t + _ci; CF = carry(AL, PSWL) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_off L1 is DD=0 & L0=0x97 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x92 { local ea0:2 = zext(L1:2); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_DP is DD=0 & L0=0xC2 ; L1=0x97 { local ea0:2 = DP; local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x92 { local ea0:2 = (USP + sext(S1:2)); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x92 { local ea0:2 = (W1 + X1); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x92 { local ea0:2 = (W1 + X2); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); AL = _r; ZF = (_r == 0); }
-:ADCB_r0_A is L0=0x20 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r0 + AL; local _r:1 = _t + _ci; CF = carry(r0, AL) | carry(_t, _ci); r0 = _r; ZF = (_r == 0); }
-:ADCB_r1_A is L0=0x21 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r1 + AL; local _r:1 = _t + _ci; CF = carry(r1, AL) | carry(_t, _ci); r1 = _r; ZF = (_r == 0); }
-:ADCB_r2_A is L0=0x22 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r2 + AL; local _r:1 = _t + _ci; CF = carry(r2, AL) | carry(_t, _ci); r2 = _r; ZF = (_r == 0); }
-:ADCB_r3_A is L0=0x23 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r3 + AL; local _r:1 = _t + _ci; CF = carry(r3, AL) | carry(_t, _ci); r3 = _r; ZF = (_r == 0); }
-:ADCB_r4_A is L0=0x24 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r4 + AL; local _r:1 = _t + _ci; CF = carry(r4, AL) | carry(_t, _ci); r4 = _r; ZF = (_r == 0); }
-:ADCB_r5_A is L0=0x25 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r5 + AL; local _r:1 = _t + _ci; CF = carry(r5, AL) | carry(_t, _ci); r5 = _r; ZF = (_r == 0); }
-:ADCB_r6_A is L0=0x26 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r6 + AL; local _r:1 = _t + _ci; CF = carry(r6, AL) | carry(_t, _ci); r6 = _r; ZF = (_r == 0); }
-:ADCB_r7_A is L0=0x27 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r7 + AL; local _r:1 = _t + _ci; CF = carry(r7, AL) | carry(_t, _ci); r7 = _r; ZF = (_r == 0); }
-:ADCB_PSWH_A is L0=0xA2 ; L1=0x91 { local _ci:1 = CF; local _t:1 = PSWH + AL; local _r:1 = _t + _ci; CF = carry(PSWH, AL) | carry(_t, _ci); PSWH = _r; ZF = (_r == 0); }
-:ADCB_PSWL_A is L0=0xA3 ; L1=0x91 { local _ci:1 = CF; local _t:1 = PSWL + AL; local _r:1 = _t + _ci; CF = carry(PSWL, AL) | carry(_t, _ci); PSWL = _r; ZF = (_r == 0); }
-:ADCB_off_A L1 is L0=0xC4 ; L1 ; L2=0x91 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x91 { local ea0:2 = zext(L1:2); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_DP_A is L0=0xC2 ; L1=0x91 { local ea0:2 = DP; local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x91 { local ea0:2 = (USP + sext(S1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x91 { local ea0:2 = (W1 + X1); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x91 { local ea0:2 = (W1 + X2); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_r0_off L2 is L0=0x20 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r0 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r0, *:1 ea0) | carry(_t, _ci); r0 = _r; ZF = (_r == 0); }
-:ADCB_r1_off L2 is L0=0x21 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r1 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r1, *:1 ea0) | carry(_t, _ci); r1 = _r; ZF = (_r == 0); }
-:ADCB_r2_off L2 is L0=0x22 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r2 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r2, *:1 ea0) | carry(_t, _ci); r2 = _r; ZF = (_r == 0); }
-:ADCB_r3_off L2 is L0=0x23 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r3 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r3, *:1 ea0) | carry(_t, _ci); r3 = _r; ZF = (_r == 0); }
-:ADCB_r4_off L2 is L0=0x24 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r4 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r4, *:1 ea0) | carry(_t, _ci); r4 = _r; ZF = (_r == 0); }
-:ADCB_r5_off L2 is L0=0x25 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r5 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r5, *:1 ea0) | carry(_t, _ci); r5 = _r; ZF = (_r == 0); }
-:ADCB_r6_off L2 is L0=0x26 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r6 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r6, *:1 ea0) | carry(_t, _ci); r6 = _r; ZF = (_r == 0); }
-:ADCB_r7_off L2 is L0=0x27 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r7 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r7, *:1 ea0) | carry(_t, _ci); r7 = _r; ZF = (_r == 0); }
-:ADCB_PSWH_off L2 is L0=0xA2 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = PSWH + *:1 ea0; local _r:1 = _t + _ci; CF = carry(PSWH, *:1 ea0) | carry(_t, _ci); PSWH = _r; ZF = (_r == 0); }
-:ADCB_PSWL_off L2 is L0=0xA3 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = PSWL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(PSWL, *:1 ea0) | carry(_t, _ci); PSWL = _r; ZF = (_r == 0); }
-:ADCB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x93 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0x93 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_DP_off L2 is L0=0xC2 ; L1=0x93 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0x93 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0x93 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0x93 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_r0_imm L2 is L0=0x20 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r0 + L2; local _r:1 = _t + _ci; CF = carry(r0, L2) | carry(_t, _ci); r0 = _r; ZF = (_r == 0); }
-:ADCB_r1_imm L2 is L0=0x21 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r1 + L2; local _r:1 = _t + _ci; CF = carry(r1, L2) | carry(_t, _ci); r1 = _r; ZF = (_r == 0); }
-:ADCB_r2_imm L2 is L0=0x22 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r2 + L2; local _r:1 = _t + _ci; CF = carry(r2, L2) | carry(_t, _ci); r2 = _r; ZF = (_r == 0); }
-:ADCB_r3_imm L2 is L0=0x23 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r3 + L2; local _r:1 = _t + _ci; CF = carry(r3, L2) | carry(_t, _ci); r3 = _r; ZF = (_r == 0); }
-:ADCB_r4_imm L2 is L0=0x24 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r4 + L2; local _r:1 = _t + _ci; CF = carry(r4, L2) | carry(_t, _ci); r4 = _r; ZF = (_r == 0); }
-:ADCB_r5_imm L2 is L0=0x25 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r5 + L2; local _r:1 = _t + _ci; CF = carry(r5, L2) | carry(_t, _ci); r5 = _r; ZF = (_r == 0); }
-:ADCB_r6_imm L2 is L0=0x26 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r6 + L2; local _r:1 = _t + _ci; CF = carry(r6, L2) | carry(_t, _ci); r6 = _r; ZF = (_r == 0); }
-:ADCB_r7_imm L2 is L0=0x27 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r7 + L2; local _r:1 = _t + _ci; CF = carry(r7, L2) | carry(_t, _ci); r7 = _r; ZF = (_r == 0); }
-:ADCB_PSWH_imm L2 is L0=0xA2 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = PSWH + L2; local _r:1 = _t + _ci; CF = carry(PSWH, L2) | carry(_t, _ci); PSWH = _r; ZF = (_r == 0); }
-:ADCB_PSWL_imm L2 is L0=0xA3 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = PSWL + L2; local _r:1 = _t + _ci; CF = carry(PSWL, L2) | carry(_t, _ci); PSWL = _r; ZF = (_r == 0); }
-:ADCB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x90 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x90 ; L3 { local ea0:2 = zext(L1:2); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_DP_imm L2 is L0=0xC2 ; L1=0x90 ; L2 { local ea0:2 = DP; local _ci:1 = CF; local _t:1 = *:1 ea0 + L2; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L2) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x90 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x90 ; L3 { local ea0:2 = (W1 + X1); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADCB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x90 ; L3 { local ea0:2 = (W1 + X2); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_A_imm L1 is DD=0 & L0=0x96 ; L1 { local _ci:1 = CF; local _t:1 = AL + L1; local _r:1 = _t + _ci; CF = carry(AL, L1) | carry(_t, _ci); HC = ((AL & 0xf) + (L1 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r0 is DD=0 & L0=0x18 { local _ci:1 = CF; local _t:1 = AL + r0; local _r:1 = _t + _ci; CF = carry(AL, r0) | carry(_t, _ci); HC = ((AL & 0xf) + (r0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r1 is DD=0 & L0=0x19 { local _ci:1 = CF; local _t:1 = AL + r1; local _r:1 = _t + _ci; CF = carry(AL, r1) | carry(_t, _ci); HC = ((AL & 0xf) + (r1 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r2 is DD=0 & L0=0x1A { local _ci:1 = CF; local _t:1 = AL + r2; local _r:1 = _t + _ci; CF = carry(AL, r2) | carry(_t, _ci); HC = ((AL & 0xf) + (r2 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r3 is DD=0 & L0=0x1B { local _ci:1 = CF; local _t:1 = AL + r3; local _r:1 = _t + _ci; CF = carry(AL, r3) | carry(_t, _ci); HC = ((AL & 0xf) + (r3 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r4 is DD=0 & L0=0x1C { local _ci:1 = CF; local _t:1 = AL + r4; local _r:1 = _t + _ci; CF = carry(AL, r4) | carry(_t, _ci); HC = ((AL & 0xf) + (r4 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r5 is DD=0 & L0=0x1D { local _ci:1 = CF; local _t:1 = AL + r5; local _r:1 = _t + _ci; CF = carry(AL, r5) | carry(_t, _ci); HC = ((AL & 0xf) + (r5 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r6 is DD=0 & L0=0x1E { local _ci:1 = CF; local _t:1 = AL + r6; local _r:1 = _t + _ci; CF = carry(AL, r6) | carry(_t, _ci); HC = ((AL & 0xf) + (r6 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_r7 is DD=0 & L0=0x1F { local _ci:1 = CF; local _t:1 = AL + r7; local _r:1 = _t + _ci; CF = carry(AL, r7) | carry(_t, _ci); HC = ((AL & 0xf) + (r7 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x92 { local _ci:1 = CF; local _t:1 = AL + PSWH; local _r:1 = _t + _ci; CF = carry(AL, PSWH) | carry(_t, _ci); HC = ((AL & 0xf) + (PSWH & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x92 { local _ci:1 = CF; local _t:1 = AL + PSWL; local _r:1 = _t + _ci; CF = carry(AL, PSWL) | carry(_t, _ci); HC = ((AL & 0xf) + (PSWL & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_off L1 is DD=0 & L0=0x97 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); HC = ((AL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x92 { local ea0:2 = zext(L1:2); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); HC = ((AL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_DP is DD=0 & L0=0xC2 ; L1=0x97 { local ea0:2 = DP; local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); HC = ((AL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x92 { local ea0:2 = (USP + sext(S1:2)); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); HC = ((AL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x92 { local ea0:2 = (W1 + X1); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); HC = ((AL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x92 { local ea0:2 = (W1 + X2); local _ci:1 = CF; local _t:1 = AL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(AL, *:1 ea0) | carry(_t, _ci); HC = ((AL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADCB_r0_A is L0=0x20 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r0 + AL; local _r:1 = _t + _ci; CF = carry(r0, AL) | carry(_t, _ci); HC = ((r0 & 0xf) + (AL & 0xf) + CF) > 0xf; r0 = _r; ZF = (_r == 0); }
+:ADCB_r1_A is L0=0x21 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r1 + AL; local _r:1 = _t + _ci; CF = carry(r1, AL) | carry(_t, _ci); HC = ((r1 & 0xf) + (AL & 0xf) + CF) > 0xf; r1 = _r; ZF = (_r == 0); }
+:ADCB_r2_A is L0=0x22 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r2 + AL; local _r:1 = _t + _ci; CF = carry(r2, AL) | carry(_t, _ci); HC = ((r2 & 0xf) + (AL & 0xf) + CF) > 0xf; r2 = _r; ZF = (_r == 0); }
+:ADCB_r3_A is L0=0x23 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r3 + AL; local _r:1 = _t + _ci; CF = carry(r3, AL) | carry(_t, _ci); HC = ((r3 & 0xf) + (AL & 0xf) + CF) > 0xf; r3 = _r; ZF = (_r == 0); }
+:ADCB_r4_A is L0=0x24 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r4 + AL; local _r:1 = _t + _ci; CF = carry(r4, AL) | carry(_t, _ci); HC = ((r4 & 0xf) + (AL & 0xf) + CF) > 0xf; r4 = _r; ZF = (_r == 0); }
+:ADCB_r5_A is L0=0x25 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r5 + AL; local _r:1 = _t + _ci; CF = carry(r5, AL) | carry(_t, _ci); HC = ((r5 & 0xf) + (AL & 0xf) + CF) > 0xf; r5 = _r; ZF = (_r == 0); }
+:ADCB_r6_A is L0=0x26 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r6 + AL; local _r:1 = _t + _ci; CF = carry(r6, AL) | carry(_t, _ci); HC = ((r6 & 0xf) + (AL & 0xf) + CF) > 0xf; r6 = _r; ZF = (_r == 0); }
+:ADCB_r7_A is L0=0x27 ; L1=0x91 { local _ci:1 = CF; local _t:1 = r7 + AL; local _r:1 = _t + _ci; CF = carry(r7, AL) | carry(_t, _ci); HC = ((r7 & 0xf) + (AL & 0xf) + CF) > 0xf; r7 = _r; ZF = (_r == 0); }
+:ADCB_PSWH_A is L0=0xA2 ; L1=0x91 { local _ci:1 = CF; local _t:1 = PSWH + AL; local _r:1 = _t + _ci; CF = carry(PSWH, AL) | carry(_t, _ci); HC = ((PSWH & 0xf) + (AL & 0xf) + CF) > 0xf; PSWH = _r; ZF = (_r == 0); }
+:ADCB_PSWL_A is L0=0xA3 ; L1=0x91 { local _ci:1 = CF; local _t:1 = PSWL + AL; local _r:1 = _t + _ci; CF = carry(PSWL, AL) | carry(_t, _ci); HC = ((PSWL & 0xf) + (AL & 0xf) + CF) > 0xf; PSWL = _r; ZF = (_r == 0); }
+:ADCB_off_A L1 is L0=0xC4 ; L1 ; L2=0x91 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (AL & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x91 { local ea0:2 = zext(L1:2); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (AL & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_DP_A is L0=0xC2 ; L1=0x91 { local ea0:2 = DP; local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (AL & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x91 { local ea0:2 = (USP + sext(S1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (AL & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x91 { local ea0:2 = (W1 + X1); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (AL & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x91 { local ea0:2 = (W1 + X2); local _ci:1 = CF; local _t:1 = *:1 ea0 + AL; local _r:1 = _t + _ci; CF = carry(*:1 ea0, AL) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (AL & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_r0_off L2 is L0=0x20 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r0 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r0, *:1 ea0) | carry(_t, _ci); HC = ((r0 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r0 = _r; ZF = (_r == 0); }
+:ADCB_r1_off L2 is L0=0x21 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r1 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r1, *:1 ea0) | carry(_t, _ci); HC = ((r1 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r1 = _r; ZF = (_r == 0); }
+:ADCB_r2_off L2 is L0=0x22 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r2 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r2, *:1 ea0) | carry(_t, _ci); HC = ((r2 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r2 = _r; ZF = (_r == 0); }
+:ADCB_r3_off L2 is L0=0x23 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r3 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r3, *:1 ea0) | carry(_t, _ci); HC = ((r3 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r3 = _r; ZF = (_r == 0); }
+:ADCB_r4_off L2 is L0=0x24 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r4 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r4, *:1 ea0) | carry(_t, _ci); HC = ((r4 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r4 = _r; ZF = (_r == 0); }
+:ADCB_r5_off L2 is L0=0x25 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r5 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r5, *:1 ea0) | carry(_t, _ci); HC = ((r5 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r5 = _r; ZF = (_r == 0); }
+:ADCB_r6_off L2 is L0=0x26 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r6 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r6, *:1 ea0) | carry(_t, _ci); HC = ((r6 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r6 = _r; ZF = (_r == 0); }
+:ADCB_r7_off L2 is L0=0x27 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = r7 + *:1 ea0; local _r:1 = _t + _ci; CF = carry(r7, *:1 ea0) | carry(_t, _ci); HC = ((r7 & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; r7 = _r; ZF = (_r == 0); }
+:ADCB_PSWH_off L2 is L0=0xA2 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = PSWH + *:1 ea0; local _r:1 = _t + _ci; CF = carry(PSWH, *:1 ea0) | carry(_t, _ci); HC = ((PSWH & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; PSWH = _r; ZF = (_r == 0); }
+:ADCB_PSWL_off L2 is L0=0xA3 ; L1=0x93 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = PSWL + *:1 ea0; local _r:1 = _t + _ci; CF = carry(PSWL, *:1 ea0) | carry(_t, _ci); HC = ((PSWL & 0xf) + (*:1 ea0 & 0xf) + CF) > 0xf; PSWL = _r; ZF = (_r == 0); }
+:ADCB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x93 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0x93 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_DP_off L2 is L0=0xC2 ; L1=0x93 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0x93 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0x93 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0x93 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + *:1 ea1; local _r:1 = _t + _ci; CF = carry(*:1 ea0, *:1 ea1) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_r0_imm L2 is L0=0x20 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r0 + L2; local _r:1 = _t + _ci; CF = carry(r0, L2) | carry(_t, _ci); HC = ((r0 & 0xf) + (L2 & 0xf) + CF) > 0xf; r0 = _r; ZF = (_r == 0); }
+:ADCB_r1_imm L2 is L0=0x21 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r1 + L2; local _r:1 = _t + _ci; CF = carry(r1, L2) | carry(_t, _ci); HC = ((r1 & 0xf) + (L2 & 0xf) + CF) > 0xf; r1 = _r; ZF = (_r == 0); }
+:ADCB_r2_imm L2 is L0=0x22 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r2 + L2; local _r:1 = _t + _ci; CF = carry(r2, L2) | carry(_t, _ci); HC = ((r2 & 0xf) + (L2 & 0xf) + CF) > 0xf; r2 = _r; ZF = (_r == 0); }
+:ADCB_r3_imm L2 is L0=0x23 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r3 + L2; local _r:1 = _t + _ci; CF = carry(r3, L2) | carry(_t, _ci); HC = ((r3 & 0xf) + (L2 & 0xf) + CF) > 0xf; r3 = _r; ZF = (_r == 0); }
+:ADCB_r4_imm L2 is L0=0x24 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r4 + L2; local _r:1 = _t + _ci; CF = carry(r4, L2) | carry(_t, _ci); HC = ((r4 & 0xf) + (L2 & 0xf) + CF) > 0xf; r4 = _r; ZF = (_r == 0); }
+:ADCB_r5_imm L2 is L0=0x25 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r5 + L2; local _r:1 = _t + _ci; CF = carry(r5, L2) | carry(_t, _ci); HC = ((r5 & 0xf) + (L2 & 0xf) + CF) > 0xf; r5 = _r; ZF = (_r == 0); }
+:ADCB_r6_imm L2 is L0=0x26 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r6 + L2; local _r:1 = _t + _ci; CF = carry(r6, L2) | carry(_t, _ci); HC = ((r6 & 0xf) + (L2 & 0xf) + CF) > 0xf; r6 = _r; ZF = (_r == 0); }
+:ADCB_r7_imm L2 is L0=0x27 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = r7 + L2; local _r:1 = _t + _ci; CF = carry(r7, L2) | carry(_t, _ci); HC = ((r7 & 0xf) + (L2 & 0xf) + CF) > 0xf; r7 = _r; ZF = (_r == 0); }
+:ADCB_PSWH_imm L2 is L0=0xA2 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = PSWH + L2; local _r:1 = _t + _ci; CF = carry(PSWH, L2) | carry(_t, _ci); HC = ((PSWH & 0xf) + (L2 & 0xf) + CF) > 0xf; PSWH = _r; ZF = (_r == 0); }
+:ADCB_PSWL_imm L2 is L0=0xA3 ; L1=0x90 ; L2 { local _ci:1 = CF; local _t:1 = PSWL + L2; local _r:1 = _t + _ci; CF = carry(PSWL, L2) | carry(_t, _ci); HC = ((PSWL & 0xf) + (L2 & 0xf) + CF) > 0xf; PSWL = _r; ZF = (_r == 0); }
+:ADCB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x90 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x90 ; L3 { local ea0:2 = zext(L1:2); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_DP_imm L2 is L0=0xC2 ; L1=0x90 ; L2 { local ea0:2 = DP; local _ci:1 = CF; local _t:1 = *:1 ea0 + L2; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L2) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (L2 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x90 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x90 ; L3 { local ea0:2 = (W1 + X1); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADCB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x90 ; L3 { local ea0:2 = (W1 + X2); local _ci:1 = CF; local _t:1 = *:1 ea0 + L3; local _r:1 = _t + _ci; CF = carry(*:1 ea0, L3) | carry(_t, _ci); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf) + CF) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
 :ADD_A_imm W1 is DD=1 & L0=0x86 ; W1 { local _r:2 = A + W1; CF = carry(A, W1); A = _r; ZF = (_r == 0); }
 :ADD_A_er0 is DD=1 & L0=0x08 { local _r:2 = A + er0; CF = carry(A, er0); A = _r; ZF = (_r == 0); }
 :ADD_A_er1 is DD=1 & L0=0x09 { local _r:2 = A + er1; CF = carry(A, er1); A = _r; ZF = (_r == 0); }
@@ -228,71 +228,71 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :ADD_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0x80 ; W3 { local ea0:2 = (USP + sext(S1:2)); local _r:2 = *:2 ea0 + W3; CF = carry(*:2 ea0, W3); *:2 ea0 = _r; ZF = (_r == 0); }
 :ADD_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0x80 ; W3 { local ea0:2 = (W1 + X1); local _r:2 = *:2 ea0 + W3; CF = carry(*:2 ea0, W3); *:2 ea0 = _r; ZF = (_r == 0); }
 :ADD_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0x80 ; W3 { local ea0:2 = (W1 + X2); local _r:2 = *:2 ea0 + W3; CF = carry(*:2 ea0, W3); *:2 ea0 = _r; ZF = (_r == 0); }
-:ADDB_A_imm L1 is DD=0 & L0=0x86 ; L1 { local _r:1 = AL + L1; CF = carry(AL, L1); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r0 is DD=0 & L0=0x08 { local _r:1 = AL + r0; CF = carry(AL, r0); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r1 is DD=0 & L0=0x09 { local _r:1 = AL + r1; CF = carry(AL, r1); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r2 is DD=0 & L0=0x0A { local _r:1 = AL + r2; CF = carry(AL, r2); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r3 is DD=0 & L0=0x0B { local _r:1 = AL + r3; CF = carry(AL, r3); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r4 is DD=0 & L0=0x0C { local _r:1 = AL + r4; CF = carry(AL, r4); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r5 is DD=0 & L0=0x0D { local _r:1 = AL + r5; CF = carry(AL, r5); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r6 is DD=0 & L0=0x0E { local _r:1 = AL + r6; CF = carry(AL, r6); AL = _r; ZF = (_r == 0); }
-:ADDB_A_r7 is DD=0 & L0=0x0F { local _r:1 = AL + r7; CF = carry(AL, r7); AL = _r; ZF = (_r == 0); }
-:ADDB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x82 { local _r:1 = AL + PSWH; CF = carry(AL, PSWH); AL = _r; ZF = (_r == 0); }
-:ADDB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x82 { local _r:1 = AL + PSWL; CF = carry(AL, PSWL); AL = _r; ZF = (_r == 0); }
-:ADDB_A_off L1 is DD=0 & L0=0x87 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); AL = _r; ZF = (_r == 0); }
-:ADDB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x82 { local ea0:2 = zext(L1:2); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); AL = _r; ZF = (_r == 0); }
-:ADDB_A_DP is DD=0 & L0=0xC2 ; L1=0x82 { local ea0:2 = DP; local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); AL = _r; ZF = (_r == 0); }
-:ADDB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x82 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); AL = _r; ZF = (_r == 0); }
-:ADDB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x82 { local ea0:2 = (W1 + X1); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); AL = _r; ZF = (_r == 0); }
-:ADDB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x82 { local ea0:2 = (W1 + X2); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); AL = _r; ZF = (_r == 0); }
-:ADDB_r0_A is L0=0x20 ; L1=0x81 { local _r:1 = r0 + AL; CF = carry(r0, AL); r0 = _r; ZF = (_r == 0); }
-:ADDB_r1_A is L0=0x21 ; L1=0x81 { local _r:1 = r1 + AL; CF = carry(r1, AL); r1 = _r; ZF = (_r == 0); }
-:ADDB_r2_A is L0=0x22 ; L1=0x81 { local _r:1 = r2 + AL; CF = carry(r2, AL); r2 = _r; ZF = (_r == 0); }
-:ADDB_r3_A is L0=0x23 ; L1=0x81 { local _r:1 = r3 + AL; CF = carry(r3, AL); r3 = _r; ZF = (_r == 0); }
-:ADDB_r4_A is L0=0x24 ; L1=0x81 { local _r:1 = r4 + AL; CF = carry(r4, AL); r4 = _r; ZF = (_r == 0); }
-:ADDB_r5_A is L0=0x25 ; L1=0x81 { local _r:1 = r5 + AL; CF = carry(r5, AL); r5 = _r; ZF = (_r == 0); }
-:ADDB_r6_A is L0=0x26 ; L1=0x81 { local _r:1 = r6 + AL; CF = carry(r6, AL); r6 = _r; ZF = (_r == 0); }
-:ADDB_r7_A is L0=0x27 ; L1=0x81 { local _r:1 = r7 + AL; CF = carry(r7, AL); r7 = _r; ZF = (_r == 0); }
-:ADDB_PSWH_A is L0=0xA2 ; L1=0x81 { local _r:1 = PSWH + AL; CF = carry(PSWH, AL); PSWH = _r; ZF = (_r == 0); }
-:ADDB_PSWL_A is L0=0xA3 ; L1=0x81 { local _r:1 = PSWL + AL; CF = carry(PSWL, AL); PSWL = _r; ZF = (_r == 0); }
-:ADDB_off_A L1 is L0=0xC4 ; L1 ; L2=0x81 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x81 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_DP_A is L0=0xC2 ; L1=0x81 { local ea0:2 = DP; local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x81 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x81 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x81 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_r0_off L2 is L0=0x20 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r0 + *:1 ea0; CF = carry(r0, *:1 ea0); r0 = _r; ZF = (_r == 0); }
-:ADDB_r1_off L2 is L0=0x21 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r1 + *:1 ea0; CF = carry(r1, *:1 ea0); r1 = _r; ZF = (_r == 0); }
-:ADDB_r2_off L2 is L0=0x22 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r2 + *:1 ea0; CF = carry(r2, *:1 ea0); r2 = _r; ZF = (_r == 0); }
-:ADDB_r3_off L2 is L0=0x23 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r3 + *:1 ea0; CF = carry(r3, *:1 ea0); r3 = _r; ZF = (_r == 0); }
-:ADDB_r4_off L2 is L0=0x24 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r4 + *:1 ea0; CF = carry(r4, *:1 ea0); r4 = _r; ZF = (_r == 0); }
-:ADDB_r5_off L2 is L0=0x25 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r5 + *:1 ea0; CF = carry(r5, *:1 ea0); r5 = _r; ZF = (_r == 0); }
-:ADDB_r6_off L2 is L0=0x26 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r6 + *:1 ea0; CF = carry(r6, *:1 ea0); r6 = _r; ZF = (_r == 0); }
-:ADDB_r7_off L2 is L0=0x27 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r7 + *:1 ea0; CF = carry(r7, *:1 ea0); r7 = _r; ZF = (_r == 0); }
-:ADDB_PSWH_off L2 is L0=0xA2 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWH + *:1 ea0; CF = carry(PSWH, *:1 ea0); PSWH = _r; ZF = (_r == 0); }
-:ADDB_PSWL_off L2 is L0=0xA3 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWL + *:1 ea0; CF = carry(PSWL, *:1 ea0); PSWL = _r; ZF = (_r == 0); }
-:ADDB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x83 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0x83 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_DP_off L2 is L0=0xC2 ; L1=0x83 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0x83 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0x83 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0x83 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_r0_imm L2 is L0=0x20 ; L1=0x80 ; L2 { local _r:1 = r0 + L2; CF = carry(r0, L2); r0 = _r; ZF = (_r == 0); }
-:ADDB_r1_imm L2 is L0=0x21 ; L1=0x80 ; L2 { local _r:1 = r1 + L2; CF = carry(r1, L2); r1 = _r; ZF = (_r == 0); }
-:ADDB_r2_imm L2 is L0=0x22 ; L1=0x80 ; L2 { local _r:1 = r2 + L2; CF = carry(r2, L2); r2 = _r; ZF = (_r == 0); }
-:ADDB_r3_imm L2 is L0=0x23 ; L1=0x80 ; L2 { local _r:1 = r3 + L2; CF = carry(r3, L2); r3 = _r; ZF = (_r == 0); }
-:ADDB_r4_imm L2 is L0=0x24 ; L1=0x80 ; L2 { local _r:1 = r4 + L2; CF = carry(r4, L2); r4 = _r; ZF = (_r == 0); }
-:ADDB_r5_imm L2 is L0=0x25 ; L1=0x80 ; L2 { local _r:1 = r5 + L2; CF = carry(r5, L2); r5 = _r; ZF = (_r == 0); }
-:ADDB_r6_imm L2 is L0=0x26 ; L1=0x80 ; L2 { local _r:1 = r6 + L2; CF = carry(r6, L2); r6 = _r; ZF = (_r == 0); }
-:ADDB_r7_imm L2 is L0=0x27 ; L1=0x80 ; L2 { local _r:1 = r7 + L2; CF = carry(r7, L2); r7 = _r; ZF = (_r == 0); }
-:ADDB_PSWH_imm L2 is L0=0xA2 ; L1=0x80 ; L2 { local _r:1 = PSWH + L2; CF = carry(PSWH, L2); PSWH = _r; ZF = (_r == 0); }
-:ADDB_PSWL_imm L2 is L0=0xA3 ; L1=0x80 ; L2 { local _r:1 = PSWL + L2; CF = carry(PSWL, L2); PSWL = _r; ZF = (_r == 0); }
-:ADDB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x80 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x80 ; L3 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_DP_imm L2 is L0=0xC2 ; L1=0x80 ; L2 { local ea0:2 = DP; local _r:1 = *:1 ea0 + L2; CF = carry(*:1 ea0, L2); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x80 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x80 ; L3 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:ADDB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x80 ; L3 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_A_imm L1 is DD=0 & L0=0x86 ; L1 { local _r:1 = AL + L1; CF = carry(AL, L1); HC = ((AL & 0xf) + (L1 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r0 is DD=0 & L0=0x08 { local _r:1 = AL + r0; CF = carry(AL, r0); HC = ((AL & 0xf) + (r0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r1 is DD=0 & L0=0x09 { local _r:1 = AL + r1; CF = carry(AL, r1); HC = ((AL & 0xf) + (r1 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r2 is DD=0 & L0=0x0A { local _r:1 = AL + r2; CF = carry(AL, r2); HC = ((AL & 0xf) + (r2 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r3 is DD=0 & L0=0x0B { local _r:1 = AL + r3; CF = carry(AL, r3); HC = ((AL & 0xf) + (r3 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r4 is DD=0 & L0=0x0C { local _r:1 = AL + r4; CF = carry(AL, r4); HC = ((AL & 0xf) + (r4 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r5 is DD=0 & L0=0x0D { local _r:1 = AL + r5; CF = carry(AL, r5); HC = ((AL & 0xf) + (r5 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r6 is DD=0 & L0=0x0E { local _r:1 = AL + r6; CF = carry(AL, r6); HC = ((AL & 0xf) + (r6 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_r7 is DD=0 & L0=0x0F { local _r:1 = AL + r7; CF = carry(AL, r7); HC = ((AL & 0xf) + (r7 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x82 { local _r:1 = AL + PSWH; CF = carry(AL, PSWH); HC = ((AL & 0xf) + (PSWH & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x82 { local _r:1 = AL + PSWL; CF = carry(AL, PSWL); HC = ((AL & 0xf) + (PSWL & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_off L1 is DD=0 & L0=0x87 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); HC = ((AL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x82 { local ea0:2 = zext(L1:2); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); HC = ((AL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_DP is DD=0 & L0=0xC2 ; L1=0x82 { local ea0:2 = DP; local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); HC = ((AL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x82 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); HC = ((AL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x82 { local ea0:2 = (W1 + X1); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); HC = ((AL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x82 { local ea0:2 = (W1 + X2); local _r:1 = AL + *:1 ea0; CF = carry(AL, *:1 ea0); HC = ((AL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; AL = _r; ZF = (_r == 0); }
+:ADDB_r0_A is L0=0x20 ; L1=0x81 { local _r:1 = r0 + AL; CF = carry(r0, AL); HC = ((r0 & 0xf) + (AL & 0xf)) > 0xf; r0 = _r; ZF = (_r == 0); }
+:ADDB_r1_A is L0=0x21 ; L1=0x81 { local _r:1 = r1 + AL; CF = carry(r1, AL); HC = ((r1 & 0xf) + (AL & 0xf)) > 0xf; r1 = _r; ZF = (_r == 0); }
+:ADDB_r2_A is L0=0x22 ; L1=0x81 { local _r:1 = r2 + AL; CF = carry(r2, AL); HC = ((r2 & 0xf) + (AL & 0xf)) > 0xf; r2 = _r; ZF = (_r == 0); }
+:ADDB_r3_A is L0=0x23 ; L1=0x81 { local _r:1 = r3 + AL; CF = carry(r3, AL); HC = ((r3 & 0xf) + (AL & 0xf)) > 0xf; r3 = _r; ZF = (_r == 0); }
+:ADDB_r4_A is L0=0x24 ; L1=0x81 { local _r:1 = r4 + AL; CF = carry(r4, AL); HC = ((r4 & 0xf) + (AL & 0xf)) > 0xf; r4 = _r; ZF = (_r == 0); }
+:ADDB_r5_A is L0=0x25 ; L1=0x81 { local _r:1 = r5 + AL; CF = carry(r5, AL); HC = ((r5 & 0xf) + (AL & 0xf)) > 0xf; r5 = _r; ZF = (_r == 0); }
+:ADDB_r6_A is L0=0x26 ; L1=0x81 { local _r:1 = r6 + AL; CF = carry(r6, AL); HC = ((r6 & 0xf) + (AL & 0xf)) > 0xf; r6 = _r; ZF = (_r == 0); }
+:ADDB_r7_A is L0=0x27 ; L1=0x81 { local _r:1 = r7 + AL; CF = carry(r7, AL); HC = ((r7 & 0xf) + (AL & 0xf)) > 0xf; r7 = _r; ZF = (_r == 0); }
+:ADDB_PSWH_A is L0=0xA2 ; L1=0x81 { local _r:1 = PSWH + AL; CF = carry(PSWH, AL); HC = ((PSWH & 0xf) + (AL & 0xf)) > 0xf; PSWH = _r; ZF = (_r == 0); }
+:ADDB_PSWL_A is L0=0xA3 ; L1=0x81 { local _r:1 = PSWL + AL; CF = carry(PSWL, AL); HC = ((PSWL & 0xf) + (AL & 0xf)) > 0xf; PSWL = _r; ZF = (_r == 0); }
+:ADDB_off_A L1 is L0=0xC4 ; L1 ; L2=0x81 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); HC = ((*:1 ea0 & 0xf) + (AL & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x81 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); HC = ((*:1 ea0 & 0xf) + (AL & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_DP_A is L0=0xC2 ; L1=0x81 { local ea0:2 = DP; local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); HC = ((*:1 ea0 & 0xf) + (AL & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x81 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); HC = ((*:1 ea0 & 0xf) + (AL & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x81 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); HC = ((*:1 ea0 & 0xf) + (AL & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x81 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 + AL; CF = carry(*:1 ea0, AL); HC = ((*:1 ea0 & 0xf) + (AL & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_r0_off L2 is L0=0x20 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r0 + *:1 ea0; CF = carry(r0, *:1 ea0); HC = ((r0 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r0 = _r; ZF = (_r == 0); }
+:ADDB_r1_off L2 is L0=0x21 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r1 + *:1 ea0; CF = carry(r1, *:1 ea0); HC = ((r1 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r1 = _r; ZF = (_r == 0); }
+:ADDB_r2_off L2 is L0=0x22 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r2 + *:1 ea0; CF = carry(r2, *:1 ea0); HC = ((r2 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r2 = _r; ZF = (_r == 0); }
+:ADDB_r3_off L2 is L0=0x23 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r3 + *:1 ea0; CF = carry(r3, *:1 ea0); HC = ((r3 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r3 = _r; ZF = (_r == 0); }
+:ADDB_r4_off L2 is L0=0x24 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r4 + *:1 ea0; CF = carry(r4, *:1 ea0); HC = ((r4 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r4 = _r; ZF = (_r == 0); }
+:ADDB_r5_off L2 is L0=0x25 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r5 + *:1 ea0; CF = carry(r5, *:1 ea0); HC = ((r5 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r5 = _r; ZF = (_r == 0); }
+:ADDB_r6_off L2 is L0=0x26 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r6 + *:1 ea0; CF = carry(r6, *:1 ea0); HC = ((r6 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r6 = _r; ZF = (_r == 0); }
+:ADDB_r7_off L2 is L0=0x27 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r7 + *:1 ea0; CF = carry(r7, *:1 ea0); HC = ((r7 & 0xf) + (*:1 ea0 & 0xf)) > 0xf; r7 = _r; ZF = (_r == 0); }
+:ADDB_PSWH_off L2 is L0=0xA2 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWH + *:1 ea0; CF = carry(PSWH, *:1 ea0); HC = ((PSWH & 0xf) + (*:1 ea0 & 0xf)) > 0xf; PSWH = _r; ZF = (_r == 0); }
+:ADDB_PSWL_off L2 is L0=0xA3 ; L1=0x83 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWL + *:1 ea0; CF = carry(PSWL, *:1 ea0); HC = ((PSWL & 0xf) + (*:1 ea0 & 0xf)) > 0xf; PSWL = _r; ZF = (_r == 0); }
+:ADDB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x83 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0x83 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_DP_off L2 is L0=0xC2 ; L1=0x83 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0x83 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0x83 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0x83 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 + *:1 ea1; CF = carry(*:1 ea0, *:1 ea1); HC = ((*:1 ea0 & 0xf) + (*:1 ea1 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_r0_imm L2 is L0=0x20 ; L1=0x80 ; L2 { local _r:1 = r0 + L2; CF = carry(r0, L2); HC = ((r0 & 0xf) + (L2 & 0xf)) > 0xf; r0 = _r; ZF = (_r == 0); }
+:ADDB_r1_imm L2 is L0=0x21 ; L1=0x80 ; L2 { local _r:1 = r1 + L2; CF = carry(r1, L2); HC = ((r1 & 0xf) + (L2 & 0xf)) > 0xf; r1 = _r; ZF = (_r == 0); }
+:ADDB_r2_imm L2 is L0=0x22 ; L1=0x80 ; L2 { local _r:1 = r2 + L2; CF = carry(r2, L2); HC = ((r2 & 0xf) + (L2 & 0xf)) > 0xf; r2 = _r; ZF = (_r == 0); }
+:ADDB_r3_imm L2 is L0=0x23 ; L1=0x80 ; L2 { local _r:1 = r3 + L2; CF = carry(r3, L2); HC = ((r3 & 0xf) + (L2 & 0xf)) > 0xf; r3 = _r; ZF = (_r == 0); }
+:ADDB_r4_imm L2 is L0=0x24 ; L1=0x80 ; L2 { local _r:1 = r4 + L2; CF = carry(r4, L2); HC = ((r4 & 0xf) + (L2 & 0xf)) > 0xf; r4 = _r; ZF = (_r == 0); }
+:ADDB_r5_imm L2 is L0=0x25 ; L1=0x80 ; L2 { local _r:1 = r5 + L2; CF = carry(r5, L2); HC = ((r5 & 0xf) + (L2 & 0xf)) > 0xf; r5 = _r; ZF = (_r == 0); }
+:ADDB_r6_imm L2 is L0=0x26 ; L1=0x80 ; L2 { local _r:1 = r6 + L2; CF = carry(r6, L2); HC = ((r6 & 0xf) + (L2 & 0xf)) > 0xf; r6 = _r; ZF = (_r == 0); }
+:ADDB_r7_imm L2 is L0=0x27 ; L1=0x80 ; L2 { local _r:1 = r7 + L2; CF = carry(r7, L2); HC = ((r7 & 0xf) + (L2 & 0xf)) > 0xf; r7 = _r; ZF = (_r == 0); }
+:ADDB_PSWH_imm L2 is L0=0xA2 ; L1=0x80 ; L2 { local _r:1 = PSWH + L2; CF = carry(PSWH, L2); HC = ((PSWH & 0xf) + (L2 & 0xf)) > 0xf; PSWH = _r; ZF = (_r == 0); }
+:ADDB_PSWL_imm L2 is L0=0xA3 ; L1=0x80 ; L2 { local _r:1 = PSWL + L2; CF = carry(PSWL, L2); HC = ((PSWL & 0xf) + (L2 & 0xf)) > 0xf; PSWL = _r; ZF = (_r == 0); }
+:ADDB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x80 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x80 ; L3 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_DP_imm L2 is L0=0xC2 ; L1=0x80 ; L2 { local ea0:2 = DP; local _r:1 = *:1 ea0 + L2; CF = carry(*:1 ea0, L2); HC = ((*:1 ea0 & 0xf) + (L2 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x80 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x80 ; L3 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
+:ADDB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x80 ; L3 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 + L3; CF = carry(*:1 ea0, L3); HC = ((*:1 ea0 & 0xf) + (L3 & 0xf)) > 0xf; *:1 ea0 = _r; ZF = (_r == 0); }
 :AND_er0_A is L0=0x44 ; L1=0xD1 { local _r:2 = er0 & A; er0 = _r; ZF = (_r == 0); }
 :AND_er1_A is L0=0x45 ; L1=0xD1 { local _r:2 = er1 & A; er1 = _r; ZF = (_r == 0); }
 :AND_er2_A is L0=0x46 ; L1=0xD1 { local _r:2 = er2 & A; er2 = _r; ZF = (_r == 0); }
@@ -650,8 +650,8 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :CMPCB_A_n_USP W2 is L0=0xA2 ; L1=0xAF ; W2 { local ea0:2 = (W2 + USP); CF = (AL < *:1 ea0); ZF = (AL == *:1 ea0); }
 :CMPCB_A_n_off L1, W3 is L0=0xB4 ; L1 ; L2=0xAF ; W3 {  }
 :CMPCB_A_n_zp L1, W3 is L0=0xB5 ; L1 ; L2=0xAF ; W3 {  }
-:DAA is L0=0x93 {  }
-:DAS is L0=0x94 {  }
+:DAA is L0=0x93 { local _hi:1 = ((AL >> 4) >= 10) | (CF != 0); local _lo:1 = ((AL & 0xf) >= 10) | (HC != 0); local _adj:1 = 0; if (_lo == 0) goto <da_hi>; _adj = 6; <da_hi> if (_hi == 0) goto <da_do>; _adj = _adj + 0x60; CF = 1; <da_do> AL = AL + _adj; HC = 0; }
+:DAS is L0=0x94 { local _hi:1 = ((AL >> 4) >= 10) | (CF != 0); local _lo:1 = ((AL & 0xf) >= 10) | (HC != 0); local _adj:1 = 0; if (_lo == 0) goto <da_hi>; _adj = 6; <da_hi> if (_hi == 0) goto <da_do>; _adj = _adj + 0x60; CF = 1; <da_do> AL = AL - _adj; HC = 0; }
 :DEC_er0 is L0=0x44 ; L1=0x17 { local _r:2 = er0 - 1; er0 = _r; ZF = (_r == 0); }
 :DEC_er1 is L0=0x45 ; L1=0x17 { local _r:2 = er1 - 1; er1 = _r; ZF = (_r == 0); }
 :DEC_er2 is L0=0x46 ; L1=0x17 { local _r:2 = er2 - 1; er2 = _r; ZF = (_r == 0); }
@@ -684,9 +684,9 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :DECB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x17 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 - 1; *:1 ea0 = _r; ZF = (_r == 0); }
 :DECB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x17 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 - 1; *:1 ea0 = _r; ZF = (_r == 0); }
 :DECB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x17 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 - 1; *:1 ea0 = _r; ZF = (_r == 0); }
-:DIV is L0=0x90 ; L1=0x37 {  }
-:DIVB is L0=0xA2 ; L1=0x36 {  }
-:EXTND is L0=0xF8 [ DD=1; globalset(inst_next,DD); ] {  }
+:DIV is L0=0x90 ; L1=0x37 { local _dd:4 = (zext(er0) << 0x10) | zext(A); local _dv:4 = zext(er2); local _q:4 = _dd / _dv; local _rm:4 = _dd % _dv; er0 = _q(2); A = _q(0); er1 = _rm(0); ZF = (_q == 0); }
+:DIVB is L0=0xA2 ; L1=0x36 { local _dv:2 = zext(r0); local _q:2 = A / _dv; local _rm:2 = A % _dv; A = _q; r1 = _rm(0); ZF = (_q == 0); }
+:EXTND is L0=0xF8 [ DD=1; globalset(inst_next,DD); ] { A = sext(AL); }
 :INC_er0 is L0=0x44 ; L1=0x16 { local _r:2 = er0 + 1; er0 = _r; ZF = (_r == 0); }
 :INC_er1 is L0=0x45 ; L1=0x16 { local _r:2 = er1 + 1; er1 = _r; ZF = (_r == 0); }
 :INC_er2 is L0=0x46 ; L1=0x16 { local _r:2 = er2 + 1; er2 = _r; ZF = (_r == 0); }
@@ -1585,8 +1585,8 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :MOVB_r5_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4D { local ea0:2 = (W1 + X2); r5 = *:1 ea0; }
 :MOVB_r6_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4E { local ea0:2 = (W1 + X2); r6 = *:1 ea0; }
 :MOVB_r7_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4F { local ea0:2 = (W1 + X2); r7 = *:1 ea0; }
-:MUL is L0=0x90 ; L1=0x35 {  }
-:MULB is L0=0xA2 ; L1=0x34 {  }
+:MUL is L0=0x90 ; L1=0x35 { local _a:4 = zext(A); local _b:4 = zext(er0); local _p:4 = _a * _b; A = _p(0); er1 = _p(2); ZF = (_p == 0); }
+:MULB is L0=0xA2 ; L1=0x34 { local _a:2 = zext(AL); local _b:2 = zext(r0); A = _a * _b; ZF = (A == 0); }
 :NOP is L0=0x00 {  }
 :OR_A_imm W1 is DD=1 & L0=0xE6 ; W1 { local _r:2 = A | W1; A = _r; ZF = (_r == 0); }
 :OR_A_er0 is DD=1 & L0=0x68 { local _r:2 = A | er0; A = _r; ZF = (_r == 0); }
@@ -2115,71 +2115,71 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :SBC_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xB0 ; W3 { local ea0:2 = (USP + sext(S1:2)); local _bin:2 = zext(CF); local _r:2 = *:2 ea0 - W3 - _bin; CF = (*:2 ea0 < W3) | ((*:2 ea0 == W3) & (CF != 0)); *:2 ea0 = _r; ZF = (_r == 0); }
 :SBC_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xB0 ; W3 { local ea0:2 = (W1 + X1); local _bin:2 = zext(CF); local _r:2 = *:2 ea0 - W3 - _bin; CF = (*:2 ea0 < W3) | ((*:2 ea0 == W3) & (CF != 0)); *:2 ea0 = _r; ZF = (_r == 0); }
 :SBC_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xB0 ; W3 { local ea0:2 = (W1 + X2); local _bin:2 = zext(CF); local _r:2 = *:2 ea0 - W3 - _bin; CF = (*:2 ea0 < W3) | ((*:2 ea0 == W3) & (CF != 0)); *:2 ea0 = _r; ZF = (_r == 0); }
-:SBCB_A_imm L1 is DD=0 & L0=0xB6 ; L1 { local _bin:1 = CF; local _r:1 = AL - L1 - _bin; CF = (AL < L1) | ((AL == L1) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r0 is DD=0 & L0=0x38 { local _bin:1 = CF; local _r:1 = AL - r0 - _bin; CF = (AL < r0) | ((AL == r0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r1 is DD=0 & L0=0x39 { local _bin:1 = CF; local _r:1 = AL - r1 - _bin; CF = (AL < r1) | ((AL == r1) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r2 is DD=0 & L0=0x3A { local _bin:1 = CF; local _r:1 = AL - r2 - _bin; CF = (AL < r2) | ((AL == r2) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r3 is DD=0 & L0=0x3B { local _bin:1 = CF; local _r:1 = AL - r3 - _bin; CF = (AL < r3) | ((AL == r3) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r4 is DD=0 & L0=0x3C { local _bin:1 = CF; local _r:1 = AL - r4 - _bin; CF = (AL < r4) | ((AL == r4) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r5 is DD=0 & L0=0x3D { local _bin:1 = CF; local _r:1 = AL - r5 - _bin; CF = (AL < r5) | ((AL == r5) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r6 is DD=0 & L0=0x3E { local _bin:1 = CF; local _r:1 = AL - r6 - _bin; CF = (AL < r6) | ((AL == r6) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_r7 is DD=0 & L0=0x3F { local _bin:1 = CF; local _r:1 = AL - r7 - _bin; CF = (AL < r7) | ((AL == r7) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xB2 { local _bin:1 = CF; local _r:1 = AL - PSWH - _bin; CF = (AL < PSWH) | ((AL == PSWH) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xB2 { local _bin:1 = CF; local _r:1 = AL - PSWL - _bin; CF = (AL < PSWL) | ((AL == PSWL) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_off L1 is DD=0 & L0=0xB7 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xB2 { local ea0:2 = zext(L1:2); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_DP is DD=0 & L0=0xC2 ; L1=0xB2 { local ea0:2 = DP; local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xB2 { local ea0:2 = (USP + sext(S1:2)); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xB2 { local ea0:2 = (W1 + X1); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xB2 { local ea0:2 = (W1 + X2); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); AL = _r; ZF = (_r == 0); }
-:SBCB_r0_A is L0=0x20 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r0 - AL - _bin; CF = (r0 < AL) | ((r0 == AL) & (CF != 0)); r0 = _r; ZF = (_r == 0); }
-:SBCB_r1_A is L0=0x21 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r1 - AL - _bin; CF = (r1 < AL) | ((r1 == AL) & (CF != 0)); r1 = _r; ZF = (_r == 0); }
-:SBCB_r2_A is L0=0x22 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r2 - AL - _bin; CF = (r2 < AL) | ((r2 == AL) & (CF != 0)); r2 = _r; ZF = (_r == 0); }
-:SBCB_r3_A is L0=0x23 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r3 - AL - _bin; CF = (r3 < AL) | ((r3 == AL) & (CF != 0)); r3 = _r; ZF = (_r == 0); }
-:SBCB_r4_A is L0=0x24 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r4 - AL - _bin; CF = (r4 < AL) | ((r4 == AL) & (CF != 0)); r4 = _r; ZF = (_r == 0); }
-:SBCB_r5_A is L0=0x25 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r5 - AL - _bin; CF = (r5 < AL) | ((r5 == AL) & (CF != 0)); r5 = _r; ZF = (_r == 0); }
-:SBCB_r6_A is L0=0x26 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r6 - AL - _bin; CF = (r6 < AL) | ((r6 == AL) & (CF != 0)); r6 = _r; ZF = (_r == 0); }
-:SBCB_r7_A is L0=0x27 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r7 - AL - _bin; CF = (r7 < AL) | ((r7 == AL) & (CF != 0)); r7 = _r; ZF = (_r == 0); }
-:SBCB_PSWH_A is L0=0xA2 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = PSWH - AL - _bin; CF = (PSWH < AL) | ((PSWH == AL) & (CF != 0)); PSWH = _r; ZF = (_r == 0); }
-:SBCB_PSWL_A is L0=0xA3 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = PSWL - AL - _bin; CF = (PSWL < AL) | ((PSWL == AL) & (CF != 0)); PSWL = _r; ZF = (_r == 0); }
-:SBCB_off_A L1 is L0=0xC4 ; L1 ; L2=0xB1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xB1 { local ea0:2 = zext(L1:2); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_DP_A is L0=0xC2 ; L1=0xB1 { local ea0:2 = DP; local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xB1 { local ea0:2 = (USP + sext(S1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xB1 { local ea0:2 = (W1 + X1); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xB1 { local ea0:2 = (W1 + X2); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_r0_off L2 is L0=0x20 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r0 - *:1 ea0 - _bin; CF = (r0 < *:1 ea0) | ((r0 == *:1 ea0) & (CF != 0)); r0 = _r; ZF = (_r == 0); }
-:SBCB_r1_off L2 is L0=0x21 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r1 - *:1 ea0 - _bin; CF = (r1 < *:1 ea0) | ((r1 == *:1 ea0) & (CF != 0)); r1 = _r; ZF = (_r == 0); }
-:SBCB_r2_off L2 is L0=0x22 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r2 - *:1 ea0 - _bin; CF = (r2 < *:1 ea0) | ((r2 == *:1 ea0) & (CF != 0)); r2 = _r; ZF = (_r == 0); }
-:SBCB_r3_off L2 is L0=0x23 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r3 - *:1 ea0 - _bin; CF = (r3 < *:1 ea0) | ((r3 == *:1 ea0) & (CF != 0)); r3 = _r; ZF = (_r == 0); }
-:SBCB_r4_off L2 is L0=0x24 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r4 - *:1 ea0 - _bin; CF = (r4 < *:1 ea0) | ((r4 == *:1 ea0) & (CF != 0)); r4 = _r; ZF = (_r == 0); }
-:SBCB_r5_off L2 is L0=0x25 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r5 - *:1 ea0 - _bin; CF = (r5 < *:1 ea0) | ((r5 == *:1 ea0) & (CF != 0)); r5 = _r; ZF = (_r == 0); }
-:SBCB_r6_off L2 is L0=0x26 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r6 - *:1 ea0 - _bin; CF = (r6 < *:1 ea0) | ((r6 == *:1 ea0) & (CF != 0)); r6 = _r; ZF = (_r == 0); }
-:SBCB_r7_off L2 is L0=0x27 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r7 - *:1 ea0 - _bin; CF = (r7 < *:1 ea0) | ((r7 == *:1 ea0) & (CF != 0)); r7 = _r; ZF = (_r == 0); }
-:SBCB_PSWH_off L2 is L0=0xA2 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = PSWH - *:1 ea0 - _bin; CF = (PSWH < *:1 ea0) | ((PSWH == *:1 ea0) & (CF != 0)); PSWH = _r; ZF = (_r == 0); }
-:SBCB_PSWL_off L2 is L0=0xA3 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = PSWL - *:1 ea0 - _bin; CF = (PSWL < *:1 ea0) | ((PSWL == *:1 ea0) & (CF != 0)); PSWL = _r; ZF = (_r == 0); }
-:SBCB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xB3 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xB3 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_DP_off L2 is L0=0xC2 ; L1=0xB3 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xB3 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xB3 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xB3 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_r0_imm L2 is L0=0x20 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r0 - L2 - _bin; CF = (r0 < L2) | ((r0 == L2) & (CF != 0)); r0 = _r; ZF = (_r == 0); }
-:SBCB_r1_imm L2 is L0=0x21 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r1 - L2 - _bin; CF = (r1 < L2) | ((r1 == L2) & (CF != 0)); r1 = _r; ZF = (_r == 0); }
-:SBCB_r2_imm L2 is L0=0x22 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r2 - L2 - _bin; CF = (r2 < L2) | ((r2 == L2) & (CF != 0)); r2 = _r; ZF = (_r == 0); }
-:SBCB_r3_imm L2 is L0=0x23 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r3 - L2 - _bin; CF = (r3 < L2) | ((r3 == L2) & (CF != 0)); r3 = _r; ZF = (_r == 0); }
-:SBCB_r4_imm L2 is L0=0x24 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r4 - L2 - _bin; CF = (r4 < L2) | ((r4 == L2) & (CF != 0)); r4 = _r; ZF = (_r == 0); }
-:SBCB_r5_imm L2 is L0=0x25 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r5 - L2 - _bin; CF = (r5 < L2) | ((r5 == L2) & (CF != 0)); r5 = _r; ZF = (_r == 0); }
-:SBCB_r6_imm L2 is L0=0x26 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r6 - L2 - _bin; CF = (r6 < L2) | ((r6 == L2) & (CF != 0)); r6 = _r; ZF = (_r == 0); }
-:SBCB_r7_imm L2 is L0=0x27 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r7 - L2 - _bin; CF = (r7 < L2) | ((r7 == L2) & (CF != 0)); r7 = _r; ZF = (_r == 0); }
-:SBCB_PSWH_imm L2 is L0=0xA2 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = PSWH - L2 - _bin; CF = (PSWH < L2) | ((PSWH == L2) & (CF != 0)); PSWH = _r; ZF = (_r == 0); }
-:SBCB_PSWL_imm L2 is L0=0xA3 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = PSWL - L2 - _bin; CF = (PSWL < L2) | ((PSWL == L2) & (CF != 0)); PSWL = _r; ZF = (_r == 0); }
-:SBCB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xB0 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xB0 ; L3 { local ea0:2 = zext(L1:2); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_DP_imm L2 is L0=0xC2 ; L1=0xB0 ; L2 { local ea0:2 = DP; local _bin:1 = CF; local _r:1 = *:1 ea0 - L2 - _bin; CF = (*:1 ea0 < L2) | ((*:1 ea0 == L2) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xB0 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xB0 ; L3 { local ea0:2 = (W1 + X1); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
-:SBCB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xB0 ; L3 { local ea0:2 = (W1 + X2); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_A_imm L1 is DD=0 & L0=0xB6 ; L1 { local _bin:1 = CF; local _r:1 = AL - L1 - _bin; CF = (AL < L1) | ((AL == L1) & (CF != 0)); HC = (AL & 0xf) < (L1 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r0 is DD=0 & L0=0x38 { local _bin:1 = CF; local _r:1 = AL - r0 - _bin; CF = (AL < r0) | ((AL == r0) & (CF != 0)); HC = (AL & 0xf) < (r0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r1 is DD=0 & L0=0x39 { local _bin:1 = CF; local _r:1 = AL - r1 - _bin; CF = (AL < r1) | ((AL == r1) & (CF != 0)); HC = (AL & 0xf) < (r1 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r2 is DD=0 & L0=0x3A { local _bin:1 = CF; local _r:1 = AL - r2 - _bin; CF = (AL < r2) | ((AL == r2) & (CF != 0)); HC = (AL & 0xf) < (r2 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r3 is DD=0 & L0=0x3B { local _bin:1 = CF; local _r:1 = AL - r3 - _bin; CF = (AL < r3) | ((AL == r3) & (CF != 0)); HC = (AL & 0xf) < (r3 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r4 is DD=0 & L0=0x3C { local _bin:1 = CF; local _r:1 = AL - r4 - _bin; CF = (AL < r4) | ((AL == r4) & (CF != 0)); HC = (AL & 0xf) < (r4 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r5 is DD=0 & L0=0x3D { local _bin:1 = CF; local _r:1 = AL - r5 - _bin; CF = (AL < r5) | ((AL == r5) & (CF != 0)); HC = (AL & 0xf) < (r5 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r6 is DD=0 & L0=0x3E { local _bin:1 = CF; local _r:1 = AL - r6 - _bin; CF = (AL < r6) | ((AL == r6) & (CF != 0)); HC = (AL & 0xf) < (r6 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_r7 is DD=0 & L0=0x3F { local _bin:1 = CF; local _r:1 = AL - r7 - _bin; CF = (AL < r7) | ((AL == r7) & (CF != 0)); HC = (AL & 0xf) < (r7 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xB2 { local _bin:1 = CF; local _r:1 = AL - PSWH - _bin; CF = (AL < PSWH) | ((AL == PSWH) & (CF != 0)); HC = (AL & 0xf) < (PSWH & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xB2 { local _bin:1 = CF; local _r:1 = AL - PSWL - _bin; CF = (AL < PSWL) | ((AL == PSWL) & (CF != 0)); HC = (AL & 0xf) < (PSWL & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_off L1 is DD=0 & L0=0xB7 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); HC = (AL & 0xf) < (*:1 ea0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xB2 { local ea0:2 = zext(L1:2); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); HC = (AL & 0xf) < (*:1 ea0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_DP is DD=0 & L0=0xC2 ; L1=0xB2 { local ea0:2 = DP; local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); HC = (AL & 0xf) < (*:1 ea0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xB2 { local ea0:2 = (USP + sext(S1:2)); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); HC = (AL & 0xf) < (*:1 ea0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xB2 { local ea0:2 = (W1 + X1); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); HC = (AL & 0xf) < (*:1 ea0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xB2 { local ea0:2 = (W1 + X2); local _bin:1 = CF; local _r:1 = AL - *:1 ea0 - _bin; CF = (AL < *:1 ea0) | ((AL == *:1 ea0) & (CF != 0)); HC = (AL & 0xf) < (*:1 ea0 & 0xf) + CF; AL = _r; ZF = (_r == 0); }
+:SBCB_r0_A is L0=0x20 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r0 - AL - _bin; CF = (r0 < AL) | ((r0 == AL) & (CF != 0)); HC = (r0 & 0xf) < (AL & 0xf) + CF; r0 = _r; ZF = (_r == 0); }
+:SBCB_r1_A is L0=0x21 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r1 - AL - _bin; CF = (r1 < AL) | ((r1 == AL) & (CF != 0)); HC = (r1 & 0xf) < (AL & 0xf) + CF; r1 = _r; ZF = (_r == 0); }
+:SBCB_r2_A is L0=0x22 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r2 - AL - _bin; CF = (r2 < AL) | ((r2 == AL) & (CF != 0)); HC = (r2 & 0xf) < (AL & 0xf) + CF; r2 = _r; ZF = (_r == 0); }
+:SBCB_r3_A is L0=0x23 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r3 - AL - _bin; CF = (r3 < AL) | ((r3 == AL) & (CF != 0)); HC = (r3 & 0xf) < (AL & 0xf) + CF; r3 = _r; ZF = (_r == 0); }
+:SBCB_r4_A is L0=0x24 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r4 - AL - _bin; CF = (r4 < AL) | ((r4 == AL) & (CF != 0)); HC = (r4 & 0xf) < (AL & 0xf) + CF; r4 = _r; ZF = (_r == 0); }
+:SBCB_r5_A is L0=0x25 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r5 - AL - _bin; CF = (r5 < AL) | ((r5 == AL) & (CF != 0)); HC = (r5 & 0xf) < (AL & 0xf) + CF; r5 = _r; ZF = (_r == 0); }
+:SBCB_r6_A is L0=0x26 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r6 - AL - _bin; CF = (r6 < AL) | ((r6 == AL) & (CF != 0)); HC = (r6 & 0xf) < (AL & 0xf) + CF; r6 = _r; ZF = (_r == 0); }
+:SBCB_r7_A is L0=0x27 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = r7 - AL - _bin; CF = (r7 < AL) | ((r7 == AL) & (CF != 0)); HC = (r7 & 0xf) < (AL & 0xf) + CF; r7 = _r; ZF = (_r == 0); }
+:SBCB_PSWH_A is L0=0xA2 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = PSWH - AL - _bin; CF = (PSWH < AL) | ((PSWH == AL) & (CF != 0)); HC = (PSWH & 0xf) < (AL & 0xf) + CF; PSWH = _r; ZF = (_r == 0); }
+:SBCB_PSWL_A is L0=0xA3 ; L1=0xB1 { local _bin:1 = CF; local _r:1 = PSWL - AL - _bin; CF = (PSWL < AL) | ((PSWL == AL) & (CF != 0)); HC = (PSWL & 0xf) < (AL & 0xf) + CF; PSWL = _r; ZF = (_r == 0); }
+:SBCB_off_A L1 is L0=0xC4 ; L1 ; L2=0xB1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (AL & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xB1 { local ea0:2 = zext(L1:2); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (AL & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_DP_A is L0=0xC2 ; L1=0xB1 { local ea0:2 = DP; local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (AL & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xB1 { local ea0:2 = (USP + sext(S1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (AL & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xB1 { local ea0:2 = (W1 + X1); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (AL & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xB1 { local ea0:2 = (W1 + X2); local _bin:1 = CF; local _r:1 = *:1 ea0 - AL - _bin; CF = (*:1 ea0 < AL) | ((*:1 ea0 == AL) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (AL & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_r0_off L2 is L0=0x20 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r0 - *:1 ea0 - _bin; CF = (r0 < *:1 ea0) | ((r0 == *:1 ea0) & (CF != 0)); HC = (r0 & 0xf) < (*:1 ea0 & 0xf) + CF; r0 = _r; ZF = (_r == 0); }
+:SBCB_r1_off L2 is L0=0x21 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r1 - *:1 ea0 - _bin; CF = (r1 < *:1 ea0) | ((r1 == *:1 ea0) & (CF != 0)); HC = (r1 & 0xf) < (*:1 ea0 & 0xf) + CF; r1 = _r; ZF = (_r == 0); }
+:SBCB_r2_off L2 is L0=0x22 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r2 - *:1 ea0 - _bin; CF = (r2 < *:1 ea0) | ((r2 == *:1 ea0) & (CF != 0)); HC = (r2 & 0xf) < (*:1 ea0 & 0xf) + CF; r2 = _r; ZF = (_r == 0); }
+:SBCB_r3_off L2 is L0=0x23 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r3 - *:1 ea0 - _bin; CF = (r3 < *:1 ea0) | ((r3 == *:1 ea0) & (CF != 0)); HC = (r3 & 0xf) < (*:1 ea0 & 0xf) + CF; r3 = _r; ZF = (_r == 0); }
+:SBCB_r4_off L2 is L0=0x24 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r4 - *:1 ea0 - _bin; CF = (r4 < *:1 ea0) | ((r4 == *:1 ea0) & (CF != 0)); HC = (r4 & 0xf) < (*:1 ea0 & 0xf) + CF; r4 = _r; ZF = (_r == 0); }
+:SBCB_r5_off L2 is L0=0x25 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r5 - *:1 ea0 - _bin; CF = (r5 < *:1 ea0) | ((r5 == *:1 ea0) & (CF != 0)); HC = (r5 & 0xf) < (*:1 ea0 & 0xf) + CF; r5 = _r; ZF = (_r == 0); }
+:SBCB_r6_off L2 is L0=0x26 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r6 - *:1 ea0 - _bin; CF = (r6 < *:1 ea0) | ((r6 == *:1 ea0) & (CF != 0)); HC = (r6 & 0xf) < (*:1 ea0 & 0xf) + CF; r6 = _r; ZF = (_r == 0); }
+:SBCB_r7_off L2 is L0=0x27 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = r7 - *:1 ea0 - _bin; CF = (r7 < *:1 ea0) | ((r7 == *:1 ea0) & (CF != 0)); HC = (r7 & 0xf) < (*:1 ea0 & 0xf) + CF; r7 = _r; ZF = (_r == 0); }
+:SBCB_PSWH_off L2 is L0=0xA2 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = PSWH - *:1 ea0 - _bin; CF = (PSWH < *:1 ea0) | ((PSWH == *:1 ea0) & (CF != 0)); HC = (PSWH & 0xf) < (*:1 ea0 & 0xf) + CF; PSWH = _r; ZF = (_r == 0); }
+:SBCB_PSWL_off L2 is L0=0xA3 ; L1=0xB3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = PSWL - *:1 ea0 - _bin; CF = (PSWL < *:1 ea0) | ((PSWL == *:1 ea0) & (CF != 0)); HC = (PSWL & 0xf) < (*:1 ea0 & 0xf) + CF; PSWL = _r; ZF = (_r == 0); }
+:SBCB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xB3 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xB3 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_DP_off L2 is L0=0xC2 ; L1=0xB3 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xB3 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xB3 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xB3 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - *:1 ea1 - _bin; CF = (*:1 ea0 < *:1 ea1) | ((*:1 ea0 == *:1 ea1) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_r0_imm L2 is L0=0x20 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r0 - L2 - _bin; CF = (r0 < L2) | ((r0 == L2) & (CF != 0)); HC = (r0 & 0xf) < (L2 & 0xf) + CF; r0 = _r; ZF = (_r == 0); }
+:SBCB_r1_imm L2 is L0=0x21 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r1 - L2 - _bin; CF = (r1 < L2) | ((r1 == L2) & (CF != 0)); HC = (r1 & 0xf) < (L2 & 0xf) + CF; r1 = _r; ZF = (_r == 0); }
+:SBCB_r2_imm L2 is L0=0x22 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r2 - L2 - _bin; CF = (r2 < L2) | ((r2 == L2) & (CF != 0)); HC = (r2 & 0xf) < (L2 & 0xf) + CF; r2 = _r; ZF = (_r == 0); }
+:SBCB_r3_imm L2 is L0=0x23 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r3 - L2 - _bin; CF = (r3 < L2) | ((r3 == L2) & (CF != 0)); HC = (r3 & 0xf) < (L2 & 0xf) + CF; r3 = _r; ZF = (_r == 0); }
+:SBCB_r4_imm L2 is L0=0x24 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r4 - L2 - _bin; CF = (r4 < L2) | ((r4 == L2) & (CF != 0)); HC = (r4 & 0xf) < (L2 & 0xf) + CF; r4 = _r; ZF = (_r == 0); }
+:SBCB_r5_imm L2 is L0=0x25 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r5 - L2 - _bin; CF = (r5 < L2) | ((r5 == L2) & (CF != 0)); HC = (r5 & 0xf) < (L2 & 0xf) + CF; r5 = _r; ZF = (_r == 0); }
+:SBCB_r6_imm L2 is L0=0x26 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r6 - L2 - _bin; CF = (r6 < L2) | ((r6 == L2) & (CF != 0)); HC = (r6 & 0xf) < (L2 & 0xf) + CF; r6 = _r; ZF = (_r == 0); }
+:SBCB_r7_imm L2 is L0=0x27 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = r7 - L2 - _bin; CF = (r7 < L2) | ((r7 == L2) & (CF != 0)); HC = (r7 & 0xf) < (L2 & 0xf) + CF; r7 = _r; ZF = (_r == 0); }
+:SBCB_PSWH_imm L2 is L0=0xA2 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = PSWH - L2 - _bin; CF = (PSWH < L2) | ((PSWH == L2) & (CF != 0)); HC = (PSWH & 0xf) < (L2 & 0xf) + CF; PSWH = _r; ZF = (_r == 0); }
+:SBCB_PSWL_imm L2 is L0=0xA3 ; L1=0xB0 ; L2 { local _bin:1 = CF; local _r:1 = PSWL - L2 - _bin; CF = (PSWL < L2) | ((PSWL == L2) & (CF != 0)); HC = (PSWL & 0xf) < (L2 & 0xf) + CF; PSWL = _r; ZF = (_r == 0); }
+:SBCB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xB0 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (L3 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xB0 ; L3 { local ea0:2 = zext(L1:2); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (L3 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_DP_imm L2 is L0=0xC2 ; L1=0xB0 ; L2 { local ea0:2 = DP; local _bin:1 = CF; local _r:1 = *:1 ea0 - L2 - _bin; CF = (*:1 ea0 < L2) | ((*:1 ea0 == L2) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (L2 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xB0 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (L3 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xB0 ; L3 { local ea0:2 = (W1 + X1); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (L3 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
+:SBCB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xB0 ; L3 { local ea0:2 = (W1 + X2); local _bin:1 = CF; local _r:1 = *:1 ea0 - L3 - _bin; CF = (*:1 ea0 < L3) | ((*:1 ea0 == L3) & (CF != 0)); HC = (*:1 ea0 & 0xf) < (L3 & 0xf) + CF; *:1 ea0 = _r; ZF = (_r == 0); }
 :SBR_r0 is L0=0x20 ; L1=0x11 {  }
 :SBR_r1 is L0=0x21 ; L1=0x11 {  }
 :SBR_r2 is L0=0x22 ; L1=0x11 {  }
@@ -2390,71 +2390,71 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :SUB_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xA0 ; W3 { local ea0:2 = (USP + sext(S1:2)); local _r:2 = *:2 ea0 - W3; CF = (*:2 ea0 < W3); *:2 ea0 = _r; ZF = (_r == 0); }
 :SUB_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xA0 ; W3 { local ea0:2 = (W1 + X1); local _r:2 = *:2 ea0 - W3; CF = (*:2 ea0 < W3); *:2 ea0 = _r; ZF = (_r == 0); }
 :SUB_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xA0 ; W3 { local ea0:2 = (W1 + X2); local _r:2 = *:2 ea0 - W3; CF = (*:2 ea0 < W3); *:2 ea0 = _r; ZF = (_r == 0); }
-:SUBB_A_imm L1 is DD=0 & L0=0xA6 ; L1 { local _r:1 = AL - L1; CF = (AL < L1); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r0 is DD=0 & L0=0x28 { local _r:1 = AL - r0; CF = (AL < r0); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r1 is DD=0 & L0=0x29 { local _r:1 = AL - r1; CF = (AL < r1); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r2 is DD=0 & L0=0x2A { local _r:1 = AL - r2; CF = (AL < r2); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r3 is DD=0 & L0=0x2B { local _r:1 = AL - r3; CF = (AL < r3); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r4 is DD=0 & L0=0x2C { local _r:1 = AL - r4; CF = (AL < r4); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r5 is DD=0 & L0=0x2D { local _r:1 = AL - r5; CF = (AL < r5); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r6 is DD=0 & L0=0x2E { local _r:1 = AL - r6; CF = (AL < r6); AL = _r; ZF = (_r == 0); }
-:SUBB_A_r7 is DD=0 & L0=0x2F { local _r:1 = AL - r7; CF = (AL < r7); AL = _r; ZF = (_r == 0); }
-:SUBB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xA2 { local _r:1 = AL - PSWH; CF = (AL < PSWH); AL = _r; ZF = (_r == 0); }
-:SUBB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xA2 { local _r:1 = AL - PSWL; CF = (AL < PSWL); AL = _r; ZF = (_r == 0); }
-:SUBB_A_off L1 is DD=0 & L0=0xA7 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); AL = _r; ZF = (_r == 0); }
-:SUBB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xA2 { local ea0:2 = zext(L1:2); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); AL = _r; ZF = (_r == 0); }
-:SUBB_A_DP is DD=0 & L0=0xC2 ; L1=0xA2 { local ea0:2 = DP; local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); AL = _r; ZF = (_r == 0); }
-:SUBB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xA2 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); AL = _r; ZF = (_r == 0); }
-:SUBB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xA2 { local ea0:2 = (W1 + X1); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); AL = _r; ZF = (_r == 0); }
-:SUBB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xA2 { local ea0:2 = (W1 + X2); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); AL = _r; ZF = (_r == 0); }
-:SUBB_r0_A is L0=0x20 ; L1=0xA1 { local _r:1 = r0 - AL; CF = (r0 < AL); r0 = _r; ZF = (_r == 0); }
-:SUBB_r1_A is L0=0x21 ; L1=0xA1 { local _r:1 = r1 - AL; CF = (r1 < AL); r1 = _r; ZF = (_r == 0); }
-:SUBB_r2_A is L0=0x22 ; L1=0xA1 { local _r:1 = r2 - AL; CF = (r2 < AL); r2 = _r; ZF = (_r == 0); }
-:SUBB_r3_A is L0=0x23 ; L1=0xA1 { local _r:1 = r3 - AL; CF = (r3 < AL); r3 = _r; ZF = (_r == 0); }
-:SUBB_r4_A is L0=0x24 ; L1=0xA1 { local _r:1 = r4 - AL; CF = (r4 < AL); r4 = _r; ZF = (_r == 0); }
-:SUBB_r5_A is L0=0x25 ; L1=0xA1 { local _r:1 = r5 - AL; CF = (r5 < AL); r5 = _r; ZF = (_r == 0); }
-:SUBB_r6_A is L0=0x26 ; L1=0xA1 { local _r:1 = r6 - AL; CF = (r6 < AL); r6 = _r; ZF = (_r == 0); }
-:SUBB_r7_A is L0=0x27 ; L1=0xA1 { local _r:1 = r7 - AL; CF = (r7 < AL); r7 = _r; ZF = (_r == 0); }
-:SUBB_PSWH_A is L0=0xA2 ; L1=0xA1 { local _r:1 = PSWH - AL; CF = (PSWH < AL); PSWH = _r; ZF = (_r == 0); }
-:SUBB_PSWL_A is L0=0xA3 ; L1=0xA1 { local _r:1 = PSWL - AL; CF = (PSWL < AL); PSWL = _r; ZF = (_r == 0); }
-:SUBB_off_A L1 is L0=0xC4 ; L1 ; L2=0xA1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xA1 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_DP_A is L0=0xC2 ; L1=0xA1 { local ea0:2 = DP; local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xA1 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xA1 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xA1 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_r0_off L2 is L0=0x20 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r0 - *:1 ea0; CF = (r0 < *:1 ea0); r0 = _r; ZF = (_r == 0); }
-:SUBB_r1_off L2 is L0=0x21 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r1 - *:1 ea0; CF = (r1 < *:1 ea0); r1 = _r; ZF = (_r == 0); }
-:SUBB_r2_off L2 is L0=0x22 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r2 - *:1 ea0; CF = (r2 < *:1 ea0); r2 = _r; ZF = (_r == 0); }
-:SUBB_r3_off L2 is L0=0x23 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r3 - *:1 ea0; CF = (r3 < *:1 ea0); r3 = _r; ZF = (_r == 0); }
-:SUBB_r4_off L2 is L0=0x24 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r4 - *:1 ea0; CF = (r4 < *:1 ea0); r4 = _r; ZF = (_r == 0); }
-:SUBB_r5_off L2 is L0=0x25 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r5 - *:1 ea0; CF = (r5 < *:1 ea0); r5 = _r; ZF = (_r == 0); }
-:SUBB_r6_off L2 is L0=0x26 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r6 - *:1 ea0; CF = (r6 < *:1 ea0); r6 = _r; ZF = (_r == 0); }
-:SUBB_r7_off L2 is L0=0x27 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r7 - *:1 ea0; CF = (r7 < *:1 ea0); r7 = _r; ZF = (_r == 0); }
-:SUBB_PSWH_off L2 is L0=0xA2 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWH - *:1 ea0; CF = (PSWH < *:1 ea0); PSWH = _r; ZF = (_r == 0); }
-:SUBB_PSWL_off L2 is L0=0xA3 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWL - *:1 ea0; CF = (PSWL < *:1 ea0); PSWL = _r; ZF = (_r == 0); }
-:SUBB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xA3 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xA3 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_DP_off L2 is L0=0xC2 ; L1=0xA3 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xA3 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xA3 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xA3 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_r0_imm L2 is L0=0x20 ; L1=0xA0 ; L2 { local _r:1 = r0 - L2; CF = (r0 < L2); r0 = _r; ZF = (_r == 0); }
-:SUBB_r1_imm L2 is L0=0x21 ; L1=0xA0 ; L2 { local _r:1 = r1 - L2; CF = (r1 < L2); r1 = _r; ZF = (_r == 0); }
-:SUBB_r2_imm L2 is L0=0x22 ; L1=0xA0 ; L2 { local _r:1 = r2 - L2; CF = (r2 < L2); r2 = _r; ZF = (_r == 0); }
-:SUBB_r3_imm L2 is L0=0x23 ; L1=0xA0 ; L2 { local _r:1 = r3 - L2; CF = (r3 < L2); r3 = _r; ZF = (_r == 0); }
-:SUBB_r4_imm L2 is L0=0x24 ; L1=0xA0 ; L2 { local _r:1 = r4 - L2; CF = (r4 < L2); r4 = _r; ZF = (_r == 0); }
-:SUBB_r5_imm L2 is L0=0x25 ; L1=0xA0 ; L2 { local _r:1 = r5 - L2; CF = (r5 < L2); r5 = _r; ZF = (_r == 0); }
-:SUBB_r6_imm L2 is L0=0x26 ; L1=0xA0 ; L2 { local _r:1 = r6 - L2; CF = (r6 < L2); r6 = _r; ZF = (_r == 0); }
-:SUBB_r7_imm L2 is L0=0x27 ; L1=0xA0 ; L2 { local _r:1 = r7 - L2; CF = (r7 < L2); r7 = _r; ZF = (_r == 0); }
-:SUBB_PSWH_imm L2 is L0=0xA2 ; L1=0xA0 ; L2 { local _r:1 = PSWH - L2; CF = (PSWH < L2); PSWH = _r; ZF = (_r == 0); }
-:SUBB_PSWL_imm L2 is L0=0xA3 ; L1=0xA0 ; L2 { local _r:1 = PSWL - L2; CF = (PSWL < L2); PSWL = _r; ZF = (_r == 0); }
-:SUBB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xA0 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xA0 ; L3 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_DP_imm L2 is L0=0xC2 ; L1=0xA0 ; L2 { local ea0:2 = DP; local _r:1 = *:1 ea0 - L2; CF = (*:1 ea0 < L2); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xA0 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xA0 ; L3 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); *:1 ea0 = _r; ZF = (_r == 0); }
-:SUBB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xA0 ; L3 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_A_imm L1 is DD=0 & L0=0xA6 ; L1 { local _r:1 = AL - L1; CF = (AL < L1); HC = (AL & 0xf) < (L1 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r0 is DD=0 & L0=0x28 { local _r:1 = AL - r0; CF = (AL < r0); HC = (AL & 0xf) < (r0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r1 is DD=0 & L0=0x29 { local _r:1 = AL - r1; CF = (AL < r1); HC = (AL & 0xf) < (r1 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r2 is DD=0 & L0=0x2A { local _r:1 = AL - r2; CF = (AL < r2); HC = (AL & 0xf) < (r2 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r3 is DD=0 & L0=0x2B { local _r:1 = AL - r3; CF = (AL < r3); HC = (AL & 0xf) < (r3 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r4 is DD=0 & L0=0x2C { local _r:1 = AL - r4; CF = (AL < r4); HC = (AL & 0xf) < (r4 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r5 is DD=0 & L0=0x2D { local _r:1 = AL - r5; CF = (AL < r5); HC = (AL & 0xf) < (r5 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r6 is DD=0 & L0=0x2E { local _r:1 = AL - r6; CF = (AL < r6); HC = (AL & 0xf) < (r6 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_r7 is DD=0 & L0=0x2F { local _r:1 = AL - r7; CF = (AL < r7); HC = (AL & 0xf) < (r7 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xA2 { local _r:1 = AL - PSWH; CF = (AL < PSWH); HC = (AL & 0xf) < (PSWH & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xA2 { local _r:1 = AL - PSWL; CF = (AL < PSWL); HC = (AL & 0xf) < (PSWL & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_off L1 is DD=0 & L0=0xA7 ; L1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); HC = (AL & 0xf) < (*:1 ea0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xA2 { local ea0:2 = zext(L1:2); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); HC = (AL & 0xf) < (*:1 ea0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_DP is DD=0 & L0=0xC2 ; L1=0xA2 { local ea0:2 = DP; local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); HC = (AL & 0xf) < (*:1 ea0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xA2 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); HC = (AL & 0xf) < (*:1 ea0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xA2 { local ea0:2 = (W1 + X1); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); HC = (AL & 0xf) < (*:1 ea0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xA2 { local ea0:2 = (W1 + X2); local _r:1 = AL - *:1 ea0; CF = (AL < *:1 ea0); HC = (AL & 0xf) < (*:1 ea0 & 0xf); AL = _r; ZF = (_r == 0); }
+:SUBB_r0_A is L0=0x20 ; L1=0xA1 { local _r:1 = r0 - AL; CF = (r0 < AL); HC = (r0 & 0xf) < (AL & 0xf); r0 = _r; ZF = (_r == 0); }
+:SUBB_r1_A is L0=0x21 ; L1=0xA1 { local _r:1 = r1 - AL; CF = (r1 < AL); HC = (r1 & 0xf) < (AL & 0xf); r1 = _r; ZF = (_r == 0); }
+:SUBB_r2_A is L0=0x22 ; L1=0xA1 { local _r:1 = r2 - AL; CF = (r2 < AL); HC = (r2 & 0xf) < (AL & 0xf); r2 = _r; ZF = (_r == 0); }
+:SUBB_r3_A is L0=0x23 ; L1=0xA1 { local _r:1 = r3 - AL; CF = (r3 < AL); HC = (r3 & 0xf) < (AL & 0xf); r3 = _r; ZF = (_r == 0); }
+:SUBB_r4_A is L0=0x24 ; L1=0xA1 { local _r:1 = r4 - AL; CF = (r4 < AL); HC = (r4 & 0xf) < (AL & 0xf); r4 = _r; ZF = (_r == 0); }
+:SUBB_r5_A is L0=0x25 ; L1=0xA1 { local _r:1 = r5 - AL; CF = (r5 < AL); HC = (r5 & 0xf) < (AL & 0xf); r5 = _r; ZF = (_r == 0); }
+:SUBB_r6_A is L0=0x26 ; L1=0xA1 { local _r:1 = r6 - AL; CF = (r6 < AL); HC = (r6 & 0xf) < (AL & 0xf); r6 = _r; ZF = (_r == 0); }
+:SUBB_r7_A is L0=0x27 ; L1=0xA1 { local _r:1 = r7 - AL; CF = (r7 < AL); HC = (r7 & 0xf) < (AL & 0xf); r7 = _r; ZF = (_r == 0); }
+:SUBB_PSWH_A is L0=0xA2 ; L1=0xA1 { local _r:1 = PSWH - AL; CF = (PSWH < AL); HC = (PSWH & 0xf) < (AL & 0xf); PSWH = _r; ZF = (_r == 0); }
+:SUBB_PSWL_A is L0=0xA3 ; L1=0xA1 { local _r:1 = PSWL - AL; CF = (PSWL < AL); HC = (PSWL & 0xf) < (AL & 0xf); PSWL = _r; ZF = (_r == 0); }
+:SUBB_off_A L1 is L0=0xC4 ; L1 ; L2=0xA1 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); HC = (*:1 ea0 & 0xf) < (AL & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xA1 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); HC = (*:1 ea0 & 0xf) < (AL & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_DP_A is L0=0xC2 ; L1=0xA1 { local ea0:2 = DP; local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); HC = (*:1 ea0 & 0xf) < (AL & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xA1 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); HC = (*:1 ea0 & 0xf) < (AL & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xA1 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); HC = (*:1 ea0 & 0xf) < (AL & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xA1 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 - AL; CF = (*:1 ea0 < AL); HC = (*:1 ea0 & 0xf) < (AL & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_r0_off L2 is L0=0x20 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r0 - *:1 ea0; CF = (r0 < *:1 ea0); HC = (r0 & 0xf) < (*:1 ea0 & 0xf); r0 = _r; ZF = (_r == 0); }
+:SUBB_r1_off L2 is L0=0x21 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r1 - *:1 ea0; CF = (r1 < *:1 ea0); HC = (r1 & 0xf) < (*:1 ea0 & 0xf); r1 = _r; ZF = (_r == 0); }
+:SUBB_r2_off L2 is L0=0x22 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r2 - *:1 ea0; CF = (r2 < *:1 ea0); HC = (r2 & 0xf) < (*:1 ea0 & 0xf); r2 = _r; ZF = (_r == 0); }
+:SUBB_r3_off L2 is L0=0x23 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r3 - *:1 ea0; CF = (r3 < *:1 ea0); HC = (r3 & 0xf) < (*:1 ea0 & 0xf); r3 = _r; ZF = (_r == 0); }
+:SUBB_r4_off L2 is L0=0x24 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r4 - *:1 ea0; CF = (r4 < *:1 ea0); HC = (r4 & 0xf) < (*:1 ea0 & 0xf); r4 = _r; ZF = (_r == 0); }
+:SUBB_r5_off L2 is L0=0x25 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r5 - *:1 ea0; CF = (r5 < *:1 ea0); HC = (r5 & 0xf) < (*:1 ea0 & 0xf); r5 = _r; ZF = (_r == 0); }
+:SUBB_r6_off L2 is L0=0x26 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r6 - *:1 ea0; CF = (r6 < *:1 ea0); HC = (r6 & 0xf) < (*:1 ea0 & 0xf); r6 = _r; ZF = (_r == 0); }
+:SUBB_r7_off L2 is L0=0x27 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = r7 - *:1 ea0; CF = (r7 < *:1 ea0); HC = (r7 & 0xf) < (*:1 ea0 & 0xf); r7 = _r; ZF = (_r == 0); }
+:SUBB_PSWH_off L2 is L0=0xA2 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWH - *:1 ea0; CF = (PSWH < *:1 ea0); HC = (PSWH & 0xf) < (*:1 ea0 & 0xf); PSWH = _r; ZF = (_r == 0); }
+:SUBB_PSWL_off L2 is L0=0xA3 ; L1=0xA3 ; L2 { local ea0:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = PSWL - *:1 ea0; CF = (PSWL < *:1 ea0); HC = (PSWL & 0xf) < (*:1 ea0 & 0xf); PSWL = _r; ZF = (_r == 0); }
+:SUBB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xA3 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xA3 ; L3 { local ea0:2 = zext(L1:2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_DP_off L2 is L0=0xC2 ; L1=0xA3 ; L2 { local ea0:2 = DP; local ea1:2 = (((LRB >> 5) << 8) | zext(L2:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xA3 ; L3 { local ea0:2 = (USP + sext(S1:2)); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xA3 ; L3 { local ea0:2 = (W1 + X1); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xA3 ; L3 { local ea0:2 = (W1 + X2); local ea1:2 = (((LRB >> 5) << 8) | zext(L3:2)); local _r:1 = *:1 ea0 - *:1 ea1; CF = (*:1 ea0 < *:1 ea1); HC = (*:1 ea0 & 0xf) < (*:1 ea1 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_r0_imm L2 is L0=0x20 ; L1=0xA0 ; L2 { local _r:1 = r0 - L2; CF = (r0 < L2); HC = (r0 & 0xf) < (L2 & 0xf); r0 = _r; ZF = (_r == 0); }
+:SUBB_r1_imm L2 is L0=0x21 ; L1=0xA0 ; L2 { local _r:1 = r1 - L2; CF = (r1 < L2); HC = (r1 & 0xf) < (L2 & 0xf); r1 = _r; ZF = (_r == 0); }
+:SUBB_r2_imm L2 is L0=0x22 ; L1=0xA0 ; L2 { local _r:1 = r2 - L2; CF = (r2 < L2); HC = (r2 & 0xf) < (L2 & 0xf); r2 = _r; ZF = (_r == 0); }
+:SUBB_r3_imm L2 is L0=0x23 ; L1=0xA0 ; L2 { local _r:1 = r3 - L2; CF = (r3 < L2); HC = (r3 & 0xf) < (L2 & 0xf); r3 = _r; ZF = (_r == 0); }
+:SUBB_r4_imm L2 is L0=0x24 ; L1=0xA0 ; L2 { local _r:1 = r4 - L2; CF = (r4 < L2); HC = (r4 & 0xf) < (L2 & 0xf); r4 = _r; ZF = (_r == 0); }
+:SUBB_r5_imm L2 is L0=0x25 ; L1=0xA0 ; L2 { local _r:1 = r5 - L2; CF = (r5 < L2); HC = (r5 & 0xf) < (L2 & 0xf); r5 = _r; ZF = (_r == 0); }
+:SUBB_r6_imm L2 is L0=0x26 ; L1=0xA0 ; L2 { local _r:1 = r6 - L2; CF = (r6 < L2); HC = (r6 & 0xf) < (L2 & 0xf); r6 = _r; ZF = (_r == 0); }
+:SUBB_r7_imm L2 is L0=0x27 ; L1=0xA0 ; L2 { local _r:1 = r7 - L2; CF = (r7 < L2); HC = (r7 & 0xf) < (L2 & 0xf); r7 = _r; ZF = (_r == 0); }
+:SUBB_PSWH_imm L2 is L0=0xA2 ; L1=0xA0 ; L2 { local _r:1 = PSWH - L2; CF = (PSWH < L2); HC = (PSWH & 0xf) < (L2 & 0xf); PSWH = _r; ZF = (_r == 0); }
+:SUBB_PSWL_imm L2 is L0=0xA3 ; L1=0xA0 ; L2 { local _r:1 = PSWL - L2; CF = (PSWL < L2); HC = (PSWL & 0xf) < (L2 & 0xf); PSWL = _r; ZF = (_r == 0); }
+:SUBB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xA0 ; L3 { local ea0:2 = (((LRB >> 5) << 8) | zext(L1:2)); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); HC = (*:1 ea0 & 0xf) < (L3 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xA0 ; L3 { local ea0:2 = zext(L1:2); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); HC = (*:1 ea0 & 0xf) < (L3 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_DP_imm L2 is L0=0xC2 ; L1=0xA0 ; L2 { local ea0:2 = DP; local _r:1 = *:1 ea0 - L2; CF = (*:1 ea0 < L2); HC = (*:1 ea0 & 0xf) < (L2 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xA0 ; L3 { local ea0:2 = (USP + sext(S1:2)); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); HC = (*:1 ea0 & 0xf) < (L3 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xA0 ; L3 { local ea0:2 = (W1 + X1); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); HC = (*:1 ea0 & 0xf) < (L3 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
+:SUBB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xA0 ; L3 { local ea0:2 = (W1 + X2); local _r:1 = *:1 ea0 - L3; CF = (*:1 ea0 < L3); HC = (*:1 ea0 & 0xf) < (L3 & 0xf); *:1 ea0 = _r; ZF = (_r == 0); }
 :SWAP is DD=1 & L0=0x83 { local _t:1 = AL; AL = AH; AH = _t; }
 :SWAPB is DD=0 & L0=0x83 { local _t:1 = AL; AL = AH; AH = _t; }
 :TBR_r0 is L0=0x20 ; L1=0x13 {  }
