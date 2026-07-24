@@ -7,8 +7,9 @@
 *.gpr
 *.lock
 *.ghidra/
-ghidra_*/
 .ghidra/
+# an extracted Ghidra install at the repo root (not tools/ghidra_scripts)
+/ghidra_*/
 
 # Python
 __pycache__/
