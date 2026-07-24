@@ -60,3 +60,27 @@ The Ghidra mnemonics fold the fixed register/addressing signature into one token
 (`L_A_DP`) and expose only the variable operands, because SLEIGH permits only
 bound operands after the mnemonic; the decode, lengths, DD mode and branch
 targets are identical to `dasm662`.
+
+## Decompiler output
+
+With full instruction semantics the decompiler recovers idiomatic C. From the
+function containing the `LCB A, 06cd2h[X1]` ROM lookup at `0x0507`, Honda's
+map-table reads come out as ordinary array indexing:
+
+```c
+bVar5 = *pbVar18 & (&DAT_6cd2)[*(char *)((in_LRB >> 5) << 8 | 0x2a)];
+if (*(byte *)((in_LRB >> 5) << 8 | 0x33) <= (byte)(&DAT_6cea)[bVar5]) { ... }
+for (puVar16 = &DAT_6d08; uRAM00ac < *puVar16; puVar16 = puVar16 + 1) { ... }
+```
+
+and from the reset/NMI handler at `0x003c`, the `MOV DP,#9` / `JRNZ` delay loop
+and the `CAL` return-address push:
+
+```c
+cVar13 = '\t';
+do { ...; cVar13 = cVar13 + -1; } while (cVar13 != '\0');   // JRNZ DPL
+*in_SSP = 0x60e;                                            // CAL pushes return
+```
+
+`DIV` likewise renders as real arithmetic — `CONCAT22(hi,lo) / (uint)divisor`,
+i.e. the manual's `(er0,A) ÷ er2`.

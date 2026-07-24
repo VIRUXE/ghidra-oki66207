@@ -83,25 +83,37 @@ def indirect_ea(rest):
         return m.group(1)
     return None
 
-def indirect_body(rest, call):
+def indirect_ctl(rest, opsyms, call):
+    """Indirect J/CAL: strip one bracket, target = VALUE of the inner operand."""
+    inner = strip_bracket(rest)
+    if inner is None:
+        return ""
+    fields = iter([nm for (k, nm) in opsyms if k in ("imm16", "n8", "s8")])
+    def pull():
+        return next(fields)
+    eas = []
+    try:
+        v = value_of(inner, pull, eas)
+    except StopIteration:
+        return ""
+    if v is None:
+        return ""
     kw = "call" if call else "goto"
-    ea = indirect_ea(rest)
-    if ea:
-        return "%s [%s];" % (kw, ea)
-    return "local t:2 = 0:2; %s [t];" % kw  # complex double-indirect
+    push = "*:2 SSP = inst_next; SSP = SSP - 2; " if call else ""
+    return " ".join(eas + [push + "local _t:2 = %s;" % v, "%s [_t];" % kw])
 
 BITOPS = {"SB", "RB", "MB", "MBR", "TBR", "JBS", "JBR"}
 WORDREG = {"A", "X1", "X2", "DP", "USP", "SSP", "LRB", "PSW"}
 
 def width_of(mnem):
-    if mnem in BITOPS:
+    if mnem in BITOPS or mnem == "XNBL":
         return 1
     if mnem == "SUB":
         return 2
     return 1 if mnem.endswith("B") else 2
 
 def base_op(mnem):
-    if mnem == "SUB" or mnem in BITOPS:
+    if mnem in ("SUB", "XNBL") or mnem in BITOPS:
         return mnem
     if len(mnem) > 1 and mnem.endswith("B"):
         return mnem[:-1]
@@ -146,12 +158,34 @@ def piece_expr(piece, pull, width, eas):
         ea = "(USP + sext(%s:2))" % pull()
     if ea is None and re.match(r"^N'?8$", piece):
         ea = "zext(%s:2)" % pull()
+    # --- ROM-table-reference address forms (LC/LCB/CMPC/CMPCB) ---
+    if ea is None and re.match(r"^N'?16$", piece):        # direct 16-bit address
+        ea = "%s" % pull()
+    if ea is None:                                        # base16 + memory index
+        m = re.match(r"^N'?16\[(off N'?8|N'?8)\]$", piece)
+        if m:
+            inner = m.group(1)                            # N8 byte precedes the imm16
+            iea = (("(((LRB >> 5) << 8) | zext(%s:2))" % pull())
+                   if inner.startswith("off") else ("zext(%s:2)" % pull()))
+            n = len(eas)
+            eas.append("local ea%d:2 = %s;" % (n, iea))
+            ea = "(%s + *:2 ea%d)" % (pull(), n)
     if ea is None:
-        return None  # unhandled (e.g. double-indirect) -> caller emits no semantics
+        return None  # unhandled -> caller emits no semantics
     n = len(eas)
     eas.append("local ea%d:2 = %s;" % (n, ea))
     acc = "*:%d ea%d" % (width, n)
     return dict(read=acc, lhs=acc, mem=True, bit=bit)
+
+def value_of(piece, pull, eas):
+    """VALUE of an operand (16-bit), used by indirect J/CAL and ROM-ref brackets.
+    Registers yield their contents; memory operands yield the word stored there."""
+    p = piece_expr(piece.strip(), pull, 2, eas)
+    return None if p is None else p["read"]
+
+def strip_bracket(s):
+    s = s.strip()
+    return s[1:-1].strip() if s.startswith("[") and s.endswith("]") else None
 
 def data_semantics(mnem, rest, opsyms):
     width = width_of(mnem)
@@ -161,6 +195,64 @@ def data_semantics(mnem, rest, opsyms):
         return next(fields)
     eas = []
     pieces = [p for p in (x.strip() for x in rest.split(",")) if p] if rest else []
+
+    # ---- forms whose operand syntax differs from the plain RAM addressing ----
+    try:
+        # Indirect CAL: "CAL [X]" -> push return, call the VALUE of X.
+        # (the .op table tags these -UN, so they arrive here rather than as -UL)
+        if base == "CAL" and len(pieces) == 1:
+            inner = strip_bracket(pieces[0])
+            if inner is not None:
+                v = value_of(inner, pull, eas)
+                if v is not None:
+                    return " ".join(eas + ["local _t:2 = %s;" % v,
+                                           "*:2 SSP = inst_next; SSP = SSP - 2;",
+                                           "call [_t];"])
+            return ""
+
+        # ROM table reference: LC/LCB (load) and CMPC/CMPCB (compare).
+        # Address = VALUE of the bracketed operand, or the direct/indexed form.
+        if base in ("LC", "CMPC") and len(pieces) == 2:
+            inner = strip_bracket(pieces[1])
+            if inner is not None:                      # [X] -> ROM[value of X]
+                addr = value_of(inner, pull, eas)
+            else:                                      # N16 / N16[ptr] -> ROM[ea]
+                p = piece_expr(pieces[1], pull, 2, eas)
+                addr = None if p is None else "ea%d" % (len(eas) - 1)
+            if addr is None:
+                return ""
+            n = len(eas)
+            eas.append("local ra%d:2 = %s;" % (n, addr))
+            src = "*:%d ra%d" % (width, n)
+            acc = "A" if width == 2 else "AL"
+            if base == "LC":
+                return " ".join(eas + ["%s = %s;" % (acc, src), "ZF = (%s == 0);" % acc])
+            return " ".join(eas + ["CF = (%s < %s);" % (acc, src),
+                                   "ZF = (%s == %s);" % (acc, src)])
+
+        # Register-indirect bit addressing: bit index is A[2:0] (manual Table 3-32)
+        if base in ("SBR", "RBR", "TBR", "MBR"):
+            tgt = pieces[-1] if base != "MBR" else (
+                pieces[1] if pieces[0] == "C" else pieces[0])
+            o = piece_expr(tgt, pull, 1, eas)
+            if o is None:
+                return ""
+            pre = eas + ["local _sh:1 = AL & 7;", "local _m:1 = 1 << _sh;"]
+            if base == "TBR":
+                return " ".join(pre + ["ZF = (%s & _m) == 0;" % o["read"]])
+            if base == "SBR":
+                return " ".join(pre + ["ZF = (%s & _m) == 0;" % o["read"],
+                                       "%s = %s | _m;" % (o["lhs"], o["read"])])
+            if base == "RBR":
+                return " ".join(pre + ["ZF = (%s & _m) == 0;" % o["read"],
+                                       "%s = %s & ~_m;" % (o["lhs"], o["read"])])
+            if pieces[0] == "C":                       # MBR C, obj  -> C <- obj.bit
+                return " ".join(pre + ["CF = (%s & _m) != 0;" % o["read"]])
+            return " ".join(pre + [                    # MBR obj, C  -> obj.bit <- C
+                "%s = (%s & ~_m) | (CF * _m);" % (o["lhs"], o["read"])])
+    except StopIteration:
+        return ""
+
     try:
         parsed = [piece_expr(p, pull, width, eas) for p in pieces]
     except StopIteration:
@@ -226,9 +318,12 @@ def data_semantics(mnem, rest, opsyms):
         o = parsed[0]
         op = "+" if base == "INC" else "-"
         S += ["local _r:%d = %s %s 1;" % (width, o["read"], op),
+              "HC = (%s & 0xf) %s 1 > 0xf;" % (o["read"], op),
               "%s = _r;" % o["lhs"], "ZF = (_r == 0);"]
     elif base == "CLR" and len(parsed) == 1:
-        S += ["%s = 0;" % parsed[0]["lhs"], "ZF = 1;"]
+        S.append("%s = 0;" % parsed[0]["lhs"])
+        if pieces[0].strip() == "A":          # only CLR/CLRB A touch ZF
+            S.append("ZF = 1;")
     elif base in ("ROL", "ROR", "SLL", "SRL", "SRA") and len(parsed) == 1:
         o = parsed[0]
         if base == "ROL":
@@ -250,10 +345,13 @@ def data_semantics(mnem, rest, opsyms):
         else:  # SRL logical right shift
             S += ["CF = (%s & 1) != 0;" % o["read"],
                   "local _r:%d = %s >> 1;" % (width, o["read"])]
-        S += ["%s = _r;" % o["lhs"], "ZF = (_r == 0);"]
+        S.append("%s = _r;" % o["lhs"])   # shifts/rotates set CF only
     elif base == "SWAP":
-        S += ["local _t:1 = AL;", "AL = AH;", "AH = _t;"]
-    elif base in ("XCHG", "XNBL") and two() and base == "XCHG":
+        if mnem == "SWAPB":                   # A[7:4] <-> A[3:0]
+            S.append("AL = (AL >> 4) | (AL << 4);")
+        else:                                 # A[15:8] <-> A[7:0]
+            S += ["local _t:1 = AL;", "AL = AH;", "AH = _t;"]
+    elif base == "XCHG" and two():
         a, b = parsed
         S += ["local _t:%d = %s;" % (width, a["read"]),
               "%s = %s;" % (a["lhs"], b["read"]), "%s = _t;" % b["lhs"]]
@@ -303,16 +401,21 @@ def data_semantics(mnem, rest, opsyms):
               "if (_hi == 0) goto <da_do>;", "_adj = _adj + 0x60; CF = 1;",
               "<da_do>",
               "AL = AL %s _adj;" % sgn, "HC = 0;"]
+    elif base == "XNBL" and two():
+        m = parsed[1]
+        S += ["local _an:1 = AL & 0xf;",
+              "AL = (AL & 0xf0) | (%s & 0xf);" % m["read"],
+              "%s = (%s & 0xf0) | _an;" % (m["lhs"], m["read"])]
     elif base == "RC":
         S.append("CF = 0;")
     elif base == "SC":
         S.append("CF = 1;")
     elif base in ("PUSHS", "PUSHU") and len(parsed) == 1:
         sp = "SSP" if base == "PUSHS" else "USP"
-        S += ["%s = %s - 2;" % (sp, sp), "*:2 %s = %s;" % (sp, parsed[0]["read"])]
+        S += ["*:2 %s = %s;" % (sp, parsed[0]["read"]), "%s = %s - 2;" % (sp, sp)]
     elif base in ("POPS", "POPU") and len(parsed) == 1:
         sp = "SSP" if base == "POPS" else "USP"
-        S += ["%s = *:2 %s;" % (parsed[0]["lhs"], sp), "%s = %s + 2;" % (sp, sp)]
+        S += ["%s = %s + 2;" % (sp, sp), "%s = *:2 %s;" % (parsed[0]["lhs"], sp)]
     else:
         return ""  # DAA/DAS/MUL/DIV/EXTND/TBR/... : decode only
     return " ".join(S)
@@ -416,12 +519,11 @@ for instr, dd, cond, opc in records:
             tgt = "addr16"
         else:
             tgt = None
-        push = "SSP = SSP - 2; *:2 SSP = inst_next; "
+        push = "*:2 SSP = inst_next; SSP = SSP - 2; "
         if tgt:
             body = push + "call %s;" % tgt
         else:
-            ea = indirect_ea(rest)
-            body = push + ("call [%s];" % ea if ea else "local t:2 = 0:2; call [t];")
+            body = indirect_ctl(rest, opsyms, True)
     elif cond == 'C':                     # conditional / bit-test / loop branch
         if mnem in COND:
             body = "if (%s) goto rel8;" % COND[mnem]
@@ -431,14 +533,16 @@ for instr, dd, cond, opc in records:
             body = "DPL = DPL - 1; if (DPL != 0) goto rel8;"
     elif cond == 'I':
         if mnem in ("RT", "RTI"):         # pop return address from system stack
-            body = "local ra:2 = *:2 SSP; SSP = SSP + 2; return [ra];"
+            body = "SSP = SSP + 2; local ra:2 = *:2 SSP; return [ra];"
+        elif mnem == "BRK":               # system reset: PC <- [0x0002] (Table 1-1)
+            body = "local rv:2 = *:2 0x0002:2; goto [rv];"
         elif mnem == "J":
-            body = indirect_body(rest, call=False)
+            body = indirect_ctl(rest, opsyms, False)
     elif cond == 'V':                     # VCAL n: push return, call via vector table
         m = re.search(r"VCAL\s+(\d)", instr)
         if m:
             vaddr = 0x0028 + 2 * int(m.group(1))
-            body = ("SSP = SSP - 2; *:2 SSP = inst_next; "
+            body = ("*:2 SSP = inst_next; SSP = SSP - 2; "
                     "local p:2 = *:2 0x%04x:2; call [p];" % vaddr)
     else:                                 # cond 'N' : data / arithmetic / logic / bit
         body = data_semantics(mnem, rest, opsyms)

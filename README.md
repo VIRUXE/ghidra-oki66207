@@ -62,19 +62,35 @@ python3 tools/gen_sleigh.py src/66207.op \
   (`(er0,A)÷er2`, remainder in `er1`), `EXTND` (sign-extend `AL`→`A`) and
   `DAA/DAS` (BCD adjust, using a computed half-carry `HC`) all emit p-code, so
   the decompiler renders them as real `*` / `/` / `%` arithmetic.
-- **Known limits** — `XNBL` (nibble exchange) decodes but has no p-code; `rN`/`erN`
-  are modeled as fixed registers (the LRB-banked register file is not tracked), so
-  byte ops on the accumulator can surface `extraout_AH` artifacts; VCAL-driven DD
-  changes aren't followed statically. Good enough for reading and reasoning about
-  the code, not a cycle-exact emulator.
+- **ROM table reference** — `LC/LCB/CMPC/CMPCB` model every addressing form
+  (direct `N16`, `[reg]`, `[[DP]]`, `[off N8]`, `N16[X1]`, `N16[off N8]` …), so
+  Honda's fuel/ignition map lookups decompile as ordinary C array indexing,
+  e.g. `(&DAT_6cd2)[idx]`.
+- **Register-indirect bit ops** — `SBR/RBR/TBR/MBR` take their bit index from
+  `A[2:0]` (manual Table 3-32) and are modeled as such.
+- **Indirect `J`/`CAL`** — the `.op` table tags indirect `CAL [X]` as a plain
+  operation, so these are decoded specially: one bracket is stripped and the
+  target is the *value* of the inner operand. That makes indirect calls/jumps
+  produce real references instead of a bogus edge to address 0.
+- **Flag accuracy** — flags follow the manual's per-instruction tables exactly:
+  shifts/rotates set **only CF**; `INC/DEC` set **ZF+HC** (never CF); `CLR/CLRB`
+  set `ZF=1` **only** for the accumulator; logic ops set only ZF; `MOV/L/ST` and
+  the stack ops set none. The system stack pushes store-then-decrement and pop
+  increments-then-reads (Table 3-7), so `SSP` points at the next free slot.
+- **Known limits** — `SMOVI` (opcode `0x04`, absent from the manual's instruction
+  classification) decodes but has no p-code; it appears in neither the OEM P28 nor
+  the D16Z6 ROM. `rN`/`erN` are modeled as fixed registers (the LRB-banked register
+  file is not tracked), so byte ops on the accumulator can surface `extraout_AH`
+  artifacts; VCAL-driven DD changes aren't followed statically. Good enough for
+  reading and reasoning about the code, not a cycle-exact emulator.
 
 ## Validation
 
 Cross-checked against `dasm662` on the OEM **P28** ROM: identical decode
 address-for-address (DD mode + every branch target); whole-ROM auto-analysis
-yields ~10,861 instructions / ~425 functions / ~698 call + ~2742 jump refs, and
+yields ~10,858 instructions / ~426 functions / ~699 call + ~2755 jump refs, and
 the decompiler recovers the boot handler's bit-tests, `JRNZ` loops and call-stack
-pushes as sensible C. See
+pushes, and ROM map lookups as C array indexing. See
 [`docs/ghidra-validation-p28.md`](docs/ghidra-validation-p28.md).
 
 ## Related
