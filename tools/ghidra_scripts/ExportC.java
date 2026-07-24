@@ -22,7 +22,10 @@ public class ExportC extends GhidraScript {
 
     Listing l = currentProgram.getListing();
     List<Function> fns = new ArrayList<>();
-    for (Function f : l.getFunctions(true)) fns.add(f);
+    for (Function f : l.getFunctions(true)) {
+      if (f.isThunk()) continue;   // body duplicates its target
+      fns.add(f);
+    }
     fns.sort(Comparator.comparing(a -> a.getEntryPoint()));
 
     PrintWriter all = new PrintWriter(new FileWriter(new File(outDir, "all.c")));
