@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opinion>
+  <language id="OKI:66207:LE:16:default">
+    <compiler id="default"/>
+    <files>
+      <format name="Raw Binary">
+        <property key="default.base" value="0x0000"/>
+        <property key="default.blockName" value="ROM"/>
+        <property key="default.addrSpace" value="RAM"/>
+        <property key="default.load" value="true"/>
+      </format>
+    </files>
+  </language>
+</opinion>

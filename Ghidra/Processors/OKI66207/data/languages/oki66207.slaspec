@@ -1,0 +1,2640 @@
+# OKI 66201/66207/66301 - auto-generated from 66207.op
+define endian=little;
+define alignment=1;
+
+define space RAM      type=ram_space      size=2 wordsize=1 default;
+define space register type=register_space size=2;
+
+define register offset=0x00 size=2 [ A X1 X2 DP USP SSP LRB PSW PC ];
+define register offset=0x20 size=2 [ er0 er1 er2 er3 ];
+define register offset=0x30 size=1 [ r0 r1 r2 r3 r4 r5 r6 r7 ];
+define register offset=0x40 size=1 [ AL AH PSWL PSWH ];
+# condition-ish flags (not fully computed; present so control flow has edges)
+define register offset=0x50 size=1 [ ZF CF NF GTF BTF RNZF ];
+
+define register offset=0x100 size=4 [ contextreg ];
+define context contextreg
+  DD=(0,0)
+;
+
+# one 8-bit token, many same-width aliases so each byte slot gets a unique name
+define token byte8 (8)
+  L0=(0,7)  L1=(0,7)  L2=(0,7)  L3=(0,7)  L4=(0,7)  L5=(0,7)  L6=(0,7)
+  S0=(0,7) signed  S1=(0,7) signed  S2=(0,7) signed  S3=(0,7) signed
+  srel=(0,7) signed
+;
+define token word16 (16)
+  W0=(0,15) W1=(0,15) W2=(0,15) W3=(0,15) W4=(0,15) W5=(0,15) W6=(0,15)
+  waddr=(0,15)
+;
+
+# jump / call targets
+rel8: reloc  is srel   [ reloc = inst_next + srel; ]  { export *:2 reloc; }
+addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
+
+:ADC_A_imm W1 is DD=1 & L0=0x96 ; W1 {  }
+:ADC_A_er0 is DD=1 & L0=0x18 {  }
+:ADC_A_er1 is DD=1 & L0=0x19 {  }
+:ADC_A_er2 is DD=1 & L0=0x1A {  }
+:ADC_A_er3 is DD=1 & L0=0x1B {  }
+:ADC_A_DP is DD=1 & L0=0x92 ; L1=0x92 {  }
+:ADC_A_X1 is DD=1 & L0=0x90 ; L1=0x92 {  }
+:ADC_A_X2 is DD=1 & L0=0x91 ; L1=0x92 {  }
+:ADC_A_USP is DD=1 & L0=0xA1 ; L1=0x92 {  }
+:ADC_A_SSP is DD=1 & L0=0xA0 ; L1=0x92 {  }
+:ADC_A_LRB is DD=1 & L0=0xA4 ; L1=0x92 {  }
+:ADC_A_off L1 is DD=1 & L0=0x97 ; L1 {  }
+:ADC_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0x92 {  }
+:ADC_A_DP is DD=1 & L0=0xB2 ; L1=0x92 {  }
+:ADC_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0x92 {  }
+:ADC_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0x92 {  }
+:ADC_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0x92 {  }
+:ADC_er0_A is L0=0x44 ; L1=0x91 {  }
+:ADC_er1_A is L0=0x45 ; L1=0x91 {  }
+:ADC_er2_A is L0=0x46 ; L1=0x91 {  }
+:ADC_er3_A is L0=0x47 ; L1=0x91 {  }
+:ADC_DP_A is L0=0x92 ; L1=0x91 {  }
+:ADC_X1_A is L0=0x90 ; L1=0x91 {  }
+:ADC_X2_A is L0=0x91 ; L1=0x91 {  }
+:ADC_USP_A is L0=0xA1 ; L1=0x91 {  }
+:ADC_SSP_A is L0=0xA0 ; L1=0x91 {  }
+:ADC_LRB_A is L0=0xA4 ; L1=0x91 {  }
+:ADC_off_A L1 is L0=0xB4 ; L1 ; L2=0x91 {  }
+:ADC_zp_A L1 is L0=0xB5 ; L1 ; L2=0x91 {  }
+:ADC_DP_A is L0=0xB2 ; L1=0x91 {  }
+:ADC_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0x91 {  }
+:ADC_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0x91 {  }
+:ADC_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0x91 {  }
+:ADC_er0_off L2 is L0=0x44 ; L1=0x93 ; L2 {  }
+:ADC_er1_off L2 is L0=0x45 ; L1=0x93 ; L2 {  }
+:ADC_er2_off L2 is L0=0x46 ; L1=0x93 ; L2 {  }
+:ADC_er3_off L2 is L0=0x47 ; L1=0x93 ; L2 {  }
+:ADC_DP_off L2 is L0=0x92 ; L1=0x93 ; L2 {  }
+:ADC_X1_off L2 is L0=0x90 ; L1=0x93 ; L2 {  }
+:ADC_X2_off L2 is L0=0x91 ; L1=0x93 ; L2 {  }
+:ADC_USP_off L2 is L0=0xA1 ; L1=0x93 ; L2 {  }
+:ADC_SSP_off L2 is L0=0xA0 ; L1=0x93 ; L2 {  }
+:ADC_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0x93 ; L3 {  }
+:ADC_zp_off L1, L3 is L0=0xB5 ; L1 ; L2=0x93 ; L3 {  }
+:ADC_DP_off L2 is L0=0xB2 ; L1=0x93 ; L2 {  }
+:ADC_usp_USP_off S1, L3 is L0=0xB3 ; S1 ; L2=0x93 ; L3 {  }
+:ADC_n_X1_off W1, L3 is L0=0xB0 ; W1 ; L2=0x93 ; L3 {  }
+:ADC_n_X2_off W1, L3 is L0=0xB1 ; W1 ; L2=0x93 ; L3 {  }
+:ADC_er0_imm W2 is L0=0x44 ; L1=0x90 ; W2 {  }
+:ADC_er1_imm W2 is L0=0x45 ; L1=0x90 ; W2 {  }
+:ADC_er2_imm W2 is L0=0x46 ; L1=0x90 ; W2 {  }
+:ADC_er3_imm W2 is L0=0x47 ; L1=0x90 ; W2 {  }
+:ADC_DP_imm W2 is L0=0x92 ; L1=0x90 ; W2 {  }
+:ADC_X1_imm W2 is L0=0x90 ; L1=0x90 ; W2 {  }
+:ADC_X2_imm W2 is L0=0x91 ; L1=0x90 ; W2 {  }
+:ADC_USP_imm W2 is L0=0xA1 ; L1=0x90 ; W2 {  }
+:ADC_SSP_imm W2 is L0=0xA0 ; L1=0x90 ; W2 {  }
+:ADC_LRB_imm W2 is L0=0xA4 ; L1=0x90 ; W2 {  }
+:ADC_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0x90 ; W3 {  }
+:ADC_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0x90 ; W3 {  }
+:ADC_DP_imm W2 is L0=0xB2 ; L1=0x90 ; W2 {  }
+:ADC_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0x90 ; W3 {  }
+:ADC_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0x90 ; W3 {  }
+:ADC_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0x90 ; W3 {  }
+:ADCB_A_imm L1 is DD=0 & L0=0x96 ; L1 {  }
+:ADCB_A_r0 is DD=0 & L0=0x18 {  }
+:ADCB_A_r1 is DD=0 & L0=0x19 {  }
+:ADCB_A_r2 is DD=0 & L0=0x1A {  }
+:ADCB_A_r3 is DD=0 & L0=0x1B {  }
+:ADCB_A_r4 is DD=0 & L0=0x1C {  }
+:ADCB_A_r5 is DD=0 & L0=0x1D {  }
+:ADCB_A_r6 is DD=0 & L0=0x1E {  }
+:ADCB_A_r7 is DD=0 & L0=0x1F {  }
+:ADCB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x92 {  }
+:ADCB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x92 {  }
+:ADCB_A_off L1 is DD=0 & L0=0x97 ; L1 {  }
+:ADCB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x92 {  }
+:ADCB_A_DP is DD=0 & L0=0xC2 ; L1=0x97 {  }
+:ADCB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x92 {  }
+:ADCB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x92 {  }
+:ADCB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x92 {  }
+:ADCB_r0_A is L0=0x20 ; L1=0x91 {  }
+:ADCB_r1_A is L0=0x21 ; L1=0x91 {  }
+:ADCB_r2_A is L0=0x22 ; L1=0x91 {  }
+:ADCB_r3_A is L0=0x23 ; L1=0x91 {  }
+:ADCB_r4_A is L0=0x24 ; L1=0x91 {  }
+:ADCB_r5_A is L0=0x25 ; L1=0x91 {  }
+:ADCB_r6_A is L0=0x26 ; L1=0x91 {  }
+:ADCB_r7_A is L0=0x27 ; L1=0x91 {  }
+:ADCB_PSWH_A is L0=0xA2 ; L1=0x91 {  }
+:ADCB_PSWL_A is L0=0xA3 ; L1=0x91 {  }
+:ADCB_off_A L1 is L0=0xC4 ; L1 ; L2=0x91 {  }
+:ADCB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x91 {  }
+:ADCB_DP_A is L0=0xC2 ; L1=0x91 {  }
+:ADCB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x91 {  }
+:ADCB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x91 {  }
+:ADCB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x91 {  }
+:ADCB_r0_off L2 is L0=0x20 ; L1=0x93 ; L2 {  }
+:ADCB_r1_off L2 is L0=0x21 ; L1=0x93 ; L2 {  }
+:ADCB_r2_off L2 is L0=0x22 ; L1=0x93 ; L2 {  }
+:ADCB_r3_off L2 is L0=0x23 ; L1=0x93 ; L2 {  }
+:ADCB_r4_off L2 is L0=0x24 ; L1=0x93 ; L2 {  }
+:ADCB_r5_off L2 is L0=0x25 ; L1=0x93 ; L2 {  }
+:ADCB_r6_off L2 is L0=0x26 ; L1=0x93 ; L2 {  }
+:ADCB_r7_off L2 is L0=0x27 ; L1=0x93 ; L2 {  }
+:ADCB_PSWH_off L2 is L0=0xA2 ; L1=0x93 ; L2 {  }
+:ADCB_PSWL_off L2 is L0=0xA3 ; L1=0x93 ; L2 {  }
+:ADCB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x93 ; L3 {  }
+:ADCB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0x93 ; L3 {  }
+:ADCB_DP_off L2 is L0=0xC2 ; L1=0x93 ; L2 {  }
+:ADCB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0x93 ; L3 {  }
+:ADCB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0x93 ; L3 {  }
+:ADCB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0x93 ; L3 {  }
+:ADCB_r0_imm L2 is L0=0x20 ; L1=0x90 ; L2 {  }
+:ADCB_r1_imm L2 is L0=0x21 ; L1=0x90 ; L2 {  }
+:ADCB_r2_imm L2 is L0=0x22 ; L1=0x90 ; L2 {  }
+:ADCB_r3_imm L2 is L0=0x23 ; L1=0x90 ; L2 {  }
+:ADCB_r4_imm L2 is L0=0x24 ; L1=0x90 ; L2 {  }
+:ADCB_r5_imm L2 is L0=0x25 ; L1=0x90 ; L2 {  }
+:ADCB_r6_imm L2 is L0=0x26 ; L1=0x90 ; L2 {  }
+:ADCB_r7_imm L2 is L0=0x27 ; L1=0x90 ; L2 {  }
+:ADCB_PSWH_imm L2 is L0=0xA2 ; L1=0x90 ; L2 {  }
+:ADCB_PSWL_imm L2 is L0=0xA3 ; L1=0x90 ; L2 {  }
+:ADCB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x90 ; L3 {  }
+:ADCB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x90 ; L3 {  }
+:ADCB_DP_imm L2 is L0=0xC2 ; L1=0x90 ; L2 {  }
+:ADCB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x90 ; L3 {  }
+:ADCB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x90 ; L3 {  }
+:ADCB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x90 ; L3 {  }
+:ADD_A_imm W1 is DD=1 & L0=0x86 ; W1 {  }
+:ADD_A_er0 is DD=1 & L0=0x08 {  }
+:ADD_A_er1 is DD=1 & L0=0x09 {  }
+:ADD_A_er2 is DD=1 & L0=0x0A {  }
+:ADD_A_er3 is DD=1 & L0=0x0B {  }
+:ADD_A_DP is DD=1 & L0=0x92 ; L1=0x82 {  }
+:ADD_A_X1 is DD=1 & L0=0x90 ; L1=0x82 {  }
+:ADD_A_X2 is DD=1 & L0=0x91 ; L1=0x82 {  }
+:ADD_A_USP is DD=1 & L0=0xA1 ; L1=0x82 {  }
+:ADD_A_SSP is DD=1 & L0=0xA0 ; L1=0x82 {  }
+:ADD_A_LRB is DD=1 & L0=0xA4 ; L1=0x82 {  }
+:ADD_A_off L1 is DD=1 & L0=0x87 ; L1 {  }
+:ADD_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0x82 {  }
+:ADD_A_DP is DD=1 & L0=0xB2 ; L1=0x82 {  }
+:ADD_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0x82 {  }
+:ADD_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0x82 {  }
+:ADD_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0x82 {  }
+:ADD_er0_A is L0=0x44 ; L1=0x81 {  }
+:ADD_er1_A is L0=0x45 ; L1=0x81 {  }
+:ADD_er2_A is L0=0x46 ; L1=0x81 {  }
+:ADD_er3_A is L0=0x47 ; L1=0x81 {  }
+:ADD_DP_A is L0=0x92 ; L1=0x81 {  }
+:ADD_X1_A is L0=0x90 ; L1=0x81 {  }
+:ADD_X2_A is L0=0x91 ; L1=0x81 {  }
+:ADD_USP_A is L0=0xA1 ; L1=0x81 {  }
+:ADD_SSP_A is L0=0xA0 ; L1=0x81 {  }
+:ADD_LRB_A is L0=0xA4 ; L1=0x81 {  }
+:ADD_off_A L1 is L0=0xB4 ; L1 ; L2=0x81 {  }
+:ADD_zp_A L1 is L0=0xB5 ; L1 ; L2=0x81 {  }
+:ADD_DP_A is L0=0xB2 ; L1=0x81 {  }
+:ADD_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0x81 {  }
+:ADD_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0x81 {  }
+:ADD_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0x81 {  }
+:ADD_er0_off L2 is DD=1 & L0=0x44 ; L1=0x83 ; L2 {  }
+:ADD_er1_off L2 is DD=1 & L0=0x45 ; L1=0x83 ; L2 {  }
+:ADD_er2_off L2 is DD=1 & L0=0x46 ; L1=0x83 ; L2 {  }
+:ADD_er3_off L2 is DD=1 & L0=0x47 ; L1=0x83 ; L2 {  }
+:ADD_DP_off L2 is DD=1 & L0=0x92 ; L1=0x83 ; L2 {  }
+:ADD_X1_off L2 is DD=1 & L0=0x90 ; L1=0x83 ; L2 {  }
+:ADD_X2_off L2 is DD=1 & L0=0x91 ; L1=0x83 ; L2 {  }
+:ADD_USP_off L2 is DD=1 & L0=0xA1 ; L1=0x83 ; L2 {  }
+:ADD_SSP_off L2 is DD=1 & L0=0xA0 ; L1=0x83 ; L2 {  }
+:ADD_off_off L1, L3 is DD=1 & L0=0xB4 ; L1 ; L2=0x83 ; L3 {  }
+:ADD_zp_off L1, L3 is DD=1 & L0=0xB5 ; L1 ; L2=0x83 ; L3 {  }
+:ADD_DP_off L2 is DD=1 & L0=0xB2 ; L1=0x83 ; L2 {  }
+:ADD_usp_USP_off S1, L3 is DD=1 & L0=0xB3 ; S1 ; L2=0x83 ; L3 {  }
+:ADD_n_X1_off W1, L3 is DD=1 & L0=0xB0 ; W1 ; L2=0x83 ; L3 {  }
+:ADD_n_X2_off W1, L3 is DD=1 & L0=0xB1 ; W1 ; L2=0x83 ; L3 {  }
+:ADD_er0_imm W2 is L0=0x44 ; L1=0x80 ; W2 {  }
+:ADD_er1_imm W2 is L0=0x45 ; L1=0x80 ; W2 {  }
+:ADD_er2_imm W2 is L0=0x46 ; L1=0x80 ; W2 {  }
+:ADD_er3_imm W2 is L0=0x47 ; L1=0x80 ; W2 {  }
+:ADD_DP_imm W2 is L0=0x92 ; L1=0x80 ; W2 {  }
+:ADD_X1_imm W2 is L0=0x90 ; L1=0x80 ; W2 {  }
+:ADD_X2_imm W2 is L0=0x91 ; L1=0x80 ; W2 {  }
+:ADD_USP_imm W2 is L0=0xA1 ; L1=0x80 ; W2 {  }
+:ADD_SSP_imm W2 is L0=0xA0 ; L1=0x80 ; W2 {  }
+:ADD_LRB_imm W2 is L0=0xA4 ; L1=0x80 ; W2 {  }
+:ADD_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0x80 ; W3 {  }
+:ADD_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0x80 ; W3 {  }
+:ADD_DP_imm W2 is L0=0xB2 ; L1=0x80 ; W2 {  }
+:ADD_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0x80 ; W3 {  }
+:ADD_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0x80 ; W3 {  }
+:ADD_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0x80 ; W3 {  }
+:ADDB_A_imm L1 is DD=0 & L0=0x86 ; L1 {  }
+:ADDB_A_r0 is DD=0 & L0=0x08 {  }
+:ADDB_A_r1 is DD=0 & L0=0x09 {  }
+:ADDB_A_r2 is DD=0 & L0=0x0A {  }
+:ADDB_A_r3 is DD=0 & L0=0x0B {  }
+:ADDB_A_r4 is DD=0 & L0=0x0C {  }
+:ADDB_A_r5 is DD=0 & L0=0x0D {  }
+:ADDB_A_r6 is DD=0 & L0=0x0E {  }
+:ADDB_A_r7 is DD=0 & L0=0x0F {  }
+:ADDB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x82 {  }
+:ADDB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x82 {  }
+:ADDB_A_off L1 is DD=0 & L0=0x87 ; L1 {  }
+:ADDB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x82 {  }
+:ADDB_A_DP is DD=0 & L0=0xC2 ; L1=0x82 {  }
+:ADDB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x82 {  }
+:ADDB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x82 {  }
+:ADDB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x82 {  }
+:ADDB_r0_A is L0=0x20 ; L1=0x81 {  }
+:ADDB_r1_A is L0=0x21 ; L1=0x81 {  }
+:ADDB_r2_A is L0=0x22 ; L1=0x81 {  }
+:ADDB_r3_A is L0=0x23 ; L1=0x81 {  }
+:ADDB_r4_A is L0=0x24 ; L1=0x81 {  }
+:ADDB_r5_A is L0=0x25 ; L1=0x81 {  }
+:ADDB_r6_A is L0=0x26 ; L1=0x81 {  }
+:ADDB_r7_A is L0=0x27 ; L1=0x81 {  }
+:ADDB_PSWH_A is L0=0xA2 ; L1=0x81 {  }
+:ADDB_PSWL_A is L0=0xA3 ; L1=0x81 {  }
+:ADDB_off_A L1 is L0=0xC4 ; L1 ; L2=0x81 {  }
+:ADDB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x81 {  }
+:ADDB_DP_A is L0=0xC2 ; L1=0x81 {  }
+:ADDB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x81 {  }
+:ADDB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x81 {  }
+:ADDB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x81 {  }
+:ADDB_r0_off L2 is L0=0x20 ; L1=0x83 ; L2 {  }
+:ADDB_r1_off L2 is L0=0x21 ; L1=0x83 ; L2 {  }
+:ADDB_r2_off L2 is L0=0x22 ; L1=0x83 ; L2 {  }
+:ADDB_r3_off L2 is L0=0x23 ; L1=0x83 ; L2 {  }
+:ADDB_r4_off L2 is L0=0x24 ; L1=0x83 ; L2 {  }
+:ADDB_r5_off L2 is L0=0x25 ; L1=0x83 ; L2 {  }
+:ADDB_r6_off L2 is L0=0x26 ; L1=0x83 ; L2 {  }
+:ADDB_r7_off L2 is L0=0x27 ; L1=0x83 ; L2 {  }
+:ADDB_PSWH_off L2 is L0=0xA2 ; L1=0x83 ; L2 {  }
+:ADDB_PSWL_off L2 is L0=0xA3 ; L1=0x83 ; L2 {  }
+:ADDB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x83 ; L3 {  }
+:ADDB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0x83 ; L3 {  }
+:ADDB_DP_off L2 is L0=0xC2 ; L1=0x83 ; L2 {  }
+:ADDB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0x83 ; L3 {  }
+:ADDB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0x83 ; L3 {  }
+:ADDB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0x83 ; L3 {  }
+:ADDB_r0_imm L2 is L0=0x20 ; L1=0x80 ; L2 {  }
+:ADDB_r1_imm L2 is L0=0x21 ; L1=0x80 ; L2 {  }
+:ADDB_r2_imm L2 is L0=0x22 ; L1=0x80 ; L2 {  }
+:ADDB_r3_imm L2 is L0=0x23 ; L1=0x80 ; L2 {  }
+:ADDB_r4_imm L2 is L0=0x24 ; L1=0x80 ; L2 {  }
+:ADDB_r5_imm L2 is L0=0x25 ; L1=0x80 ; L2 {  }
+:ADDB_r6_imm L2 is L0=0x26 ; L1=0x80 ; L2 {  }
+:ADDB_r7_imm L2 is L0=0x27 ; L1=0x80 ; L2 {  }
+:ADDB_PSWH_imm L2 is L0=0xA2 ; L1=0x80 ; L2 {  }
+:ADDB_PSWL_imm L2 is L0=0xA3 ; L1=0x80 ; L2 {  }
+:ADDB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x80 ; L3 {  }
+:ADDB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x80 ; L3 {  }
+:ADDB_DP_imm L2 is L0=0xC2 ; L1=0x80 ; L2 {  }
+:ADDB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x80 ; L3 {  }
+:ADDB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x80 ; L3 {  }
+:ADDB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x80 ; L3 {  }
+:AND_er0_A is L0=0x44 ; L1=0xD1 {  }
+:AND_er1_A is L0=0x45 ; L1=0xD1 {  }
+:AND_er2_A is L0=0x46 ; L1=0xD1 {  }
+:AND_er3_A is L0=0x47 ; L1=0xD1 {  }
+:AND_DP_A is L0=0x92 ; L1=0xD1 {  }
+:AND_X1_A is L0=0x90 ; L1=0xD1 {  }
+:AND_X2_A is L0=0x91 ; L1=0xD1 {  }
+:AND_USP_A is L0=0xA1 ; L1=0xD1 {  }
+:AND_SSP_A is L0=0xA0 ; L1=0xD1 {  }
+:AND_LRB_A is L0=0xA4 ; L1=0xD1 {  }
+:AND_off_A L1 is L0=0xB4 ; L1 ; L2=0xD1 {  }
+:AND_zp_A L1 is L0=0xB5 ; L1 ; L2=0xD1 {  }
+:AND_DP_A is L0=0xB2 ; L1=0xD1 {  }
+:AND_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0xD1 {  }
+:AND_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0xD1 {  }
+:AND_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0xD1 {  }
+:AND_A_imm W1 is DD=1 & L0=0xD6 ; W1 {  }
+:AND_A_er0 is DD=1 & L0=0x58 {  }
+:AND_A_er1 is DD=1 & L0=0x59 {  }
+:AND_A_er2 is DD=1 & L0=0x5A {  }
+:AND_A_er3 is DD=1 & L0=0x5B {  }
+:AND_A_DP is DD=1 & L0=0x92 ; L1=0xD2 {  }
+:AND_A_X1 is DD=1 & L0=0x90 ; L1=0xD2 {  }
+:AND_A_X2 is DD=1 & L0=0x91 ; L1=0xD2 {  }
+:AND_A_USP is DD=1 & L0=0xA1 ; L1=0xD2 {  }
+:AND_A_SSP is DD=1 & L0=0xA0 ; L1=0xD2 {  }
+:AND_A_LRB is DD=1 & L0=0xA4 ; L1=0xD2 {  }
+:AND_A_off L1 is DD=1 & L0=0xD7 ; L1 {  }
+:AND_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0xD2 {  }
+:AND_A_DP is DD=1 & L0=0xB2 ; L1=0xD2 {  }
+:AND_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0xD2 {  }
+:AND_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0xD2 {  }
+:AND_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0xD2 {  }
+:AND_er0_off L2 is L0=0x44 ; L1=0xD3 ; L2 {  }
+:AND_er1_off L2 is L0=0x45 ; L1=0xD3 ; L2 {  }
+:AND_er2_off L2 is L0=0x46 ; L1=0xD3 ; L2 {  }
+:AND_er3_off L2 is L0=0x47 ; L1=0xD3 ; L2 {  }
+:AND_DP_off L2 is L0=0x92 ; L1=0xD3 ; L2 {  }
+:AND_X1_off L2 is L0=0x90 ; L1=0xD3 ; L2 {  }
+:AND_X2_off L2 is L0=0x91 ; L1=0xD3 ; L2 {  }
+:AND_USP_off L2 is L0=0xA1 ; L1=0xD3 ; L2 {  }
+:AND_SSP_off L2 is L0=0xA0 ; L1=0xD3 ; L2 {  }
+:AND_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0xD3 ; L3 {  }
+:AND_zp_off L1, L3 is L0=0xB5 ; L1 ; L2=0xD3 ; L3 {  }
+:AND_DP_off L2 is L0=0xB2 ; L1=0xD3 ; L2 {  }
+:AND_usp_USP_off S1, L3 is L0=0xB3 ; S1 ; L2=0xD3 ; L3 {  }
+:AND_n_X1_off W1, L3 is L0=0xB0 ; W1 ; L2=0xD3 ; L3 {  }
+:AND_n_X2_off W1, L3 is L0=0xB1 ; W1 ; L2=0xD3 ; L3 {  }
+:AND_er0_imm W2 is L0=0x44 ; L1=0xD0 ; W2 {  }
+:AND_er1_imm W2 is L0=0x45 ; L1=0xD0 ; W2 {  }
+:AND_er2_imm W2 is L0=0x46 ; L1=0xD0 ; W2 {  }
+:AND_er3_imm W2 is L0=0x47 ; L1=0xD0 ; W2 {  }
+:AND_DP_imm W2 is L0=0x92 ; L1=0xD0 ; W2 {  }
+:AND_X1_imm W2 is L0=0x90 ; L1=0xD0 ; W2 {  }
+:AND_X2_imm W2 is L0=0x91 ; L1=0xD0 ; W2 {  }
+:AND_USP_imm W2 is L0=0xA1 ; L1=0xD0 ; W2 {  }
+:AND_SSP_imm W2 is L0=0xA0 ; L1=0xD0 ; W2 {  }
+:AND_LRB_imm W2 is L0=0xA4 ; L1=0xD0 ; W2 {  }
+:AND_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0xD0 ; W3 {  }
+:AND_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0xD0 ; W3 {  }
+:AND_DP_imm W2 is L0=0xB2 ; L1=0xD0 ; W2 {  }
+:AND_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xD0 ; W3 {  }
+:AND_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xD0 ; W3 {  }
+:AND_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xD0 ; W3 {  }
+:ANDB_A_imm L1 is DD=0 & L0=0xD6 ; L1 {  }
+:ANDB_A_r0 is DD=0 & L0=0x58 {  }
+:ANDB_A_r1 is DD=0 & L0=0x59 {  }
+:ANDB_A_r2 is DD=0 & L0=0x5A {  }
+:ANDB_A_r3 is DD=0 & L0=0x5B {  }
+:ANDB_A_r4 is DD=0 & L0=0x5C {  }
+:ANDB_A_r5 is DD=0 & L0=0x5D {  }
+:ANDB_A_r6 is DD=0 & L0=0x5E {  }
+:ANDB_A_r7 is DD=0 & L0=0x5F {  }
+:ANDB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xD2 {  }
+:ANDB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xD2 {  }
+:ANDB_A_off L1 is DD=0 & L0=0xD7 ; L1 {  }
+:ANDB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xD2 {  }
+:ANDB_A_DP is DD=0 & L0=0xC2 ; L1=0xD2 {  }
+:ANDB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xD2 {  }
+:ANDB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xD2 {  }
+:ANDB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xD2 {  }
+:ANDB_r0_A is L0=0x20 ; L1=0xD1 {  }
+:ANDB_r1_A is L0=0x21 ; L1=0xD1 {  }
+:ANDB_r2_A is L0=0x22 ; L1=0xD1 {  }
+:ANDB_r3_A is L0=0x23 ; L1=0xD1 {  }
+:ANDB_r4_A is L0=0x24 ; L1=0xD1 {  }
+:ANDB_r5_A is L0=0x25 ; L1=0xD1 {  }
+:ANDB_r6_A is L0=0x26 ; L1=0xD1 {  }
+:ANDB_r7_A is L0=0x27 ; L1=0xD1 {  }
+:ANDB_PSWH_A is L0=0xA2 ; L1=0xD1 {  }
+:ANDB_PSWL_A is L0=0xA3 ; L1=0xD1 {  }
+:ANDB_off_A L1 is L0=0xC4 ; L1 ; L2=0xD1 {  }
+:ANDB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xD1 {  }
+:ANDB_DP_A is L0=0xC2 ; L1=0xD1 {  }
+:ANDB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xD1 {  }
+:ANDB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xD1 {  }
+:ANDB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xD1 {  }
+:ANDB_r0_off L2 is L0=0x20 ; L1=0xD3 ; L2 {  }
+:ANDB_r1_off L2 is L0=0x21 ; L1=0xD3 ; L2 {  }
+:ANDB_r2_off L2 is L0=0x22 ; L1=0xD3 ; L2 {  }
+:ANDB_r3_off L2 is L0=0x23 ; L1=0xD3 ; L2 {  }
+:ANDB_r4_off L2 is L0=0x24 ; L1=0xD3 ; L2 {  }
+:ANDB_r5_off L2 is L0=0x25 ; L1=0xD3 ; L2 {  }
+:ANDB_r6_off L2 is L0=0x26 ; L1=0xD3 ; L2 {  }
+:ANDB_r7_off L2 is L0=0x27 ; L1=0xD3 ; L2 {  }
+:ANDB_PSWH_off L2 is L0=0xA2 ; L1=0xD3 ; L2 {  }
+:ANDB_PSWL_off L2 is L0=0xA3 ; L1=0xD3 ; L2 {  }
+:ANDB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xD3 ; L3 {  }
+:ANDB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xD3 ; L3 {  }
+:ANDB_DP_off L2 is L0=0xC2 ; L1=0xD3 ; L2 {  }
+:ANDB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xD3 ; L3 {  }
+:ANDB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xD3 ; L3 {  }
+:ANDB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xD3 ; L3 {  }
+:ANDB_r0_imm L2 is L0=0x20 ; L1=0xD0 ; L2 {  }
+:ANDB_r1_imm L2 is L0=0x21 ; L1=0xD0 ; L2 {  }
+:ANDB_r2_imm L2 is L0=0x22 ; L1=0xD0 ; L2 {  }
+:ANDB_r3_imm L2 is L0=0x23 ; L1=0xD0 ; L2 {  }
+:ANDB_r4_imm L2 is L0=0x24 ; L1=0xD0 ; L2 {  }
+:ANDB_r5_imm L2 is L0=0x25 ; L1=0xD0 ; L2 {  }
+:ANDB_r6_imm L2 is L0=0x26 ; L1=0xD0 ; L2 {  }
+:ANDB_r7_imm L2 is L0=0x27 ; L1=0xD0 ; L2 {  }
+:ANDB_PSWH_imm L2 is L0=0xA2 ; L1=0xD0 ; L2 {  }
+:ANDB_PSWL_imm L2 is L0=0xA3 ; L1=0xD0 ; L2 {  }
+:ANDB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xD0 ; L3 {  }
+:ANDB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xD0 ; L3 {  }
+:ANDB_DP_imm L2 is L0=0xC2 ; L1=0xD0 ; L2 {  }
+:ANDB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xD0 ; L3 {  }
+:ANDB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xD0 ; L3 {  }
+:ANDB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xD0 ; L3 {  }
+:BRK is L0=0xFF {  }
+:CAL addr16 is L0=0x32 ; addr16 { call addr16; }
+:CAL_er0 is L0=0x44 ; L1=0x23 {  }
+:CAL_er1 is L0=0x45 ; L1=0x23 {  }
+:CAL_er2 is L0=0x46 ; L1=0x23 {  }
+:CAL_er3 is L0=0x47 ; L1=0x23 {  }
+:CAL_DP is L0=0x92 ; L1=0x23 {  }
+:CAL_X1 is L0=0x90 ; L1=0x23 {  }
+:CAL_X2 is L0=0x91 ; L1=0x23 {  }
+:CAL_USP is L0=0xA1 ; L1=0x23 {  }
+:CAL_SSP is L0=0xA0 ; L1=0x23 {  }
+:CAL_LRB is L0=0xA4 ; L1=0x23 {  }
+:CAL_off L1 is L0=0xB4 ; L1 ; L2=0x23 {  }
+:CAL_zp L1 is L0=0xB5 ; L1 ; L2=0x23 {  }
+:CAL_DP is L0=0xB2 ; L1=0x23 {  }
+:CAL_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x23 {  }
+:CAL_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x23 {  }
+:CAL_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x23 {  }
+:CLR_A is L0=0xF9 [ DD=1; globalset(inst_next,DD); ] {  }
+:CLR_er0 is L0=0x44 ; L1=0x15 {  }
+:CLR_er1 is L0=0x45 ; L1=0x15 {  }
+:CLR_er2 is L0=0x46 ; L1=0x15 {  }
+:CLR_er3 is L0=0x47 ; L1=0x15 {  }
+:CLR_DP is L0=0x92 ; L1=0x15 {  }
+:CLR_X1 is L0=0x90 ; L1=0x15 {  }
+:CLR_X2 is L0=0x91 ; L1=0x15 {  }
+:CLR_USP is L0=0xA1 ; L1=0x15 {  }
+:CLR_SSP is L0=0xA0 ; L1=0x15 {  }
+:CLR_LRB is L0=0xA4 ; L1=0x15 {  }
+:CLR_off L1 is L0=0xB4 ; L1 ; L2=0x15 {  }
+:CLR_zp L1 is L0=0xB5 ; L1 ; L2=0x15 {  }
+:CLR_DP is L0=0xB2 ; L1=0x15 {  }
+:CLR_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x15 {  }
+:CLR_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x15 {  }
+:CLR_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x15 {  }
+:CLRB_A is L0=0xFA [ DD=0; globalset(inst_next,DD); ] {  }
+:CLRB_r0 is L0=0x20 ; L1=0x15 {  }
+:CLRB_r1 is L0=0x21 ; L1=0x15 {  }
+:CLRB_r2 is L0=0x22 ; L1=0x15 {  }
+:CLRB_r3 is L0=0x23 ; L1=0x15 {  }
+:CLRB_r4 is L0=0x24 ; L1=0x15 {  }
+:CLRB_r5 is L0=0x25 ; L1=0x15 {  }
+:CLRB_r6 is L0=0x26 ; L1=0x15 {  }
+:CLRB_r7 is L0=0x27 ; L1=0x15 {  }
+:CLRB_PSWH is L0=0xA2 ; L1=0x15 {  }
+:CLRB_PSWL is L0=0xA3 ; L1=0x15 {  }
+:CLRB_off L1 is L0=0xC4 ; L1 ; L2=0x15 {  }
+:CLRB_zp L1 is L0=0xC5 ; L1 ; L2=0x15 {  }
+:CLRB_DP is L0=0xC2 ; L1=0x15 {  }
+:CLRB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x15 {  }
+:CLRB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x15 {  }
+:CLRB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x15 {  }
+:CMP_A_imm W1 is DD=1 & L0=0xC6 ; W1 {  }
+:CMP_A_er0 is DD=1 & L0=0x48 {  }
+:CMP_A_er1 is DD=1 & L0=0x49 {  }
+:CMP_A_er2 is DD=1 & L0=0x4A {  }
+:CMP_A_er3 is DD=1 & L0=0x4B {  }
+:CMP_A_DP is DD=1 & L0=0x92 ; L1=0xC2 {  }
+:CMP_A_X1 is DD=1 & L0=0x90 ; L1=0xC2 {  }
+:CMP_A_X2 is DD=1 & L0=0x91 ; L1=0xC2 {  }
+:CMP_A_USP is DD=1 & L0=0xA1 ; L1=0xC2 {  }
+:CMP_A_SSP is DD=1 & L0=0xA0 ; L1=0xC2 {  }
+:CMP_A_LRB is DD=1 & L0=0xA4 ; L1=0xC2 {  }
+:CMP_A_off L1 is DD=1 & L0=0xC7 ; L1 {  }
+:CMP_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0xC2 {  }
+:CMP_A_DP is DD=1 & L0=0xB2 ; L1=0xC2 {  }
+:CMP_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0xC2 {  }
+:CMP_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0xC2 {  }
+:CMP_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0xC2 {  }
+:CMP_er0_A is L0=0x44 ; L1=0xC1 {  }
+:CMP_er1_A is L0=0x45 ; L1=0xC1 {  }
+:CMP_er2_A is L0=0x46 ; L1=0xC1 {  }
+:CMP_er3_A is L0=0x47 ; L1=0xC1 {  }
+:CMP_DP_A is L0=0x92 ; L1=0xC1 {  }
+:CMP_X1_A is L0=0x90 ; L1=0xC1 {  }
+:CMP_X2_A is L0=0x91 ; L1=0xC1 {  }
+:CMP_USP_A is L0=0xA1 ; L1=0xC1 {  }
+:CMP_SSP_A is L0=0xA0 ; L1=0xC1 {  }
+:CMP_LRB_A is L0=0xA4 ; L1=0xC1 {  }
+:CMP_off_A L1 is L0=0xB4 ; L1 ; L2=0xC1 {  }
+:CMP_zp_A L1 is L0=0xB5 ; L1 ; L2=0xC1 {  }
+:CMP_DP_A is L0=0xB2 ; L1=0xC1 {  }
+:CMP_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0xC1 {  }
+:CMP_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0xC1 {  }
+:CMP_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0xC1 {  }
+:CMP_er0_off L2 is L0=0x44 ; L1=0xC3 ; L2 {  }
+:CMP_er1_off L2 is L0=0x45 ; L1=0xC3 ; L2 {  }
+:CMP_er2_off L2 is L0=0x46 ; L1=0xC3 ; L2 {  }
+:CMP_er3_off L2 is L0=0x47 ; L1=0xC3 ; L2 {  }
+:CMP_DP_off L2 is L0=0x92 ; L1=0xC3 ; L2 {  }
+:CMP_X1_off L2 is L0=0x90 ; L1=0xC3 ; L2 {  }
+:CMP_X2_off L2 is L0=0x91 ; L1=0xC3 ; L2 {  }
+:CMP_USP_off L2 is L0=0xA1 ; L1=0xC3 ; L2 {  }
+:CMP_SSP_off L2 is L0=0xA0 ; L1=0xC3 ; L2 {  }
+:CMP_LRB_off L2 is L0=0xA4 ; L1=0xC3 ; L2 {  }
+:CMP_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0xC3 ; L3 {  }
+:CMP_zp_off L1, L3 is L0=0xB5 ; L1 ; L2=0xC3 ; L3 {  }
+:CMP_DP_off L2 is L0=0xB2 ; L1=0xC3 ; L2 {  }
+:CMP_usp_USP_off S1, L3 is L0=0xB3 ; S1 ; L2=0xC3 ; L3 {  }
+:CMP_n_X1_off W1, L3 is L0=0xB0 ; W1 ; L2=0xC3 ; L3 {  }
+:CMP_n_X2_off W1, L3 is L0=0xB1 ; W1 ; L2=0xC3 ; L3 {  }
+:CMP_er0_imm W2 is L0=0x44 ; L1=0xC0 ; W2 {  }
+:CMP_er1_imm W2 is L0=0x45 ; L1=0xC0 ; W2 {  }
+:CMP_er2_imm W2 is L0=0x46 ; L1=0xC0 ; W2 {  }
+:CMP_er3_imm W2 is L0=0x47 ; L1=0xC0 ; W2 {  }
+:CMP_DP_imm W2 is L0=0x92 ; L1=0xC0 ; W2 {  }
+:CMP_X1_imm W2 is L0=0x90 ; L1=0xC0 ; W2 {  }
+:CMP_X2_imm W2 is L0=0x91 ; L1=0xC0 ; W2 {  }
+:CMP_USP_imm W2 is L0=0xA1 ; L1=0xC0 ; W2 {  }
+:CMP_SSP_imm W2 is L0=0xA0 ; L1=0xC0 ; W2 {  }
+:CMP_LRB_imm W2 is L0=0xA4 ; L1=0xC0 ; W2 {  }
+:CMP_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0xC0 ; W3 {  }
+:CMP_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0xC0 ; W3 {  }
+:CMP_DP_imm W2 is L0=0xB2 ; L1=0xC0 ; W2 {  }
+:CMP_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xC0 ; W3 {  }
+:CMP_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xC0 ; W3 {  }
+:CMP_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xC0 ; W3 {  }
+:CMPB_A_imm L1 is DD=0 & L0=0xC6 ; L1 {  }
+:CMPB_A_r0 is DD=0 & L0=0x48 {  }
+:CMPB_A_r1 is DD=0 & L0=0x49 {  }
+:CMPB_A_r2 is DD=0 & L0=0x4A {  }
+:CMPB_A_r3 is DD=0 & L0=0x4B {  }
+:CMPB_A_r4 is DD=0 & L0=0x4C {  }
+:CMPB_A_r5 is DD=0 & L0=0x4D {  }
+:CMPB_A_r6 is DD=0 & L0=0x4E {  }
+:CMPB_A_r7 is DD=0 & L0=0x4F {  }
+:CMPB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xC2 {  }
+:CMPB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xC2 {  }
+:CMPB_A_off L1 is DD=0 & L0=0xC7 ; L1 {  }
+:CMPB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xC2 {  }
+:CMPB_A_DP is DD=0 & L0=0xC2 ; L1=0xC2 {  }
+:CMPB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xC2 {  }
+:CMPB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xC2 {  }
+:CMPB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xC2 {  }
+:CMPB_r0_A is L0=0x20 ; L1=0xC1 {  }
+:CMPB_r1_A is L0=0x21 ; L1=0xC1 {  }
+:CMPB_r2_A is L0=0x22 ; L1=0xC1 {  }
+:CMPB_r3_A is L0=0x23 ; L1=0xC1 {  }
+:CMPB_r4_A is L0=0x24 ; L1=0xC1 {  }
+:CMPB_r5_A is L0=0x25 ; L1=0xC1 {  }
+:CMPB_r6_A is L0=0x26 ; L1=0xC1 {  }
+:CMPB_r7_A is L0=0x27 ; L1=0xC1 {  }
+:CMPB_PSWH_A is L0=0xA2 ; L1=0xC1 {  }
+:CMPB_PSWL_A is L0=0xA3 ; L1=0xC1 {  }
+:CMPB_off_A L1 is L0=0xC4 ; L1 ; L2=0xC1 {  }
+:CMPB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xC1 {  }
+:CMPB_DP_A is L0=0xC2 ; L1=0xC1 {  }
+:CMPB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xC1 {  }
+:CMPB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xC1 {  }
+:CMPB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xC1 {  }
+:CMPB_r0_off L2 is L0=0x20 ; L1=0xC3 ; L2 {  }
+:CMPB_r1_off L2 is L0=0x21 ; L1=0xC3 ; L2 {  }
+:CMPB_r2_off L2 is L0=0x22 ; L1=0xC3 ; L2 {  }
+:CMPB_r3_off L2 is L0=0x23 ; L1=0xC3 ; L2 {  }
+:CMPB_r4_off L2 is L0=0x24 ; L1=0xC3 ; L2 {  }
+:CMPB_r5_off L2 is L0=0x25 ; L1=0xC3 ; L2 {  }
+:CMPB_r6_off L2 is L0=0x26 ; L1=0xC3 ; L2 {  }
+:CMPB_r7_off L2 is L0=0x27 ; L1=0xC3 ; L2 {  }
+:CMPB_PSWH_off L2 is L0=0xA2 ; L1=0xC3 ; L2 {  }
+:CMPB_PSWL_off L2 is L0=0xA3 ; L1=0xC3 ; L2 {  }
+:CMPB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xC3 ; L3 {  }
+:CMPB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xC3 ; L3 {  }
+:CMPB_DP_off L2 is L0=0xC2 ; L1=0xC3 ; L2 {  }
+:CMPB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xC3 ; L3 {  }
+:CMPB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xC3 ; L3 {  }
+:CMPB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xC3 ; L3 {  }
+:CMPB_r0_imm L2 is L0=0x20 ; L1=0xC0 ; L2 {  }
+:CMPB_r1_imm L2 is L0=0x21 ; L1=0xC0 ; L2 {  }
+:CMPB_r2_imm L2 is L0=0x22 ; L1=0xC0 ; L2 {  }
+:CMPB_r3_imm L2 is L0=0x23 ; L1=0xC0 ; L2 {  }
+:CMPB_r4_imm L2 is L0=0x24 ; L1=0xC0 ; L2 {  }
+:CMPB_r5_imm L2 is L0=0x25 ; L1=0xC0 ; L2 {  }
+:CMPB_r6_imm L2 is L0=0x26 ; L1=0xC0 ; L2 {  }
+:CMPB_r7_imm L2 is L0=0x27 ; L1=0xC0 ; L2 {  }
+:CMPB_PSWH_imm L2 is L0=0xA2 ; L1=0xC0 ; L2 {  }
+:CMPB_PSWL_imm L2 is L0=0xA3 ; L1=0xC0 ; L2 {  }
+:CMPB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xC0 ; L3 {  }
+:CMPB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xC0 ; L3 {  }
+:CMPB_DP_imm L2 is L0=0xC2 ; L1=0xC0 ; L2 {  }
+:CMPB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xC0 ; L3 {  }
+:CMPB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xC0 ; L3 {  }
+:CMPB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xC0 ; L3 {  }
+:CMPC_A_n W2 is L0=0x90 ; L1=0x9E ; W2 {  }
+:CMPC_A_er0 is L0=0x44 ; L1=0xAC {  }
+:CMPC_A_er1 is L0=0x45 ; L1=0xAC {  }
+:CMPC_A_er2 is L0=0x46 ; L1=0xAC {  }
+:CMPC_A_er3 is L0=0x47 ; L1=0xAC {  }
+:CMPC_A_DP is L0=0x92 ; L1=0xAC {  }
+:CMPC_A_X1 is L0=0x90 ; L1=0xAC {  }
+:CMPC_A_X2 is L0=0x91 ; L1=0xAC {  }
+:CMPC_A_USP is L0=0xA1 ; L1=0xAC {  }
+:CMPC_A_SSP is L0=0xA0 ; L1=0xAC {  }
+:CMPC_A_LRB is L0=0xA4 ; L1=0xAC {  }
+:CMPC_A_off L1 is L0=0xB4 ; L1 ; L2=0xAC {  }
+:CMPC_A_zp L1 is L0=0xB5 ; L1 ; L2=0xAC {  }
+:CMPC_A_DP is L0=0xB2 ; L1=0xAC {  }
+:CMPC_A_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xAC {  }
+:CMPC_A_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xAC {  }
+:CMPC_A_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xAC {  }
+:CMPC_A_n_DP W2 is L0=0x92 ; L1=0xAD ; W2 {  }
+:CMPC_A_n_X1 W2 is L0=0x90 ; L1=0xAD ; W2 {  }
+:CMPC_A_n_X2 W2 is L0=0x91 ; L1=0xAD ; W2 {  }
+:CMPC_A_n_USP W2 is L0=0xA1 ; L1=0xAD ; W2 {  }
+:CMPC_A_n_off L1, W3 is L0=0xB4 ; L1 ; L2=0xAD ; W3 {  }
+:CMPC_A_n_zp L1, W3 is L0=0xB5 ; L1 ; L2=0xAD ; W3 {  }
+:CMPCB_A_n W2 is L0=0x90 ; L1=0x9F ; W2 {  }
+:CMPCB_A_er0 is L0=0x44 ; L1=0xAE {  }
+:CMPCB_A_er1 is L0=0x45 ; L1=0xAE {  }
+:CMPCB_A_er2 is L0=0x46 ; L1=0xAE {  }
+:CMPCB_A_er3 is L0=0x47 ; L1=0xAE {  }
+:CMPCB_A_DP is L0=0x92 ; L1=0xAE {  }
+:CMPCB_A_X1 is L0=0x90 ; L1=0xAE {  }
+:CMPCB_A_X2 is L0=0x91 ; L1=0xAE {  }
+:CMPCB_A_USP is L0=0xA1 ; L1=0xAE {  }
+:CMPCB_A_SSP is L0=0xA0 ; L1=0xAE {  }
+:CMPCB_A_LRB is L0=0xA4 ; L1=0xAE {  }
+:CMPCB_A_off L1 is L0=0xB4 ; L1 ; L2=0xAE {  }
+:CMPCB_A_zp L1 is L0=0xB5 ; L1 ; L2=0xAE {  }
+:CMPCB_A_DP is L0=0xB2 ; L1=0xAE {  }
+:CMPCB_A_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xAE {  }
+:CMPCB_A_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xAE {  }
+:CMPCB_A_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xAE {  }
+:CMPCB_A_n_DP W2 is L0=0x92 ; L1=0xAF ; W2 {  }
+:CMPCB_A_n_X1 W2 is L0=0x90 ; L1=0xAF ; W2 {  }
+:CMPCB_A_n_X2 W2 is L0=0x91 ; L1=0xAF ; W2 {  }
+:CMPCB_A_n_USP W2 is L0=0xA2 ; L1=0xAF ; W2 {  }
+:CMPCB_A_n_off L1, W3 is L0=0xB4 ; L1 ; L2=0xAF ; W3 {  }
+:CMPCB_A_n_zp L1, W3 is L0=0xB5 ; L1 ; L2=0xAF ; W3 {  }
+:DAA is L0=0x93 {  }
+:DAS is L0=0x94 {  }
+:DEC_er0 is L0=0x44 ; L1=0x17 {  }
+:DEC_er1 is L0=0x45 ; L1=0x17 {  }
+:DEC_er2 is L0=0x46 ; L1=0x17 {  }
+:DEC_er3 is L0=0x47 ; L1=0x17 {  }
+:DEC_DP is L0=0x82 {  }
+:DEC_X1 is L0=0x80 {  }
+:DEC_X2 is L0=0x81 {  }
+:DEC_USP is L0=0xA1 ; L1=0x17 {  }
+:DEC_SSP is L0=0xA0 ; L1=0x17 {  }
+:DEC_LRB is L0=0xFE {  }
+:DEC_off L1 is L0=0xB4 ; L1 ; L2=0x17 {  }
+:DEC_zp L1 is L0=0xB5 ; L1 ; L2=0x17 {  }
+:DEC_DP is L0=0xB2 ; L1=0x17 {  }
+:DEC_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x17 {  }
+:DEC_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x17 {  }
+:DEC_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x17 {  }
+:DECB_r0 is L0=0xB8 {  }
+:DECB_r1 is L0=0xB9 {  }
+:DECB_r2 is L0=0xBA {  }
+:DECB_r3 is L0=0xBB {  }
+:DECB_r4 is L0=0xBC {  }
+:DECB_r5 is L0=0xBD {  }
+:DECB_r6 is L0=0xBE {  }
+:DECB_r7 is L0=0xBF {  }
+:DECB_PSWH is L0=0xA2 ; L1=0x17 {  }
+:DECB_PSWL is L0=0xA3 ; L1=0x17 {  }
+:DECB_off L1 is L0=0xC4 ; L1 ; L2=0x17 {  }
+:DECB_zp L1 is L0=0xC5 ; L1 ; L2=0x17 {  }
+:DECB_DP is L0=0xC2 ; L1=0x17 {  }
+:DECB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x17 {  }
+:DECB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x17 {  }
+:DECB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x17 {  }
+:DIV is L0=0x90 ; L1=0x37 {  }
+:DIVB is L0=0xA2 ; L1=0x36 {  }
+:EXTND is L0=0xF8 [ DD=1; globalset(inst_next,DD); ] {  }
+:INC_er0 is L0=0x44 ; L1=0x16 {  }
+:INC_er1 is L0=0x45 ; L1=0x16 {  }
+:INC_er2 is L0=0x46 ; L1=0x16 {  }
+:INC_er3 is L0=0x47 ; L1=0x16 {  }
+:INC_DP is L0=0x72 {  }
+:INC_X1 is L0=0x70 {  }
+:INC_X2 is L0=0x71 {  }
+:INC_USP is L0=0xA1 ; L1=0x16 {  }
+:INC_SSP is L0=0xA0 ; L1=0x16 {  }
+:INC_LRB is L0=0xFD {  }
+:INC_off L1 is L0=0xB4 ; L1 ; L2=0x16 {  }
+:INC_zp L1 is L0=0xB5 ; L1 ; L2=0x16 {  }
+:INC_DP is L0=0xB2 ; L1=0x16 {  }
+:INC_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x16 {  }
+:INC_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x16 {  }
+:INC_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x16 {  }
+:INCB_r0 is L0=0xA8 {  }
+:INCB_r1 is L0=0xA9 {  }
+:INCB_r2 is L0=0xAA {  }
+:INCB_r3 is L0=0xAB {  }
+:INCB_r4 is L0=0xAC {  }
+:INCB_r5 is L0=0xAD {  }
+:INCB_r6 is L0=0xAE {  }
+:INCB_r7 is L0=0xAF {  }
+:INCB_PSWH is L0=0xA2 ; L1=0x16 {  }
+:INCB_PSWL is L0=0xA3 ; L1=0x16 {  }
+:INCB_off L1 is L0=0xC4 ; L1 ; L2=0x16 {  }
+:INCB_zp L1 is L0=0xC5 ; L1 ; L2=0x16 {  }
+:INCB_DP is L0=0xC2 ; L1=0x16 {  }
+:INCB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x16 {  }
+:INCB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x16 {  }
+:INCB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x16 {  }
+:J addr16 is L0=0x03 ; addr16 { goto addr16; }
+:J_er0 is L0=0x44 ; L1=0x22 { goto [er0]; }
+:J_er1 is L0=0x45 ; L1=0x22 { goto [er1]; }
+:J_er2 is L0=0x46 ; L1=0x22 { goto [er2]; }
+:J_er3 is L0=0x47 ; L1=0x22 { goto [er3]; }
+:J_DP is L0=0x92 ; L1=0x22 { goto [DP]; }
+:J_X1 is L0=0x90 ; L1=0x22 { goto [X1]; }
+:J_X2 is L0=0x91 ; L1=0x22 { goto [X2]; }
+:J_USP is L0=0xA1 ; L1=0x22 { goto [USP]; }
+:J_SSP is L0=0xA0 ; L1=0x22 { goto [SSP]; }
+:J_LRB is L0=0xA4 ; L1=0x22 { goto [LRB]; }
+:J_off L1 is L0=0xB4 ; L1 ; L2=0x22 { local t:2 = 0:2; goto [t]; }
+:J_zp L1 is L0=0xB5 ; L1 ; L2=0x22 { local t:2 = 0:2; goto [t]; }
+:J_DP is L0=0xB2 ; L1=0x22 { local t:2 = 0:2; goto [t]; }
+:J_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x22 { local t:2 = 0:2; goto [t]; }
+:J_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x22 { local t:2 = 0:2; goto [t]; }
+:J_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x22 { local t:2 = 0:2; goto [t]; }
+:JBR_off_0 L1, rel8 is L0=0xD8 ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_1 L1, rel8 is L0=0xD9 ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_2 L1, rel8 is L0=0xDA ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_3 L1, rel8 is L0=0xDB ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_4 L1, rel8 is L0=0xDC ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_5 L1, rel8 is L0=0xDD ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_6 L1, rel8 is L0=0xDE ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBR_off_7 L1, rel8 is L0=0xDF ; L1 ; rel8 { if (BTF == 0) goto rel8; }
+:JBS_off_0 L1, rel8 is L0=0xE8 ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_1 L1, rel8 is L0=0xE9 ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_2 L1, rel8 is L0=0xEA ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_3 L1, rel8 is L0=0xEB ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_4 L1, rel8 is L0=0xEC ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_5 L1, rel8 is L0=0xED ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_6 L1, rel8 is L0=0xEE ; L1 ; rel8 { if (BTF) goto rel8; }
+:JBS_off_7 L1, rel8 is L0=0xEF ; L1 ; rel8 { if (BTF) goto rel8; }
+:JEQ rel8 is L0=0xC9 ; rel8 { if (ZF) goto rel8; }
+:JNE rel8 is L0=0xCE ; rel8 { if (ZF == 0) goto rel8; }
+:JLT rel8 is L0=0xCA ; rel8 { if (NF) goto rel8; }
+:JLE rel8 is L0=0xCF ; rel8 { if (GTF == 0) goto rel8; }
+:JGT rel8 is L0=0xC8 ; rel8 { if (GTF) goto rel8; }
+:JGE rel8 is L0=0xCD ; rel8 { if (NF == 0) goto rel8; }
+:JRNZ_DP rel8 is L0=0x30 ; rel8 { if (RNZF) goto rel8; }
+:L_A_imm W1 is L0=0x67 ; W1 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_er0 is L0=0x34 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_er1 is L0=0x35 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_er2 is L0=0x36 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_er3 is L0=0x37 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_DP is L0=0x42 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_X1 is L0=0x40 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_X2 is L0=0x41 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_off L1 is L0=0xE4 ; L1 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_zp L1 is L0=0xE5 ; L1 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_DP is L0=0xE2 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_usp_USP S1 is L0=0xE3 ; S1 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_n_X1 W1 is L0=0xE0 ; W1 [ DD=1; globalset(inst_next,DD); ] {  }
+:L_A_n_X2 W1 is L0=0xE1 ; W1 [ DD=1; globalset(inst_next,DD); ] {  }
+:LB_A_imm L1 is L0=0x77 ; L1 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r0 is L0=0x78 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r1 is L0=0x79 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r2 is L0=0x7A [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r3 is L0=0x7B [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r4 is L0=0x7C [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r5 is L0=0x7D [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r6 is L0=0x7E [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_r7 is L0=0x7F [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_off L1 is L0=0xF4 ; L1 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_zp L1 is L0=0xF5 ; L1 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_DP is L0=0xF2 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_usp_USP S1 is L0=0xF3 ; S1 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_n_X1 W1 is L0=0xF0 ; W1 [ DD=0; globalset(inst_next,DD); ] {  }
+:LB_A_n_X2 W1 is L0=0xF1 ; W1 [ DD=0; globalset(inst_next,DD); ] {  }
+:LC_A_n W2 is L0=0x90 ; L1=0x9C ; W2 {  }
+:LC_A_er0 is L0=0x44 ; L1=0xA8 {  }
+:LC_A_er1 is L0=0x45 ; L1=0xA8 {  }
+:LC_A_er2 is L0=0x46 ; L1=0xA8 {  }
+:LC_A_er3 is L0=0x47 ; L1=0xA8 {  }
+:LC_A_DP is L0=0x92 ; L1=0xA8 {  }
+:LC_A_X1 is L0=0x90 ; L1=0xA8 {  }
+:LC_A_X2 is L0=0x91 ; L1=0xA8 {  }
+:LC_A_USP is L0=0xA1 ; L1=0xA8 {  }
+:LC_A_SSP is L0=0xA0 ; L1=0xA8 {  }
+:LC_A_LRB is L0=0xA4 ; L1=0xA8 {  }
+:LC_A_off L1 is L0=0xB4 ; L1 ; L2=0xA8 {  }
+:LC_A_zp L1 is L0=0xB5 ; L1 ; L2=0xA8 {  }
+:LC_A_DP is L0=0xB2 ; L1=0xA8 {  }
+:LC_A_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xA8 {  }
+:LC_A_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xA8 {  }
+:LC_A_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xA8 {  }
+:LC_A_n_DP W2 is L0=0x92 ; L1=0xA9 ; W2 {  }
+:LC_A_n_X1 W2 is L0=0x90 ; L1=0xA9 ; W2 {  }
+:LC_A_n_X2 W2 is L0=0x91 ; L1=0xA9 ; W2 {  }
+:LC_A_n_USP W2 is L0=0xA1 ; L1=0xA9 ; W2 {  }
+:LC_A_n_off L1, W3 is L0=0xB4 ; L1 ; L2=0xA9 ; W3 {  }
+:LC_A_n_zp L1, W3 is L0=0xB5 ; L1 ; L2=0xA9 ; W3 {  }
+:LCB_A_n W2 is L0=0x90 ; L1=0x9D ; W2 {  }
+:LCB_A_er0 is L0=0x44 ; L1=0xAA {  }
+:LCB_A_er1 is L0=0x45 ; L1=0xAA {  }
+:LCB_A_er2 is L0=0x46 ; L1=0xAA {  }
+:LCB_A_er3 is L0=0x47 ; L1=0xAA {  }
+:LCB_A_DP is L0=0x92 ; L1=0xAA {  }
+:LCB_A_X1 is L0=0x90 ; L1=0xAA {  }
+:LCB_A_X2 is L0=0x91 ; L1=0xAA {  }
+:LCB_A_USP is L0=0xA1 ; L1=0xAA {  }
+:LCB_A_SSP is L0=0xA0 ; L1=0xAA {  }
+:LCB_A_LRB is L0=0xA4 ; L1=0xAA {  }
+:LCB_A_off L1 is L0=0xB4 ; L1 ; L2=0xAA {  }
+:LCB_A_zp L1 is L0=0xB5 ; L1 ; L2=0xAA {  }
+:LCB_A_DP is L0=0xB2 ; L1=0xAA {  }
+:LCB_A_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xAA {  }
+:LCB_A_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xAA {  }
+:LCB_A_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xAA {  }
+:LCB_A_n_DP W2 is L0=0x92 ; L1=0xAB ; W2 {  }
+:LCB_A_n_X1 W2 is L0=0x90 ; L1=0xAB ; W2 {  }
+:LCB_A_n_X2 W2 is L0=0x91 ; L1=0xAB ; W2 {  }
+:LCB_A_n_USP W2 is L0=0xA1 ; L1=0xAB ; W2 {  }
+:LCB_A_n_off L1, W3 is L0=0xB4 ; L1 ; L2=0xAB ; W3 {  }
+:LCB_A_n_zp L1, W3 is L0=0xB5 ; L1 ; L2=0xAB ; W3 {  }
+:MB_C_r0_0 is L0=0x20 ; L1=0x28 {  }
+:MB_C_r0_1 is L0=0x20 ; L1=0x29 {  }
+:MB_C_r0_2 is L0=0x20 ; L1=0x2A {  }
+:MB_C_r0_3 is L0=0x20 ; L1=0x2B {  }
+:MB_C_r0_4 is L0=0x20 ; L1=0x2C {  }
+:MB_C_r0_5 is L0=0x20 ; L1=0x2D {  }
+:MB_C_r0_6 is L0=0x20 ; L1=0x2E {  }
+:MB_C_r0_7 is L0=0x20 ; L1=0x2F {  }
+:MB_C_r1_0 is L0=0x21 ; L1=0x28 {  }
+:MB_C_r1_1 is L0=0x21 ; L1=0x29 {  }
+:MB_C_r1_2 is L0=0x21 ; L1=0x2A {  }
+:MB_C_r1_3 is L0=0x21 ; L1=0x2B {  }
+:MB_C_r1_4 is L0=0x21 ; L1=0x2C {  }
+:MB_C_r1_5 is L0=0x21 ; L1=0x2D {  }
+:MB_C_r1_6 is L0=0x21 ; L1=0x2E {  }
+:MB_C_r1_7 is L0=0x21 ; L1=0x2F {  }
+:MB_C_r2_0 is L0=0x22 ; L1=0x28 {  }
+:MB_C_r2_1 is L0=0x22 ; L1=0x29 {  }
+:MB_C_r2_2 is L0=0x22 ; L1=0x2A {  }
+:MB_C_r2_3 is L0=0x22 ; L1=0x2B {  }
+:MB_C_r2_4 is L0=0x22 ; L1=0x2C {  }
+:MB_C_r2_5 is L0=0x22 ; L1=0x2D {  }
+:MB_C_r2_6 is L0=0x22 ; L1=0x2E {  }
+:MB_C_r2_7 is L0=0x22 ; L1=0x2F {  }
+:MB_C_r3_0 is L0=0x23 ; L1=0x28 {  }
+:MB_C_r3_1 is L0=0x23 ; L1=0x29 {  }
+:MB_C_r3_2 is L0=0x23 ; L1=0x2A {  }
+:MB_C_r3_3 is L0=0x23 ; L1=0x2B {  }
+:MB_C_r3_4 is L0=0x23 ; L1=0x2C {  }
+:MB_C_r3_5 is L0=0x23 ; L1=0x2D {  }
+:MB_C_r3_6 is L0=0x23 ; L1=0x2E {  }
+:MB_C_r3_7 is L0=0x23 ; L1=0x2F {  }
+:MB_C_r4_0 is L0=0x24 ; L1=0x28 {  }
+:MB_C_r4_1 is L0=0x24 ; L1=0x29 {  }
+:MB_C_r4_2 is L0=0x24 ; L1=0x2A {  }
+:MB_C_r4_3 is L0=0x24 ; L1=0x2B {  }
+:MB_C_r4_4 is L0=0x24 ; L1=0x2C {  }
+:MB_C_r4_5 is L0=0x24 ; L1=0x2D {  }
+:MB_C_r4_6 is L0=0x24 ; L1=0x2E {  }
+:MB_C_r4_7 is L0=0x24 ; L1=0x2F {  }
+:MB_C_r5_0 is L0=0x25 ; L1=0x28 {  }
+:MB_C_r5_1 is L0=0x25 ; L1=0x29 {  }
+:MB_C_r5_2 is L0=0x25 ; L1=0x2A {  }
+:MB_C_r5_3 is L0=0x25 ; L1=0x2B {  }
+:MB_C_r5_4 is L0=0x25 ; L1=0x2C {  }
+:MB_C_r5_5 is L0=0x25 ; L1=0x2D {  }
+:MB_C_r5_6 is L0=0x25 ; L1=0x2E {  }
+:MB_C_r5_7 is L0=0x25 ; L1=0x2F {  }
+:MB_C_r6_0 is L0=0x26 ; L1=0x28 {  }
+:MB_C_r6_1 is L0=0x26 ; L1=0x29 {  }
+:MB_C_r6_2 is L0=0x26 ; L1=0x2A {  }
+:MB_C_r6_3 is L0=0x26 ; L1=0x2B {  }
+:MB_C_r6_4 is L0=0x26 ; L1=0x2C {  }
+:MB_C_r6_5 is L0=0x26 ; L1=0x2D {  }
+:MB_C_r6_6 is L0=0x26 ; L1=0x2E {  }
+:MB_C_r6_7 is L0=0x26 ; L1=0x2F {  }
+:MB_C_r7_0 is L0=0x27 ; L1=0x28 {  }
+:MB_C_r7_1 is L0=0x27 ; L1=0x29 {  }
+:MB_C_r7_2 is L0=0x27 ; L1=0x2A {  }
+:MB_C_r7_3 is L0=0x27 ; L1=0x2B {  }
+:MB_C_r7_4 is L0=0x27 ; L1=0x2C {  }
+:MB_C_r7_5 is L0=0x27 ; L1=0x2D {  }
+:MB_C_r7_6 is L0=0x27 ; L1=0x2E {  }
+:MB_C_r7_7 is L0=0x27 ; L1=0x2F {  }
+:MB_C_PSWH_0 is L0=0xA2 ; L1=0x28 {  }
+:MB_C_PSWH_1 is L0=0xA2 ; L1=0x29 {  }
+:MB_C_PSWH_2 is L0=0xA2 ; L1=0x2A {  }
+:MB_C_PSWH_3 is L0=0xA2 ; L1=0x2B {  }
+:MB_C_PSWH_4 is L0=0xA2 ; L1=0x2C {  }
+:MB_C_PSWH_5 is L0=0xA2 ; L1=0x2D {  }
+:MB_C_PSWH_6 is L0=0xA2 ; L1=0x2E {  }
+:MB_C_PSWH_7 is L0=0xA2 ; L1=0x2F {  }
+:MB_C_PSWL_0 is L0=0xA3 ; L1=0x28 {  }
+:MB_C_PSWL_1 is L0=0xA3 ; L1=0x29 {  }
+:MB_C_PSWL_2 is L0=0xA3 ; L1=0x2A {  }
+:MB_C_PSWL_3 is L0=0xA3 ; L1=0x2B {  }
+:MB_C_PSWL_4 is L0=0xA3 ; L1=0x2C {  }
+:MB_C_PSWL_5 is L0=0xA3 ; L1=0x2D {  }
+:MB_C_PSWL_6 is L0=0xA3 ; L1=0x2E {  }
+:MB_C_PSWL_7 is L0=0xA3 ; L1=0x2F {  }
+:MB_C_off_0 L1 is L0=0xC4 ; L1 ; L2=0x28 {  }
+:MB_C_off_1 L1 is L0=0xC4 ; L1 ; L2=0x29 {  }
+:MB_C_off_2 L1 is L0=0xC4 ; L1 ; L2=0x2A {  }
+:MB_C_off_3 L1 is L0=0xC4 ; L1 ; L2=0x2B {  }
+:MB_C_off_4 L1 is L0=0xC4 ; L1 ; L2=0x2C {  }
+:MB_C_off_5 L1 is L0=0xC4 ; L1 ; L2=0x2D {  }
+:MB_C_off_6 L1 is L0=0xC4 ; L1 ; L2=0x2E {  }
+:MB_C_off_7 L1 is L0=0xC4 ; L1 ; L2=0x2F {  }
+:MB_C_zp_0 L1 is L0=0xC5 ; L1 ; L2=0x28 {  }
+:MB_C_zp_1 L1 is L0=0xC5 ; L1 ; L2=0x29 {  }
+:MB_C_zp_2 L1 is L0=0xC5 ; L1 ; L2=0x2A {  }
+:MB_C_zp_3 L1 is L0=0xC5 ; L1 ; L2=0x2B {  }
+:MB_C_zp_4 L1 is L0=0xC5 ; L1 ; L2=0x2C {  }
+:MB_C_zp_5 L1 is L0=0xC5 ; L1 ; L2=0x2D {  }
+:MB_C_zp_6 L1 is L0=0xC5 ; L1 ; L2=0x2E {  }
+:MB_C_zp_7 L1 is L0=0xC5 ; L1 ; L2=0x2F {  }
+:MB_C_DP_0 is L0=0xC2 ; L1=0x28 {  }
+:MB_C_DP_1 is L0=0xC2 ; L1=0x29 {  }
+:MB_C_DP_2 is L0=0xC2 ; L1=0x2A {  }
+:MB_C_DP_3 is L0=0xC2 ; L1=0x2B {  }
+:MB_C_DP_4 is L0=0xC2 ; L1=0x2C {  }
+:MB_C_DP_5 is L0=0xC2 ; L1=0x2D {  }
+:MB_C_DP_6 is L0=0xC2 ; L1=0x2E {  }
+:MB_C_DP_7 is L0=0xC2 ; L1=0x2F {  }
+:MB_C_usp_USP_0 S1 is L0=0xC3 ; S1 ; L2=0x28 {  }
+:MB_C_usp_USP_1 S1 is L0=0xC3 ; S1 ; L2=0x29 {  }
+:MB_C_usp_USP_2 S1 is L0=0xC3 ; S1 ; L2=0x2A {  }
+:MB_C_usp_USP_3 S1 is L0=0xC3 ; S1 ; L2=0x2B {  }
+:MB_C_usp_USP_4 S1 is L0=0xC3 ; S1 ; L2=0x2C {  }
+:MB_C_usp_USP_5 S1 is L0=0xC3 ; S1 ; L2=0x2D {  }
+:MB_C_usp_USP_6 S1 is L0=0xC3 ; S1 ; L2=0x2E {  }
+:MB_C_usp_USP_7 S1 is L0=0xC3 ; S1 ; L2=0x2F {  }
+:MB_C_n_X1_0 W1 is L0=0xC0 ; W1 ; L2=0x28 {  }
+:MB_C_n_X1_1 W1 is L0=0xC0 ; W1 ; L2=0x29 {  }
+:MB_C_n_X1_2 W1 is L0=0xC0 ; W1 ; L2=0x2A {  }
+:MB_C_n_X1_3 W1 is L0=0xC0 ; W1 ; L2=0x2B {  }
+:MB_C_n_X1_4 W1 is L0=0xC0 ; W1 ; L2=0x2C {  }
+:MB_C_n_X1_5 W1 is L0=0xC0 ; W1 ; L2=0x2D {  }
+:MB_C_n_X1_6 W1 is L0=0xC0 ; W1 ; L2=0x2E {  }
+:MB_C_n_X1_7 W1 is L0=0xC0 ; W1 ; L2=0x2F {  }
+:MB_C_n_X2_0 W1 is L0=0xC1 ; W1 ; L2=0x28 {  }
+:MB_C_n_X2_1 W1 is L0=0xC1 ; W1 ; L2=0x29 {  }
+:MB_C_n_X2_2 W1 is L0=0xC1 ; W1 ; L2=0x2A {  }
+:MB_C_n_X2_3 W1 is L0=0xC1 ; W1 ; L2=0x2B {  }
+:MB_C_n_X2_4 W1 is L0=0xC1 ; W1 ; L2=0x2C {  }
+:MB_C_n_X2_5 W1 is L0=0xC1 ; W1 ; L2=0x2D {  }
+:MB_C_n_X2_6 W1 is L0=0xC1 ; W1 ; L2=0x2E {  }
+:MB_C_n_X2_7 W1 is L0=0xC1 ; W1 ; L2=0x2F {  }
+:MB_r0_0_C is L0=0x20 ; L1=0x38 {  }
+:MB_r0_1_C is L0=0x20 ; L1=0x39 {  }
+:MB_r0_2_C is L0=0x20 ; L1=0x3A {  }
+:MB_r0_3_C is L0=0x20 ; L1=0x3B {  }
+:MB_r0_4_C is L0=0x20 ; L1=0x3C {  }
+:MB_r0_5_C is L0=0x20 ; L1=0x3D {  }
+:MB_r0_6_C is L0=0x20 ; L1=0x3E {  }
+:MB_r0_7_C is L0=0x20 ; L1=0x3F {  }
+:MB_r1_0_C is L0=0x21 ; L1=0x38 {  }
+:MB_r1_1_C is L0=0x21 ; L1=0x39 {  }
+:MB_r1_2_C is L0=0x21 ; L1=0x3A {  }
+:MB_r1_3_C is L0=0x21 ; L1=0x3B {  }
+:MB_r1_4_C is L0=0x21 ; L1=0x3C {  }
+:MB_r1_5_C is L0=0x21 ; L1=0x3D {  }
+:MB_r1_6_C is L0=0x21 ; L1=0x3E {  }
+:MB_r1_7_C is L0=0x21 ; L1=0x3F {  }
+:MB_r2_0_C is L0=0x22 ; L1=0x38 {  }
+:MB_r2_1_C is L0=0x22 ; L1=0x39 {  }
+:MB_r2_2_C is L0=0x22 ; L1=0x3A {  }
+:MB_r2_3_C is L0=0x22 ; L1=0x3B {  }
+:MB_r2_4_C is L0=0x22 ; L1=0x3C {  }
+:MB_r2_5_C is L0=0x22 ; L1=0x3D {  }
+:MB_r2_6_C is L0=0x22 ; L1=0x3E {  }
+:MB_r2_7_C is L0=0x22 ; L1=0x3F {  }
+:MB_r3_0_C is L0=0x23 ; L1=0x38 {  }
+:MB_r3_1_C is L0=0x23 ; L1=0x39 {  }
+:MB_r3_2_C is L0=0x23 ; L1=0x3A {  }
+:MB_r3_3_C is L0=0x23 ; L1=0x3B {  }
+:MB_r3_4_C is L0=0x23 ; L1=0x3C {  }
+:MB_r3_5_C is L0=0x23 ; L1=0x3D {  }
+:MB_r3_6_C is L0=0x23 ; L1=0x3E {  }
+:MB_r3_7_C is L0=0x23 ; L1=0x3F {  }
+:MB_r4_0_C is L0=0x24 ; L1=0x38 {  }
+:MB_r4_1_C is L0=0x24 ; L1=0x39 {  }
+:MB_r4_2_C is L0=0x24 ; L1=0x3A {  }
+:MB_r4_3_C is L0=0x24 ; L1=0x3B {  }
+:MB_r4_4_C is L0=0x24 ; L1=0x3C {  }
+:MB_r4_5_C is L0=0x24 ; L1=0x3D {  }
+:MB_r4_6_C is L0=0x24 ; L1=0x3E {  }
+:MB_r4_7_C is L0=0x24 ; L1=0x3F {  }
+:MB_r5_0_C is L0=0x25 ; L1=0x38 {  }
+:MB_r5_1_C is L0=0x25 ; L1=0x39 {  }
+:MB_r5_2_C is L0=0x25 ; L1=0x3A {  }
+:MB_r5_3_C is L0=0x25 ; L1=0x3B {  }
+:MB_r5_4_C is L0=0x25 ; L1=0x3C {  }
+:MB_r5_5_C is L0=0x25 ; L1=0x3D {  }
+:MB_r5_6_C is L0=0x25 ; L1=0x3E {  }
+:MB_r5_7_C is L0=0x25 ; L1=0x3F {  }
+:MB_r6_0_C is L0=0x26 ; L1=0x38 {  }
+:MB_r6_1_C is L0=0x26 ; L1=0x39 {  }
+:MB_r6_2_C is L0=0x26 ; L1=0x3A {  }
+:MB_r6_3_C is L0=0x26 ; L1=0x3B {  }
+:MB_r6_4_C is L0=0x26 ; L1=0x3C {  }
+:MB_r6_5_C is L0=0x26 ; L1=0x3D {  }
+:MB_r6_6_C is L0=0x26 ; L1=0x3E {  }
+:MB_r6_7_C is L0=0x26 ; L1=0x3F {  }
+:MB_r7_0_C is L0=0x27 ; L1=0x38 {  }
+:MB_r7_1_C is L0=0x27 ; L1=0x39 {  }
+:MB_r7_2_C is L0=0x27 ; L1=0x3A {  }
+:MB_r7_3_C is L0=0x27 ; L1=0x3B {  }
+:MB_r7_4_C is L0=0x27 ; L1=0x3C {  }
+:MB_r7_5_C is L0=0x27 ; L1=0x3D {  }
+:MB_r7_6_C is L0=0x27 ; L1=0x3E {  }
+:MB_r7_7_C is L0=0x27 ; L1=0x3F {  }
+:MB_PSWH_0_C is L0=0xA2 ; L1=0x38 {  }
+:MB_PSWH_1_C is L0=0xA2 ; L1=0x39 {  }
+:MB_PSWH_2_C is L0=0xA2 ; L1=0x3A {  }
+:MB_PSWH_3_C is L0=0xA2 ; L1=0x3B {  }
+:MB_PSWH_4_C is L0=0xA2 ; L1=0x3C {  }
+:MB_PSWH_5_C is L0=0xA2 ; L1=0x3D {  }
+:MB_PSWH_6_C is L0=0xA2 ; L1=0x3E {  }
+:MB_PSWH_7_C is L0=0xA2 ; L1=0x3F {  }
+:MB_PSWL_0_C is L0=0xA3 ; L1=0x38 {  }
+:MB_PSWL_1_C is L0=0xA3 ; L1=0x39 {  }
+:MB_PSWL_2_C is L0=0xA3 ; L1=0x3A {  }
+:MB_PSWL_3_C is L0=0xA3 ; L1=0x3B {  }
+:MB_PSWL_4_C is L0=0xA3 ; L1=0x3C {  }
+:MB_PSWL_5_C is L0=0xA3 ; L1=0x3D {  }
+:MB_PSWL_6_C is L0=0xA3 ; L1=0x3E {  }
+:MB_PSWL_7_C is L0=0xA3 ; L1=0x3F {  }
+:MB_off_0_C L1 is L0=0xC4 ; L1 ; L2=0x38 {  }
+:MB_off_1_C L1 is L0=0xC4 ; L1 ; L2=0x39 {  }
+:MB_off_2_C L1 is L0=0xC4 ; L1 ; L2=0x3A {  }
+:MB_off_3_C L1 is L0=0xC4 ; L1 ; L2=0x3B {  }
+:MB_off_4_C L1 is L0=0xC4 ; L1 ; L2=0x3C {  }
+:MB_off_5_C L1 is L0=0xC4 ; L1 ; L2=0x3D {  }
+:MB_off_6_C L1 is L0=0xC4 ; L1 ; L2=0x3E {  }
+:MB_off_7_C L1 is L0=0xC4 ; L1 ; L2=0x3F {  }
+:MB_zp_0_C L1 is L0=0xC5 ; L1 ; L2=0x38 {  }
+:MB_zp_1_C L1 is L0=0xC5 ; L1 ; L2=0x39 {  }
+:MB_zp_2_C L1 is L0=0xC5 ; L1 ; L2=0x3A {  }
+:MB_zp_3_C L1 is L0=0xC5 ; L1 ; L2=0x3B {  }
+:MB_zp_4_C L1 is L0=0xC5 ; L1 ; L2=0x3C {  }
+:MB_zp_5_C L1 is L0=0xC5 ; L1 ; L2=0x3D {  }
+:MB_zp_6_C L1 is L0=0xC5 ; L1 ; L2=0x3E {  }
+:MB_zp_7_C L1 is L0=0xC5 ; L1 ; L2=0x3F {  }
+:MB_DP_0_C is L0=0xC2 ; L1=0x38 {  }
+:MB_DP_1_C is L0=0xC2 ; L1=0x39 {  }
+:MB_DP_2_C is L0=0xC2 ; L1=0x3A {  }
+:MB_DP_3_C is L0=0xC2 ; L1=0x3B {  }
+:MB_DP_4_C is L0=0xC2 ; L1=0x3C {  }
+:MB_DP_5_C is L0=0xC2 ; L1=0x3D {  }
+:MB_DP_6_C is L0=0xC2 ; L1=0x3E {  }
+:MB_DP_7_C is L0=0xC2 ; L1=0x3F {  }
+:MB_usp_USP_0_C S1 is L0=0xC3 ; S1 ; L2=0x38 {  }
+:MB_usp_USP_1_C S1 is L0=0xC3 ; S1 ; L2=0x39 {  }
+:MB_usp_USP_2_C S1 is L0=0xC3 ; S1 ; L2=0x3A {  }
+:MB_usp_USP_3_C S1 is L0=0xC3 ; S1 ; L2=0x3B {  }
+:MB_usp_USP_4_C S1 is L0=0xC3 ; S1 ; L2=0x3C {  }
+:MB_usp_USP_5_C S1 is L0=0xC3 ; S1 ; L2=0x3D {  }
+:MB_usp_USP_6_C S1 is L0=0xC3 ; S1 ; L2=0x3E {  }
+:MB_usp_USP_7_C S1 is L0=0xC3 ; S1 ; L2=0x3F {  }
+:MB_n_X1_0_C W1 is L0=0xC0 ; W1 ; L2=0x38 {  }
+:MB_n_X1_1_C W1 is L0=0xC0 ; W1 ; L2=0x39 {  }
+:MB_n_X1_2_C W1 is L0=0xC0 ; W1 ; L2=0x3A {  }
+:MB_n_X1_3_C W1 is L0=0xC0 ; W1 ; L2=0x3B {  }
+:MB_n_X1_4_C W1 is L0=0xC0 ; W1 ; L2=0x3C {  }
+:MB_n_X1_5_C W1 is L0=0xC0 ; W1 ; L2=0x3D {  }
+:MB_n_X1_6_C W1 is L0=0xC0 ; W1 ; L2=0x3E {  }
+:MB_n_X1_7_C W1 is L0=0xC0 ; W1 ; L2=0x3F {  }
+:MB_n_X2_0_C W1 is L0=0xC1 ; W1 ; L2=0x38 {  }
+:MB_n_X2_1_C W1 is L0=0xC1 ; W1 ; L2=0x39 {  }
+:MB_n_X2_2_C W1 is L0=0xC1 ; W1 ; L2=0x3A {  }
+:MB_n_X2_3_C W1 is L0=0xC1 ; W1 ; L2=0x3B {  }
+:MB_n_X2_4_C W1 is L0=0xC1 ; W1 ; L2=0x3C {  }
+:MB_n_X2_5_C W1 is L0=0xC1 ; W1 ; L2=0x3D {  }
+:MB_n_X2_6_C W1 is L0=0xC1 ; W1 ; L2=0x3E {  }
+:MB_n_X2_7_C W1 is L0=0xC1 ; W1 ; L2=0x3F {  }
+:MBR_C_r0 is L0=0x20 ; L1=0x21 {  }
+:MBR_C_r1 is L0=0x21 ; L1=0x21 {  }
+:MBR_C_r2 is L0=0x22 ; L1=0x21 {  }
+:MBR_C_r3 is L0=0x23 ; L1=0x21 {  }
+:MBR_C_r4 is L0=0x24 ; L1=0x21 {  }
+:MBR_C_r5 is L0=0x25 ; L1=0x21 {  }
+:MBR_C_r6 is L0=0x26 ; L1=0x21 {  }
+:MBR_C_r7 is L0=0x27 ; L1=0x21 {  }
+:MBR_C_PSWH is L0=0xA2 ; L1=0x21 {  }
+:MBR_C_PSWL is L0=0xA3 ; L1=0x21 {  }
+:MBR_C_off L1 is L0=0xC4 ; L1 ; L2=0x21 {  }
+:MBR_C_zp L1 is L0=0xC5 ; L1 ; L2=0x21 {  }
+:MBR_C_DP is L0=0xC2 ; L1=0x21 {  }
+:MBR_C_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x21 {  }
+:MBR_C_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x21 {  }
+:MBR_C_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x21 {  }
+:MBR_r0_C is L0=0x20 ; L1=0x20 {  }
+:MBR_r1_C is L0=0x21 ; L1=0x20 {  }
+:MBR_r2_C is L0=0x22 ; L1=0x20 {  }
+:MBR_r3_C is L0=0x23 ; L1=0x20 {  }
+:MBR_r4_C is L0=0x24 ; L1=0x20 {  }
+:MBR_r5_C is L0=0x25 ; L1=0x20 {  }
+:MBR_r6_C is L0=0x26 ; L1=0x20 {  }
+:MBR_r7_C is L0=0x27 ; L1=0x20 {  }
+:MBR_PSWH_C is L0=0xA2 ; L1=0x20 {  }
+:MBR_PSWL_C is L0=0xA3 ; L1=0x20 {  }
+:MBR_off_C L1 is L0=0xC5 ; L1 ; L2=0x20 {  }
+:MBR_DP_C is L0=0xC2 ; L1=0x20 {  }
+:MBR_usp_USP_C S1 is L0=0xC3 ; S1 ; L2=0x20 {  }
+:MBR_n_X1_C W1 is L0=0xC0 ; W1 ; L2=0x20 {  }
+:MBR_n_X2_C W1 is L0=0xC1 ; W1 ; L2=0x20 {  }
+:MOV_A_er0 is L0=0x44 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_er1 is L0=0x45 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_er2 is L0=0x46 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_er3 is L0=0x47 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_DP is L0=0x92 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_X1 is L0=0x90 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_X2 is L0=0x91 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_USP is L0=0xA1 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_SSP is L0=0xA0 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_LRB is L0=0xA4 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_off L1 is L0=0xB4 ; L1 ; L2=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_zp L1 is L0=0xB5 ; L1 ; L2=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_DP is L0=0xB2 ; L1=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_A_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x99 [ DD=1; globalset(inst_next,DD); ] {  }
+:MOV_DP_A is L0=0x52 {  }
+:MOV_DP_imm W1 is L0=0x62 ; W1 {  }
+:MOV_DP_er0 is L0=0x44 ; L1=0x7A {  }
+:MOV_DP_er1 is L0=0x45 ; L1=0x7A {  }
+:MOV_DP_er2 is L0=0x46 ; L1=0x7A {  }
+:MOV_DP_er3 is L0=0x47 ; L1=0x7A {  }
+:MOV_DP_DP is L0=0x92 ; L1=0x7A {  }
+:MOV_DP_X1 is L0=0x90 ; L1=0x7A {  }
+:MOV_DP_X2 is L0=0x91 ; L1=0x7A {  }
+:MOV_DP_USP is L0=0xA1 ; L1=0x7A {  }
+:MOV_DP_SSP is L0=0xA0 ; L1=0x7A {  }
+:MOV_DP_LRB is L0=0xA4 ; L1=0x7A {  }
+:MOV_DP_off L1 is L0=0xB4 ; L1 ; L2=0x7A {  }
+:MOV_DP_zp L1 is L0=0xB5 ; L1 ; L2=0x7A {  }
+:MOV_DP_DP is L0=0xB2 ; L1=0x7A {  }
+:MOV_DP_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x7A {  }
+:MOV_DP_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x7A {  }
+:MOV_DP_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x7A {  }
+:MOV_er0_A is L0=0x44 ; L1=0x8A {  }
+:MOV_er1_A is L0=0x45 ; L1=0x8A {  }
+:MOV_er2_A is L0=0x46 ; L1=0x8A {  }
+:MOV_er3_A is L0=0x47 ; L1=0x8A {  }
+:MOV_er0_imm W2 is L0=0x44 ; L1=0x98 ; W2 {  }
+:MOV_er1_imm W2 is L0=0x45 ; L1=0x98 ; W2 {  }
+:MOV_er2_imm W2 is L0=0x46 ; L1=0x98 ; W2 {  }
+:MOV_er3_imm W2 is L0=0x47 ; L1=0x98 ; W2 {  }
+:MOV_er0_er0 is L0=0x44 ; L1=0x48 {  }
+:MOV_er1_er0 is L0=0x44 ; L1=0x49 {  }
+:MOV_er2_er0 is L0=0x44 ; L1=0x4A {  }
+:MOV_er3_er0 is L0=0x44 ; L1=0x4B {  }
+:MOV_er0_er1 is L0=0x45 ; L1=0x48 {  }
+:MOV_er1_er1 is L0=0x45 ; L1=0x49 {  }
+:MOV_er2_er1 is L0=0x45 ; L1=0x4A {  }
+:MOV_er3_er1 is L0=0x45 ; L1=0x4B {  }
+:MOV_er0_er2 is L0=0x46 ; L1=0x48 {  }
+:MOV_er1_er2 is L0=0x46 ; L1=0x49 {  }
+:MOV_er2_er2 is L0=0x46 ; L1=0x4A {  }
+:MOV_er3_er2 is L0=0x46 ; L1=0x4B {  }
+:MOV_er0_er3 is L0=0x47 ; L1=0x48 {  }
+:MOV_er1_er3 is L0=0x47 ; L1=0x49 {  }
+:MOV_er2_er3 is L0=0x47 ; L1=0x4A {  }
+:MOV_er3_er3 is L0=0x47 ; L1=0x4B {  }
+:MOV_er0_DP is L0=0x92 ; L1=0x48 {  }
+:MOV_er1_DP is L0=0x92 ; L1=0x49 {  }
+:MOV_er2_DP is L0=0x92 ; L1=0x4A {  }
+:MOV_er3_DP is L0=0x92 ; L1=0x4B {  }
+:MOV_er0_X1 is L0=0x90 ; L1=0x48 {  }
+:MOV_er1_X1 is L0=0x90 ; L1=0x49 {  }
+:MOV_er2_X1 is L0=0x90 ; L1=0x4A {  }
+:MOV_er3_X1 is L0=0x90 ; L1=0x4B {  }
+:MOV_er0_X2 is L0=0x91 ; L1=0x48 {  }
+:MOV_er1_X2 is L0=0x91 ; L1=0x49 {  }
+:MOV_er2_X2 is L0=0x91 ; L1=0x4A {  }
+:MOV_er3_X2 is L0=0x91 ; L1=0x4B {  }
+:MOV_er0_USP is L0=0xA1 ; L1=0x48 {  }
+:MOV_er1_USP is L0=0xA1 ; L1=0x49 {  }
+:MOV_er2_USP is L0=0xA1 ; L1=0x4A {  }
+:MOV_er3_USP is L0=0xA1 ; L1=0x4B {  }
+:MOV_er0_SSP is L0=0xA0 ; L1=0x48 {  }
+:MOV_er1_SSP is L0=0xA0 ; L1=0x49 {  }
+:MOV_er2_SSP is L0=0xA0 ; L1=0x4A {  }
+:MOV_er3_SSP is L0=0xA0 ; L1=0x4B {  }
+:MOV_er0_LRB is L0=0xA4 ; L1=0x48 {  }
+:MOV_er1_LRB is L0=0xA4 ; L1=0x49 {  }
+:MOV_er2_LRB is L0=0xA4 ; L1=0x4A {  }
+:MOV_er3_LRB is L0=0xA4 ; L1=0x4B {  }
+:MOV_er0_off L1 is L0=0xB4 ; L1 ; L2=0x48 {  }
+:MOV_er1_off L1 is L0=0xB4 ; L1 ; L2=0x49 {  }
+:MOV_er2_off L1 is L0=0xB4 ; L1 ; L2=0x4A {  }
+:MOV_er3_off L1 is L0=0xB4 ; L1 ; L2=0x4B {  }
+:MOV_er0_zp L1 is L0=0xB5 ; L1 ; L2=0x48 {  }
+:MOV_er1_zp L1 is L0=0xB5 ; L1 ; L2=0x49 {  }
+:MOV_er2_zp L1 is L0=0xB5 ; L1 ; L2=0x4A {  }
+:MOV_er3_zp L1 is L0=0xB5 ; L1 ; L2=0x4B {  }
+:MOV_er0_DP is L0=0xB2 ; L1=0x48 {  }
+:MOV_er1_DP is L0=0xB2 ; L1=0x49 {  }
+:MOV_er2_DP is L0=0xB2 ; L1=0x4A {  }
+:MOV_er3_DP is L0=0xB2 ; L1=0x4B {  }
+:MOV_er0_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x48 {  }
+:MOV_er1_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x49 {  }
+:MOV_er2_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x4A {  }
+:MOV_er3_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x4B {  }
+:MOV_er0_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x48 {  }
+:MOV_er1_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x49 {  }
+:MOV_er2_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x4A {  }
+:MOV_er3_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x4B {  }
+:MOV_er0_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x48 {  }
+:MOV_er1_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x49 {  }
+:MOV_er2_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x4A {  }
+:MOV_er3_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x4B {  }
+:MOV_LRB_er0 is L0=0x44 ; L1=0x7F {  }
+:MOV_LRB_er1 is L0=0x45 ; L1=0x7F {  }
+:MOV_LRB_er2 is L0=0x46 ; L1=0x7F {  }
+:MOV_LRB_er3 is L0=0x47 ; L1=0x7F {  }
+:MOV_LRB_DP is L0=0x92 ; L1=0x7F {  }
+:MOV_LRB_X1 is L0=0x90 ; L1=0x7F {  }
+:MOV_LRB_X2 is L0=0x91 ; L1=0x7F {  }
+:MOV_LRB_USP is L0=0xA1 ; L1=0x7F {  }
+:MOV_LRB_SSP is L0=0xA0 ; L1=0x7F {  }
+:MOV_LRB_LRB is L0=0xA4 ; L1=0x7F {  }
+:MOV_LRB_off L1 is L0=0xB4 ; L1 ; L2=0x7F {  }
+:MOV_LRB_zp L1 is L0=0xB5 ; L1 ; L2=0x7F {  }
+:MOV_LRB_DP is L0=0xB2 ; L1=0x7F {  }
+:MOV_LRB_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x7F {  }
+:MOV_LRB_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x7F {  }
+:MOV_LRB_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x7F {  }
+:MOV_X1_A is L0=0x50 {  }
+:MOV_X2_A is L0=0x51 {  }
+:MOV_USP_A is L0=0xA1 ; L1=0x8A {  }
+:MOV_SSP_A is L0=0xA0 ; L1=0x8A {  }
+:MOV_LRB_A is L0=0xA4 ; L1=0x8A {  }
+:MOV_off_A L1 is L0=0xB4 ; L1 ; L2=0x8A {  }
+:MOV_zp_A L1 is L0=0xB5 ; L1 ; L2=0x8A {  }
+:MOV_DP_A is L0=0xB2 ; L1=0x8A {  }
+:MOV_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0x8A {  }
+:MOV_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0x8A {  }
+:MOV_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0x8A {  }
+:MOV_X1_imm W1 is L0=0x60 ; W1 {  }
+:MOV_X2_imm W1 is L0=0x61 ; W1 {  }
+:MOV_USP_imm W2 is L0=0xA1 ; L1=0x98 ; W2 {  }
+:MOV_SSP_imm W2 is L0=0xA0 ; L1=0x98 ; W2 {  }
+:MOV_LRB_imm W1 is L0=0x57 ; W1 {  }
+:MOV_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0x98 ; W3 {  }
+:MOV_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0x98 ; W3 {  }
+:MOV_DP_imm W2 is L0=0xB2 ; L1=0x98 ; W2 {  }
+:MOV_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0x98 ; W3 {  }
+:MOV_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0x98 ; W3 {  }
+:MOV_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0x98 ; W3 {  }
+:MOV_off_er0 L2 is L0=0x44 ; L1=0x7C ; L2 {  }
+:MOV_off_er1 L2 is L0=0x45 ; L1=0x7C ; L2 {  }
+:MOV_off_er2 L2 is L0=0x46 ; L1=0x7C ; L2 {  }
+:MOV_off_er3 L2 is L0=0x47 ; L1=0x7C ; L2 {  }
+:MOV_off_DP L2 is L0=0x92 ; L1=0x7C ; L2 {  }
+:MOV_off_X1 L2 is L0=0x90 ; L1=0x7C ; L2 {  }
+:MOV_off_X2 L2 is L0=0x91 ; L1=0x7C ; L2 {  }
+:MOV_off_USP L2 is L0=0xA1 ; L1=0x7C ; L2 {  }
+:MOV_off_SSP L2 is L0=0xA0 ; L1=0x7C ; L2 {  }
+:MOV_off_LRB L2 is L0=0xA4 ; L1=0x7C ; L2 {  }
+:MOV_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0x7C ; L3 {  }
+:MOV_off_zp L1, L3 is L0=0xB5 ; L1 ; L2=0x7C ; L3 {  }
+:MOV_off_DP L2 is L0=0xB2 ; L1=0x7C ; L2 {  }
+:MOV_off_usp_USP S1, L3 is L0=0xB3 ; S1 ; L2=0x7C ; L3 {  }
+:MOV_off_n_X1 W1, L3 is L0=0xB0 ; W1 ; L2=0x7C ; L3 {  }
+:MOV_off_n_X2 W1, L3 is L0=0xB1 ; W1 ; L2=0x7C ; L3 {  }
+:MOV_PSW_er0 is L0=0x44 ; L1=0x7D {  }
+:MOV_PSW_er1 is L0=0x45 ; L1=0x7D {  }
+:MOV_PSW_er2 is L0=0x46 ; L1=0x7D {  }
+:MOV_PSW_er3 is L0=0x47 ; L1=0x7D {  }
+:MOV_PSW_DP is L0=0x92 ; L1=0x7D {  }
+:MOV_PSW_X1 is L0=0x90 ; L1=0x7D {  }
+:MOV_PSW_X2 is L0=0x91 ; L1=0x7D {  }
+:MOV_PSW_USP is L0=0xA1 ; L1=0x7D {  }
+:MOV_PSW_SSP is L0=0xA0 ; L1=0x7D {  }
+:MOV_PSW_LRB is L0=0xA4 ; L1=0x7D {  }
+:MOV_PSW_off L1 is L0=0xB4 ; L1 ; L2=0x7D {  }
+:MOV_PSW_zp L1 is L0=0xB5 ; L1 ; L2=0x7D {  }
+:MOV_PSW_DP is L0=0xB2 ; L1=0x7D {  }
+:MOV_PSW_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x7D {  }
+:MOV_PSW_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x7D {  }
+:MOV_PSW_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x7D {  }
+:MOV_SSP_er0 is L0=0x44 ; L1=0x7E {  }
+:MOV_SSP_er1 is L0=0x45 ; L1=0x7E {  }
+:MOV_SSP_er2 is L0=0x46 ; L1=0x7E {  }
+:MOV_SSP_er3 is L0=0x47 ; L1=0x7E {  }
+:MOV_SSP_DP is L0=0x92 ; L1=0x7E {  }
+:MOV_SSP_X1 is L0=0x90 ; L1=0x7E {  }
+:MOV_SSP_X2 is L0=0x91 ; L1=0x7E {  }
+:MOV_SSP_USP is L0=0xA1 ; L1=0x7E {  }
+:MOV_SSP_SSP is L0=0xA0 ; L1=0x7E {  }
+:MOV_SSP_LRB is L0=0xA4 ; L1=0x7E {  }
+:MOV_SSP_off L1 is L0=0xB4 ; L1 ; L2=0x7E {  }
+:MOV_SSP_zp L1 is L0=0xB5 ; L1 ; L2=0x7E {  }
+:MOV_SSP_DP is L0=0xB2 ; L1=0x7E {  }
+:MOV_SSP_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x7E {  }
+:MOV_SSP_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x7E {  }
+:MOV_SSP_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x7E {  }
+:MOV_USP_er0 is L0=0x44 ; L1=0x7B {  }
+:MOV_USP_er1 is L0=0x45 ; L1=0x7B {  }
+:MOV_USP_er2 is L0=0x46 ; L1=0x7B {  }
+:MOV_USP_er3 is L0=0x47 ; L1=0x7B {  }
+:MOV_USP_DP is L0=0x92 ; L1=0x7B {  }
+:MOV_USP_X1 is L0=0x90 ; L1=0x7B {  }
+:MOV_USP_X2 is L0=0x91 ; L1=0x7B {  }
+:MOV_USP_USP is L0=0xA1 ; L1=0x7B {  }
+:MOV_USP_SSP is L0=0xA0 ; L1=0x7B {  }
+:MOV_USP_LRB is L0=0xA4 ; L1=0x7B {  }
+:MOV_USP_off L1 is L0=0xB4 ; L1 ; L2=0x7B {  }
+:MOV_USP_zp L1 is L0=0xB5 ; L1 ; L2=0x7B {  }
+:MOV_USP_DP is L0=0xB2 ; L1=0x7B {  }
+:MOV_USP_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x7B {  }
+:MOV_USP_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x7B {  }
+:MOV_USP_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x7B {  }
+:MOV_X1_er0 is L0=0x44 ; L1=0x78 {  }
+:MOV_X1_er1 is L0=0x45 ; L1=0x78 {  }
+:MOV_X1_er2 is L0=0x46 ; L1=0x78 {  }
+:MOV_X1_er3 is L0=0x47 ; L1=0x78 {  }
+:MOV_X1_DP is L0=0x92 ; L1=0x78 {  }
+:MOV_X1_X1 is L0=0x90 ; L1=0x78 {  }
+:MOV_X1_X2 is L0=0x91 ; L1=0x78 {  }
+:MOV_X1_USP is L0=0xA1 ; L1=0x78 {  }
+:MOV_X1_SSP is L0=0xA0 ; L1=0x78 {  }
+:MOV_X1_LRB is L0=0xA4 ; L1=0x78 {  }
+:MOV_X1_off L1 is L0=0xB4 ; L1 ; L2=0x78 {  }
+:MOV_X1_zp L1 is L0=0xB5 ; L1 ; L2=0x78 {  }
+:MOV_X1_DP is L0=0xB2 ; L1=0x78 {  }
+:MOV_X1_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x78 {  }
+:MOV_X1_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x78 {  }
+:MOV_X1_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x78 {  }
+:MOV_X2_er0 is L0=0x44 ; L1=0x79 {  }
+:MOV_X2_er1 is L0=0x45 ; L1=0x79 {  }
+:MOV_X2_er2 is L0=0x46 ; L1=0x79 {  }
+:MOV_X2_er3 is L0=0x47 ; L1=0x79 {  }
+:MOV_X2_DP is L0=0x92 ; L1=0x79 {  }
+:MOV_X2_X1 is L0=0x90 ; L1=0x79 {  }
+:MOV_X2_X2 is L0=0x91 ; L1=0x79 {  }
+:MOV_X2_USP is L0=0xA1 ; L1=0x79 {  }
+:MOV_X2_SSP is L0=0xA0 ; L1=0x79 {  }
+:MOV_X2_LRB is L0=0xA4 ; L1=0x79 {  }
+:MOV_X2_off L1 is L0=0xB4 ; L1 ; L2=0x79 {  }
+:MOV_X2_zp L1 is L0=0xB5 ; L1 ; L2=0x79 {  }
+:MOV_X2_DP is L0=0xB2 ; L1=0x79 {  }
+:MOV_X2_usp_USP S1 is L0=0xB3 ; S1 ; L2=0x79 {  }
+:MOV_X2_n_X1 W1 is L0=0xB0 ; W1 ; L2=0x79 {  }
+:MOV_X2_n_X2 W1 is L0=0xB1 ; W1 ; L2=0x79 {  }
+:MOVB_A_r0 is L0=0x20 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r1 is L0=0x21 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r2 is L0=0x22 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r3 is L0=0x23 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r4 is L0=0x24 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r5 is L0=0x25 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r6 is L0=0x26 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_r7 is L0=0x27 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_PSWH is L0=0xA2 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_PSWL is L0=0xA3 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_off L1 is L0=0xC4 ; L1 ; L2=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_zp L1 is L0=0xC5 ; L1 ; L2=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_DP is L0=0xC2 ; L1=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_A_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x99 [ DD=0; globalset(inst_next,DD); ] {  }
+:MOVB_r0_A is L0=0x20 ; L1=0x8A {  }
+:MOVB_r1_A is L0=0x21 ; L1=0x8A {  }
+:MOVB_r2_A is L0=0x22 ; L1=0x8A {  }
+:MOVB_r3_A is L0=0x23 ; L1=0x8A {  }
+:MOVB_r4_A is L0=0x24 ; L1=0x8A {  }
+:MOVB_r5_A is L0=0x25 ; L1=0x8A {  }
+:MOVB_r6_A is L0=0x26 ; L1=0x8A {  }
+:MOVB_r7_A is L0=0x27 ; L1=0x8A {  }
+:MOVB_PSWH_A is L0=0xA2 ; L1=0x8A {  }
+:MOVB_PSWL_A is L0=0xA3 ; L1=0x8A {  }
+:MOVB_off_A L1 is L0=0xC4 ; L1 ; L2=0x8A {  }
+:MOVB_zp_A L1 is L0=0xC5 ; L1 ; L2=0x8A {  }
+:MOVB_DP_A is L0=0xC2 ; L1=0x8A {  }
+:MOVB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0x8A {  }
+:MOVB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0x8A {  }
+:MOVB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0x8A {  }
+:MOVB_off_r0 L2 is L0=0x20 ; L1=0x7C ; L2 {  }
+:MOVB_off_r1 L2 is L0=0x21 ; L1=0x7C ; L2 {  }
+:MOVB_off_r2 L2 is L0=0x22 ; L1=0x7C ; L2 {  }
+:MOVB_off_r3 L2 is L0=0x23 ; L1=0x7C ; L2 {  }
+:MOVB_off_r4 L2 is L0=0x24 ; L1=0x7C ; L2 {  }
+:MOVB_off_r5 L2 is L0=0x25 ; L1=0x7C ; L2 {  }
+:MOVB_off_r6 L2 is L0=0x26 ; L1=0x7C ; L2 {  }
+:MOVB_off_r7 L2 is L0=0x27 ; L1=0x7C ; L2 {  }
+:MOVB_off_PSWH L2 is L0=0xA2 ; L1=0x7C ; L2 {  }
+:MOVB_off_PSWL L2 is L0=0xA3 ; L1=0x7C ; L2 {  }
+:MOVB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0x7C ; L3 {  }
+:MOVB_off_zp L1, L3 is L0=0xC5 ; L1 ; L2=0x7C ; L3 {  }
+:MOVB_off_DP L2 is L0=0xC2 ; L1=0x7C ; L2 {  }
+:MOVB_off_usp_USP S1, L3 is L0=0xC3 ; S1 ; L2=0x7C ; L3 {  }
+:MOVB_off_n_X1 W1, L3 is L0=0xC0 ; W1 ; L2=0x7C ; L3 {  }
+:MOVB_off_n_X2 W1, L3 is L0=0xC1 ; W1 ; L2=0x7C ; L3 {  }
+:MOVB_r0_imm L1 is L0=0x98 ; L1 {  }
+:MOVB_r1_imm L1 is L0=0x99 ; L1 {  }
+:MOVB_r2_imm L1 is L0=0x9A ; L1 {  }
+:MOVB_r3_imm L1 is L0=0x9B ; L1 {  }
+:MOVB_r4_imm L1 is L0=0x9C ; L1 {  }
+:MOVB_r5_imm L1 is L0=0x9D ; L1 {  }
+:MOVB_r6_imm L1 is L0=0x9E ; L1 {  }
+:MOVB_r7_imm L1 is L0=0x9F ; L1 {  }
+:MOVB_PSWH_imm L2 is L0=0xA2 ; L1=0x98 ; L2 {  }
+:MOVB_PSWL_imm L2 is L0=0xA3 ; L1=0x98 ; L2 {  }
+:MOVB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0x98 ; L3 {  }
+:MOVB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0x98 ; L3 {  }
+:MOVB_DP_imm L2 is L0=0xC2 ; L1=0x98 ; L2 {  }
+:MOVB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0x98 ; L3 {  }
+:MOVB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0x98 ; L3 {  }
+:MOVB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0x98 ; L3 {  }
+:MOVB_PSWH_r0 is L0=0x20 ; L1=0x89 {  }
+:MOVB_PSWH_r1 is L0=0x21 ; L1=0x89 {  }
+:MOVB_PSWH_r2 is L0=0x22 ; L1=0x89 {  }
+:MOVB_PSWH_r3 is L0=0x23 ; L1=0x89 {  }
+:MOVB_PSWH_r4 is L0=0x24 ; L1=0x89 {  }
+:MOVB_PSWH_r5 is L0=0x25 ; L1=0x89 {  }
+:MOVB_PSWH_r6 is L0=0x26 ; L1=0x89 {  }
+:MOVB_PSWH_r7 is L0=0x27 ; L1=0x89 {  }
+:MOVB_PSWH_PSWH is L0=0xA2 ; L1=0x89 {  }
+:MOVB_PSWH_PSWL is L0=0xA3 ; L1=0x89 {  }
+:MOVB_PSWH_off L1 is L0=0xC4 ; L1 ; L2=0x89 {  }
+:MOVB_PSWH_zp L1 is L0=0xC5 ; L1 ; L2=0x89 {  }
+:MOVB_PSWH_DP is L0=0xC2 ; L1=0x89 {  }
+:MOVB_PSWH_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x89 {  }
+:MOVB_PSWH_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x89 {  }
+:MOVB_PSWH_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x89 {  }
+:MOVB_PSWL_r0 is L0=0x20 ; L1=0x88 {  }
+:MOVB_PSWL_r1 is L0=0x21 ; L1=0x88 {  }
+:MOVB_PSWL_r2 is L0=0x22 ; L1=0x88 {  }
+:MOVB_PSWL_r3 is L0=0x23 ; L1=0x88 {  }
+:MOVB_PSWL_r4 is L0=0x24 ; L1=0x88 {  }
+:MOVB_PSWL_r5 is L0=0x25 ; L1=0x88 {  }
+:MOVB_PSWL_r6 is L0=0x26 ; L1=0x88 {  }
+:MOVB_PSWL_r7 is L0=0x27 ; L1=0x88 {  }
+:MOVB_PSWL_PSWH is L0=0xA2 ; L1=0x88 {  }
+:MOVB_PSWL_PSWL is L0=0xA3 ; L1=0x88 {  }
+:MOVB_PSWL_off L1 is L0=0xC4 ; L1 ; L2=0x88 {  }
+:MOVB_PSWL_zp L1 is L0=0xC5 ; L1 ; L2=0x88 {  }
+:MOVB_PSWL_DP is L0=0xC2 ; L1=0x88 {  }
+:MOVB_PSWL_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x88 {  }
+:MOVB_PSWL_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x88 {  }
+:MOVB_PSWL_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x88 {  }
+:MOVB_r0_r0 is L0=0x20 ; L1=0x48 {  }
+:MOVB_r1_r0 is L0=0x20 ; L1=0x49 {  }
+:MOVB_r2_r0 is L0=0x20 ; L1=0x4A {  }
+:MOVB_r3_r0 is L0=0x20 ; L1=0x4B {  }
+:MOVB_r4_r0 is L0=0x20 ; L1=0x4C {  }
+:MOVB_r5_r0 is L0=0x20 ; L1=0x4D {  }
+:MOVB_r6_r0 is L0=0x20 ; L1=0x4E {  }
+:MOVB_r7_r0 is L0=0x20 ; L1=0x4F {  }
+:MOVB_r0_r1 is L0=0x21 ; L1=0x48 {  }
+:MOVB_r1_r1 is L0=0x21 ; L1=0x49 {  }
+:MOVB_r2_r1 is L0=0x21 ; L1=0x4A {  }
+:MOVB_r3_r1 is L0=0x21 ; L1=0x4B {  }
+:MOVB_r4_r1 is L0=0x21 ; L1=0x4C {  }
+:MOVB_r5_r1 is L0=0x21 ; L1=0x4D {  }
+:MOVB_r6_r1 is L0=0x21 ; L1=0x4E {  }
+:MOVB_r7_r1 is L0=0x21 ; L1=0x4F {  }
+:MOVB_r0_r2 is L0=0x22 ; L1=0x48 {  }
+:MOVB_r1_r2 is L0=0x22 ; L1=0x49 {  }
+:MOVB_r2_r2 is L0=0x22 ; L1=0x4A {  }
+:MOVB_r3_r2 is L0=0x22 ; L1=0x4B {  }
+:MOVB_r4_r2 is L0=0x22 ; L1=0x4C {  }
+:MOVB_r5_r2 is L0=0x22 ; L1=0x4D {  }
+:MOVB_r6_r2 is L0=0x22 ; L1=0x4E {  }
+:MOVB_r7_r2 is L0=0x22 ; L1=0x4F {  }
+:MOVB_r0_r3 is L0=0x23 ; L1=0x48 {  }
+:MOVB_r1_r3 is L0=0x23 ; L1=0x49 {  }
+:MOVB_r2_r3 is L0=0x23 ; L1=0x4A {  }
+:MOVB_r3_r3 is L0=0x23 ; L1=0x4B {  }
+:MOVB_r4_r3 is L0=0x23 ; L1=0x4C {  }
+:MOVB_r5_r3 is L0=0x23 ; L1=0x4D {  }
+:MOVB_r6_r3 is L0=0x23 ; L1=0x4E {  }
+:MOVB_r7_r3 is L0=0x23 ; L1=0x4F {  }
+:MOVB_r0_r4 is L0=0x24 ; L1=0x48 {  }
+:MOVB_r1_r4 is L0=0x24 ; L1=0x49 {  }
+:MOVB_r2_r4 is L0=0x24 ; L1=0x4A {  }
+:MOVB_r3_r4 is L0=0x24 ; L1=0x4B {  }
+:MOVB_r4_r4 is L0=0x24 ; L1=0x4C {  }
+:MOVB_r5_r4 is L0=0x24 ; L1=0x4D {  }
+:MOVB_r6_r4 is L0=0x24 ; L1=0x4E {  }
+:MOVB_r7_r4 is L0=0x24 ; L1=0x4F {  }
+:MOVB_r0_r5 is L0=0x25 ; L1=0x48 {  }
+:MOVB_r1_r5 is L0=0x25 ; L1=0x49 {  }
+:MOVB_r2_r5 is L0=0x25 ; L1=0x4A {  }
+:MOVB_r3_r5 is L0=0x25 ; L1=0x4B {  }
+:MOVB_r4_r5 is L0=0x25 ; L1=0x4C {  }
+:MOVB_r5_r5 is L0=0x25 ; L1=0x4D {  }
+:MOVB_r6_r5 is L0=0x25 ; L1=0x4E {  }
+:MOVB_r7_r5 is L0=0x25 ; L1=0x4F {  }
+:MOVB_r0_r6 is L0=0x26 ; L1=0x48 {  }
+:MOVB_r1_r6 is L0=0x26 ; L1=0x49 {  }
+:MOVB_r2_r6 is L0=0x26 ; L1=0x4A {  }
+:MOVB_r3_r6 is L0=0x26 ; L1=0x4B {  }
+:MOVB_r4_r6 is L0=0x26 ; L1=0x4C {  }
+:MOVB_r5_r6 is L0=0x26 ; L1=0x4D {  }
+:MOVB_r6_r6 is L0=0x26 ; L1=0x4E {  }
+:MOVB_r7_r6 is L0=0x26 ; L1=0x4F {  }
+:MOVB_r0_r7 is L0=0x27 ; L1=0x48 {  }
+:MOVB_r1_r7 is L0=0x27 ; L1=0x49 {  }
+:MOVB_r2_r7 is L0=0x27 ; L1=0x4A {  }
+:MOVB_r3_r7 is L0=0x27 ; L1=0x4B {  }
+:MOVB_r4_r7 is L0=0x27 ; L1=0x4C {  }
+:MOVB_r5_r7 is L0=0x27 ; L1=0x4D {  }
+:MOVB_r6_r7 is L0=0x27 ; L1=0x4E {  }
+:MOVB_r7_r7 is L0=0x27 ; L1=0x4F {  }
+:MOVB_r0_PSWH is L0=0xA2 ; L1=0x48 {  }
+:MOVB_r1_PSWH is L0=0xA2 ; L1=0x49 {  }
+:MOVB_r2_PSWH is L0=0xA2 ; L1=0x4A {  }
+:MOVB_r3_PSWH is L0=0xA2 ; L1=0x4B {  }
+:MOVB_r4_PSWH is L0=0xA2 ; L1=0x4C {  }
+:MOVB_r5_PSWH is L0=0xA2 ; L1=0x4D {  }
+:MOVB_r6_PSWH is L0=0xA2 ; L1=0x4E {  }
+:MOVB_r7_PSWH is L0=0xA2 ; L1=0x4F {  }
+:MOVB_r0_PSWL is L0=0xA3 ; L1=0x48 {  }
+:MOVB_r1_PSWL is L0=0xA3 ; L1=0x49 {  }
+:MOVB_r2_PSWL is L0=0xA3 ; L1=0x4A {  }
+:MOVB_r3_PSWL is L0=0xA3 ; L1=0x4B {  }
+:MOVB_r4_PSWL is L0=0xA3 ; L1=0x4C {  }
+:MOVB_r5_PSWL is L0=0xA3 ; L1=0x4D {  }
+:MOVB_r6_PSWL is L0=0xA3 ; L1=0x4E {  }
+:MOVB_r7_PSWL is L0=0xA3 ; L1=0x4F {  }
+:MOVB_r0_off L1 is L0=0xC4 ; L1 ; L2=0x48 {  }
+:MOVB_r1_off L1 is L0=0xC4 ; L1 ; L2=0x49 {  }
+:MOVB_r2_off L1 is L0=0xC4 ; L1 ; L2=0x4A {  }
+:MOVB_r3_off L1 is L0=0xC4 ; L1 ; L2=0x4B {  }
+:MOVB_r4_off L1 is L0=0xC4 ; L1 ; L2=0x4C {  }
+:MOVB_r5_off L1 is L0=0xC4 ; L1 ; L2=0x4D {  }
+:MOVB_r6_off L1 is L0=0xC4 ; L1 ; L2=0x4E {  }
+:MOVB_r7_off L1 is L0=0xC4 ; L1 ; L2=0x4F {  }
+:MOVB_r0_zp L1 is L0=0xC5 ; L1 ; L2=0x48 {  }
+:MOVB_r1_zp L1 is L0=0xC5 ; L1 ; L2=0x49 {  }
+:MOVB_r2_zp L1 is L0=0xC5 ; L1 ; L2=0x4A {  }
+:MOVB_r3_zp L1 is L0=0xC5 ; L1 ; L2=0x4B {  }
+:MOVB_r4_zp L1 is L0=0xC5 ; L1 ; L2=0x4C {  }
+:MOVB_r5_zp L1 is L0=0xC5 ; L1 ; L2=0x4D {  }
+:MOVB_r6_zp L1 is L0=0xC5 ; L1 ; L2=0x4E {  }
+:MOVB_r7_zp L1 is L0=0xC5 ; L1 ; L2=0x4F {  }
+:MOVB_r0_DP is L0=0xC2 ; L1=0x48 {  }
+:MOVB_r1_DP is L0=0xC2 ; L1=0x49 {  }
+:MOVB_r2_DP is L0=0xC2 ; L1=0x4A {  }
+:MOVB_r3_DP is L0=0xC2 ; L1=0x4B {  }
+:MOVB_r4_DP is L0=0xC2 ; L1=0x4C {  }
+:MOVB_r5_DP is L0=0xC2 ; L1=0x4D {  }
+:MOVB_r6_DP is L0=0xC2 ; L1=0x4E {  }
+:MOVB_r7_DP is L0=0xC2 ; L1=0x4F {  }
+:MOVB_r0_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x48 {  }
+:MOVB_r1_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x49 {  }
+:MOVB_r2_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x4A {  }
+:MOVB_r3_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x4B {  }
+:MOVB_r4_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x4C {  }
+:MOVB_r5_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x4D {  }
+:MOVB_r6_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x4E {  }
+:MOVB_r7_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x4F {  }
+:MOVB_r0_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x48 {  }
+:MOVB_r1_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x49 {  }
+:MOVB_r2_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x4A {  }
+:MOVB_r3_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x4B {  }
+:MOVB_r4_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x4C {  }
+:MOVB_r5_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x4D {  }
+:MOVB_r6_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x4E {  }
+:MOVB_r7_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x4F {  }
+:MOVB_r0_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x48 {  }
+:MOVB_r1_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x49 {  }
+:MOVB_r2_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4A {  }
+:MOVB_r3_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4B {  }
+:MOVB_r4_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4C {  }
+:MOVB_r5_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4D {  }
+:MOVB_r6_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4E {  }
+:MOVB_r7_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x4F {  }
+:MUL is L0=0x90 ; L1=0x35 {  }
+:MULB is L0=0xA2 ; L1=0x34 {  }
+:NOP is L0=0x00 {  }
+:OR_A_imm W1 is DD=1 & L0=0xE6 ; W1 {  }
+:OR_A_er0 is DD=1 & L0=0x68 {  }
+:OR_A_er1 is DD=1 & L0=0x69 {  }
+:OR_A_er2 is DD=1 & L0=0x6A {  }
+:OR_A_er3 is DD=1 & L0=0x6B {  }
+:OR_A_DP is DD=1 & L0=0x92 ; L1=0xE2 {  }
+:OR_A_X1 is DD=1 & L0=0x90 ; L1=0xE2 {  }
+:OR_A_X2 is DD=1 & L0=0x91 ; L1=0xE2 {  }
+:OR_A_USP is DD=1 & L0=0xA1 ; L1=0xE2 {  }
+:OR_A_SSP is DD=1 & L0=0xA0 ; L1=0xE2 {  }
+:OR_A_LRB is DD=1 & L0=0xA4 ; L1=0xE2 {  }
+:OR_A_off L1 is DD=1 & L0=0xB4 ; L1 ; L2=0xE2 {  }
+:OR_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0xE2 {  }
+:OR_A_DP is DD=1 & L0=0xB2 ; L1=0xE2 {  }
+:OR_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0xE2 {  }
+:OR_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0xE2 {  }
+:OR_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0xE2 {  }
+:OR_er0_A is L0=0x44 ; L1=0xE1 {  }
+:OR_er1_A is L0=0x45 ; L1=0xE1 {  }
+:OR_er2_A is L0=0x46 ; L1=0xE1 {  }
+:OR_er3_A is L0=0x47 ; L1=0xE1 {  }
+:OR_DP_A is L0=0x92 ; L1=0xE1 {  }
+:OR_X1_A is L0=0x90 ; L1=0xE1 {  }
+:OR_X2_A is L0=0x91 ; L1=0xE1 {  }
+:OR_USP_A is L0=0xA1 ; L1=0xE1 {  }
+:OR_SSP_A is L0=0xA0 ; L1=0xE1 {  }
+:OR_LRB_A is L0=0xA4 ; L1=0xE1 {  }
+:OR_off_A L1 is L0=0xB4 ; L1 ; L2=0xE1 {  }
+:OR_zp_A L1 is L0=0xB5 ; L1 ; L2=0xE1 {  }
+:OR_DP_A is L0=0xB2 ; L1=0xE1 {  }
+:OR_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0xE1 {  }
+:OR_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0xE1 {  }
+:OR_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0xE1 {  }
+:OR_er0_off L2 is L0=0x44 ; L1=0xE3 ; L2 {  }
+:OR_er1_off L2 is L0=0x45 ; L1=0xE3 ; L2 {  }
+:OR_er2_off L2 is L0=0x46 ; L1=0xE3 ; L2 {  }
+:OR_er3_off L2 is L0=0x47 ; L1=0xE3 ; L2 {  }
+:OR_DP_off L2 is L0=0x92 ; L1=0xE3 ; L2 {  }
+:OR_X1_off L2 is L0=0x90 ; L1=0xE3 ; L2 {  }
+:OR_X2_off L2 is L0=0x91 ; L1=0xE3 ; L2 {  }
+:OR_USP_off L2 is L0=0xA1 ; L1=0xE3 ; L2 {  }
+:OR_SSP_off L2 is L0=0xA0 ; L1=0xE3 ; L2 {  }
+:OR_LRB_off L2 is L0=0xA4 ; L1=0xE3 ; L2 {  }
+:OR_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0xE3 ; L3 {  }
+:OR_zp_off L1, L3 is L0=0xB5 ; L1 ; L2=0xE3 ; L3 {  }
+:OR_DP_off L2 is L0=0xB2 ; L1=0xE3 ; L2 {  }
+:OR_usp_USP_off S1, L3 is L0=0xB3 ; S1 ; L2=0xE3 ; L3 {  }
+:OR_n_X1_off W1, L3 is L0=0xB0 ; W1 ; L2=0xE3 ; L3 {  }
+:OR_n_X2_off W1, L3 is L0=0xB1 ; W1 ; L2=0xE3 ; L3 {  }
+:ORB_A_imm L1 is DD=0 & L0=0xE6 ; L1 {  }
+:ORB_A_r0 is DD=0 & L0=0x68 {  }
+:ORB_A_r1 is DD=0 & L0=0x69 {  }
+:ORB_A_r2 is DD=0 & L0=0x6A {  }
+:ORB_A_r3 is DD=0 & L0=0x6B {  }
+:ORB_A_r4 is DD=0 & L0=0x6C {  }
+:ORB_A_r5 is DD=0 & L0=0x6D {  }
+:ORB_A_r6 is DD=0 & L0=0x6E {  }
+:ORB_A_r7 is DD=0 & L0=0x6F {  }
+:ORB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xE2 {  }
+:ORB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xE2 {  }
+:ORB_A_off L1 is L0=0xE7 ; L1 {  }
+:ORB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xE2 {  }
+:ORB_A_DP is DD=0 & L0=0xC2 ; L1=0xE2 {  }
+:ORB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xE2 {  }
+:ORB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xE2 {  }
+:ORB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xE2 {  }
+:ORB_r0_A is L0=0x20 ; L1=0xE1 {  }
+:ORB_r1_A is L0=0x21 ; L1=0xE1 {  }
+:ORB_r2_A is L0=0x22 ; L1=0xE1 {  }
+:ORB_r3_A is L0=0x23 ; L1=0xE1 {  }
+:ORB_r4_A is L0=0x24 ; L1=0xE1 {  }
+:ORB_r5_A is L0=0x25 ; L1=0xE1 {  }
+:ORB_r6_A is L0=0x26 ; L1=0xE1 {  }
+:ORB_r7_A is L0=0x27 ; L1=0xE1 {  }
+:ORB_PSWH_A is L0=0xA2 ; L1=0xE1 {  }
+:ORB_PSWL_A is L0=0xA3 ; L1=0xE1 {  }
+:ORB_off_A L1 is L0=0xC4 ; L1 ; L2=0xE1 {  }
+:ORB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xE1 {  }
+:ORB_DP_A is L0=0xC2 ; L1=0xE1 {  }
+:ORB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xE1 {  }
+:ORB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xE1 {  }
+:ORB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xE1 {  }
+:ORB_r0_off L2 is L0=0x20 ; L1=0xE3 ; L2 {  }
+:ORB_r1_off L2 is L0=0x21 ; L1=0xE3 ; L2 {  }
+:ORB_r2_off L2 is L0=0x22 ; L1=0xE3 ; L2 {  }
+:ORB_r3_off L2 is L0=0x23 ; L1=0xE3 ; L2 {  }
+:ORB_r4_off L2 is L0=0x24 ; L1=0xE3 ; L2 {  }
+:ORB_r5_off L2 is L0=0x25 ; L1=0xE3 ; L2 {  }
+:ORB_r6_off L2 is L0=0x26 ; L1=0xE3 ; L2 {  }
+:ORB_r7_off L2 is L0=0x27 ; L1=0xE3 ; L2 {  }
+:ORB_PSWH_off L2 is L0=0xA2 ; L1=0xE3 ; L2 {  }
+:ORB_PSWL_off L2 is L0=0xA3 ; L1=0xE3 ; L2 {  }
+:ORB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xE3 ; L3 {  }
+:ORB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xE3 ; L3 {  }
+:ORB_DP_off L2 is L0=0xC2 ; L1=0xE3 ; L2 {  }
+:ORB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xE3 ; L3 {  }
+:ORB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xE3 ; L3 {  }
+:ORB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xE3 ; L3 {  }
+:ORB_r0_imm L2 is L0=0x20 ; L1=0xE0 ; L2 {  }
+:ORB_r1_imm L2 is L0=0x21 ; L1=0xE0 ; L2 {  }
+:ORB_r2_imm L2 is L0=0x22 ; L1=0xE0 ; L2 {  }
+:ORB_r3_imm L2 is L0=0x23 ; L1=0xE0 ; L2 {  }
+:ORB_r4_imm L2 is L0=0x24 ; L1=0xE0 ; L2 {  }
+:ORB_r5_imm L2 is L0=0x25 ; L1=0xE0 ; L2 {  }
+:ORB_r6_imm L2 is L0=0x26 ; L1=0xE0 ; L2 {  }
+:ORB_r7_imm L2 is L0=0x27 ; L1=0xE0 ; L2 {  }
+:ORB_PSWH_imm L2 is L0=0xA2 ; L1=0xE0 ; L2 {  }
+:ORB_PSWL_imm L2 is L0=0xA3 ; L1=0xE0 ; L2 {  }
+:ORB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xE0 ; L3 {  }
+:ORB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xE0 ; L3 {  }
+:ORB_DP_imm L2 is L0=0xC2 ; L1=0xE0 ; L2 {  }
+:ORB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xE0 ; L3 {  }
+:ORB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xE0 ; L3 {  }
+:ORB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xE0 ; L3 {  }
+:POPS_A is L0=0x65 [ DD=1; globalset(inst_next,DD); ] {  }
+:POPS_LRB is L0=0x64 {  }
+:PUSHS_A is DD=1 & L0=0x55 {  }
+:PUSHS_LRB is L0=0x54 {  }
+:PUSHU_A is DD=1 & L0=0x76 {  }
+:RB_r0_0 is L0=0x20 ; L1=0x08 {  }
+:RB_r0_1 is L0=0x20 ; L1=0x09 {  }
+:RB_r0_2 is L0=0x20 ; L1=0x0A {  }
+:RB_r0_3 is L0=0x20 ; L1=0x0B {  }
+:RB_r0_4 is L0=0x20 ; L1=0x0C {  }
+:RB_r0_5 is L0=0x20 ; L1=0x0D {  }
+:RB_r0_6 is L0=0x20 ; L1=0x0E {  }
+:RB_r0_7 is L0=0x20 ; L1=0x0F {  }
+:RB_r1_0 is L0=0x21 ; L1=0x08 {  }
+:RB_r1_1 is L0=0x21 ; L1=0x09 {  }
+:RB_r1_2 is L0=0x21 ; L1=0x0A {  }
+:RB_r1_3 is L0=0x21 ; L1=0x0B {  }
+:RB_r1_4 is L0=0x21 ; L1=0x0C {  }
+:RB_r1_5 is L0=0x21 ; L1=0x0D {  }
+:RB_r1_6 is L0=0x21 ; L1=0x0E {  }
+:RB_r1_7 is L0=0x21 ; L1=0x0F {  }
+:RB_r2_0 is L0=0x22 ; L1=0x08 {  }
+:RB_r2_1 is L0=0x22 ; L1=0x09 {  }
+:RB_r2_2 is L0=0x22 ; L1=0x0A {  }
+:RB_r2_3 is L0=0x22 ; L1=0x0B {  }
+:RB_r2_4 is L0=0x22 ; L1=0x0C {  }
+:RB_r2_5 is L0=0x22 ; L1=0x0D {  }
+:RB_r2_6 is L0=0x22 ; L1=0x0E {  }
+:RB_r2_7 is L0=0x22 ; L1=0x0F {  }
+:RB_r3_0 is L0=0x23 ; L1=0x08 {  }
+:RB_r3_1 is L0=0x23 ; L1=0x09 {  }
+:RB_r3_2 is L0=0x23 ; L1=0x0A {  }
+:RB_r3_3 is L0=0x23 ; L1=0x0B {  }
+:RB_r3_4 is L0=0x23 ; L1=0x0C {  }
+:RB_r3_5 is L0=0x23 ; L1=0x0D {  }
+:RB_r3_6 is L0=0x23 ; L1=0x0E {  }
+:RB_r3_7 is L0=0x23 ; L1=0x0F {  }
+:RB_r4_0 is L0=0x24 ; L1=0x08 {  }
+:RB_r4_1 is L0=0x24 ; L1=0x09 {  }
+:RB_r4_2 is L0=0x24 ; L1=0x0A {  }
+:RB_r4_3 is L0=0x24 ; L1=0x0B {  }
+:RB_r4_4 is L0=0x24 ; L1=0x0C {  }
+:RB_r4_5 is L0=0x24 ; L1=0x0D {  }
+:RB_r4_6 is L0=0x24 ; L1=0x0E {  }
+:RB_r4_7 is L0=0x24 ; L1=0x0F {  }
+:RB_r5_0 is L0=0x25 ; L1=0x08 {  }
+:RB_r5_1 is L0=0x25 ; L1=0x09 {  }
+:RB_r5_2 is L0=0x25 ; L1=0x0A {  }
+:RB_r5_3 is L0=0x25 ; L1=0x0B {  }
+:RB_r5_4 is L0=0x25 ; L1=0x0C {  }
+:RB_r5_5 is L0=0x25 ; L1=0x0D {  }
+:RB_r5_6 is L0=0x25 ; L1=0x0E {  }
+:RB_r5_7 is L0=0x25 ; L1=0x0F {  }
+:RB_r6_0 is L0=0x26 ; L1=0x08 {  }
+:RB_r6_1 is L0=0x26 ; L1=0x09 {  }
+:RB_r6_2 is L0=0x26 ; L1=0x0A {  }
+:RB_r6_3 is L0=0x26 ; L1=0x0B {  }
+:RB_r6_4 is L0=0x26 ; L1=0x0C {  }
+:RB_r6_5 is L0=0x26 ; L1=0x0D {  }
+:RB_r6_6 is L0=0x26 ; L1=0x0E {  }
+:RB_r6_7 is L0=0x26 ; L1=0x0F {  }
+:RB_r7_0 is L0=0x27 ; L1=0x08 {  }
+:RB_r7_1 is L0=0x27 ; L1=0x09 {  }
+:RB_r7_2 is L0=0x27 ; L1=0x0A {  }
+:RB_r7_3 is L0=0x27 ; L1=0x0B {  }
+:RB_r7_4 is L0=0x27 ; L1=0x0C {  }
+:RB_r7_5 is L0=0x27 ; L1=0x0D {  }
+:RB_r7_6 is L0=0x27 ; L1=0x0E {  }
+:RB_r7_7 is L0=0x27 ; L1=0x0F {  }
+:RB_PSWH_0 is L0=0xA2 ; L1=0x08 {  }
+:RB_PSWH_1 is L0=0xA2 ; L1=0x09 {  }
+:RB_PSWH_2 is L0=0xA2 ; L1=0x0A {  }
+:RB_PSWH_3 is L0=0xA2 ; L1=0x0B {  }
+:RB_PSWH_4 is L0=0xA2 ; L1=0x0C {  }
+:RB_PSWH_5 is L0=0xA2 ; L1=0x0D {  }
+:RB_PSWH_6 is L0=0xA2 ; L1=0x0E {  }
+:RB_PSWH_7 is L0=0xA2 ; L1=0x0F {  }
+:RB_PSWL_0 is L0=0xA3 ; L1=0x08 {  }
+:RB_PSWL_1 is L0=0xA3 ; L1=0x09 {  }
+:RB_PSWL_2 is L0=0xA3 ; L1=0x0A {  }
+:RB_PSWL_3 is L0=0xA3 ; L1=0x0B {  }
+:RB_PSWL_4 is L0=0xA3 ; L1=0x0C {  }
+:RB_PSWL_5 is L0=0xA3 ; L1=0x0D {  }
+:RB_PSWL_6 is L0=0xA3 ; L1=0x0E {  }
+:RB_PSWL_7 is L0=0xA3 ; L1=0x0F {  }
+:RB_off_0 L1 is L0=0xC4 ; L1 ; L2=0x08 {  }
+:RB_off_1 L1 is L0=0xC4 ; L1 ; L2=0x09 {  }
+:RB_off_2 L1 is L0=0xC4 ; L1 ; L2=0x0A {  }
+:RB_off_3 L1 is L0=0xC4 ; L1 ; L2=0x0B {  }
+:RB_off_4 L1 is L0=0xC4 ; L1 ; L2=0x0C {  }
+:RB_off_5 L1 is L0=0xC4 ; L1 ; L2=0x0D {  }
+:RB_off_6 L1 is L0=0xC4 ; L1 ; L2=0x0E {  }
+:RB_off_7 L1 is L0=0xC4 ; L1 ; L2=0x0F {  }
+:RB_zp_0 L1 is L0=0xC5 ; L1 ; L2=0x08 {  }
+:RB_zp_1 L1 is L0=0xC5 ; L1 ; L2=0x09 {  }
+:RB_zp_2 L1 is L0=0xC5 ; L1 ; L2=0x0A {  }
+:RB_zp_3 L1 is L0=0xC5 ; L1 ; L2=0x0B {  }
+:RB_zp_4 L1 is L0=0xC5 ; L1 ; L2=0x0C {  }
+:RB_zp_5 L1 is L0=0xC5 ; L1 ; L2=0x0D {  }
+:RB_zp_6 L1 is L0=0xC5 ; L1 ; L2=0x0E {  }
+:RB_zp_7 L1 is L0=0xC5 ; L1 ; L2=0x0F {  }
+:RB_DP_0 is L0=0xC2 ; L1=0x08 {  }
+:RB_DP_1 is L0=0xC2 ; L1=0x09 {  }
+:RB_DP_2 is L0=0xC2 ; L1=0x0A {  }
+:RB_DP_3 is L0=0xC2 ; L1=0x0B {  }
+:RB_DP_4 is L0=0xC2 ; L1=0x0C {  }
+:RB_DP_5 is L0=0xC2 ; L1=0x0D {  }
+:RB_DP_6 is L0=0xC2 ; L1=0x0E {  }
+:RB_DP_7 is L0=0xC2 ; L1=0x0F {  }
+:RB_usp_USP_0 S1 is L0=0xC3 ; S1 ; L2=0x08 {  }
+:RB_usp_USP_1 S1 is L0=0xC3 ; S1 ; L2=0x09 {  }
+:RB_usp_USP_2 S1 is L0=0xC3 ; S1 ; L2=0x0A {  }
+:RB_usp_USP_3 S1 is L0=0xC3 ; S1 ; L2=0x0B {  }
+:RB_usp_USP_4 S1 is L0=0xC3 ; S1 ; L2=0x0C {  }
+:RB_usp_USP_5 S1 is L0=0xC3 ; S1 ; L2=0x0D {  }
+:RB_usp_USP_6 S1 is L0=0xC3 ; S1 ; L2=0x0E {  }
+:RB_usp_USP_7 S1 is L0=0xC3 ; S1 ; L2=0x0F {  }
+:RB_n_X1_0 W1 is L0=0xC0 ; W1 ; L2=0x08 {  }
+:RB_n_X1_1 W1 is L0=0xC0 ; W1 ; L2=0x09 {  }
+:RB_n_X1_2 W1 is L0=0xC0 ; W1 ; L2=0x0A {  }
+:RB_n_X1_3 W1 is L0=0xC0 ; W1 ; L2=0x0B {  }
+:RB_n_X1_4 W1 is L0=0xC0 ; W1 ; L2=0x0C {  }
+:RB_n_X1_5 W1 is L0=0xC0 ; W1 ; L2=0x0D {  }
+:RB_n_X1_6 W1 is L0=0xC0 ; W1 ; L2=0x0E {  }
+:RB_n_X1_7 W1 is L0=0xC0 ; W1 ; L2=0x0F {  }
+:RB_n_X2_0 W1 is L0=0xC1 ; W1 ; L2=0x08 {  }
+:RB_n_X2_1 W1 is L0=0xC1 ; W1 ; L2=0x09 {  }
+:RB_n_X2_2 W1 is L0=0xC1 ; W1 ; L2=0x0A {  }
+:RB_n_X2_3 W1 is L0=0xC1 ; W1 ; L2=0x0B {  }
+:RB_n_X2_4 W1 is L0=0xC1 ; W1 ; L2=0x0C {  }
+:RB_n_X2_5 W1 is L0=0xC1 ; W1 ; L2=0x0D {  }
+:RB_n_X2_6 W1 is L0=0xC1 ; W1 ; L2=0x0E {  }
+:RB_n_X2_7 W1 is L0=0xC1 ; W1 ; L2=0x0F {  }
+:RBR_r0 is L0=0x20 ; L1=0x12 {  }
+:RBR_r1 is L0=0x21 ; L1=0x12 {  }
+:RBR_r2 is L0=0x22 ; L1=0x12 {  }
+:RBR_r3 is L0=0x23 ; L1=0x12 {  }
+:RBR_r4 is L0=0x24 ; L1=0x12 {  }
+:RBR_r5 is L0=0x25 ; L1=0x12 {  }
+:RBR_r6 is L0=0x26 ; L1=0x12 {  }
+:RBR_r7 is L0=0x27 ; L1=0x12 {  }
+:RBR_PSWH is L0=0xA2 ; L1=0x12 {  }
+:RBR_PSWL is L0=0xA3 ; L1=0x12 {  }
+:RBR_off L1 is L0=0xC4 ; L1 ; L2=0x12 {  }
+:RBR_zp L1 is L0=0xC5 ; L1 ; L2=0x12 {  }
+:RBR_DP is L0=0xC2 ; L1=0x12 {  }
+:RBR_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x12 {  }
+:RBR_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x12 {  }
+:RBR_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x12 {  }
+:RC is L0=0x95 {  }
+:ROL_A is DD=1 & L0=0x33 {  }
+:ROL_er0 is L0=0x44 ; L1=0xB7 {  }
+:ROL_er1 is L0=0x45 ; L1=0xB7 {  }
+:ROL_er2 is L0=0x46 ; L1=0xB7 {  }
+:ROL_er3 is L0=0x47 ; L1=0xB7 {  }
+:ROL_DP is L0=0x92 ; L1=0xB7 {  }
+:ROL_X1 is L0=0x90 ; L1=0xB7 {  }
+:ROL_X2 is L0=0x91 ; L1=0xB7 {  }
+:ROL_USP is L0=0xA1 ; L1=0xB7 {  }
+:ROL_SSP is L0=0xA0 ; L1=0xB7 {  }
+:ROL_LRB is L0=0xA4 ; L1=0xB7 {  }
+:ROL_off L1 is L0=0xB4 ; L1 ; L2=0xB7 {  }
+:ROL_zp L1 is L0=0xB5 ; L1 ; L2=0xB7 {  }
+:ROL_DP is L0=0xB2 ; L1=0xB7 {  }
+:ROL_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xB7 {  }
+:ROL_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xB7 {  }
+:ROL_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xB7 {  }
+:ROLB_A is DD=0 & L0=0x33 {  }
+:ROLB_r0 is L0=0x20 ; L1=0xB7 {  }
+:ROLB_r1 is L0=0x21 ; L1=0xB7 {  }
+:ROLB_r2 is L0=0x22 ; L1=0xB7 {  }
+:ROLB_r3 is L0=0x23 ; L1=0xB7 {  }
+:ROLB_r4 is L0=0x24 ; L1=0xB7 {  }
+:ROLB_r5 is L0=0x25 ; L1=0xB7 {  }
+:ROLB_r6 is L0=0x26 ; L1=0xB7 {  }
+:ROLB_r7 is L0=0x27 ; L1=0xB7 {  }
+:ROLB_PSWH is L0=0xA2 ; L1=0xB7 {  }
+:ROLB_PSWL is L0=0xA3 ; L1=0xB7 {  }
+:ROLB_off L1 is L0=0xC4 ; L1 ; L2=0xB7 {  }
+:ROLB_zp L1 is L0=0xC5 ; L1 ; L2=0xB7 {  }
+:ROLB_DP is L0=0xC2 ; L1=0xB7 {  }
+:ROLB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0xB7 {  }
+:ROLB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0xB7 {  }
+:ROLB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0xB7 {  }
+:ROR_A is DD=1 & L0=0x43 {  }
+:ROR_er0 is L0=0x44 ; L1=0xC7 {  }
+:ROR_er1 is L0=0x45 ; L1=0xC7 {  }
+:ROR_er2 is L0=0x46 ; L1=0xC7 {  }
+:ROR_er3 is L0=0x47 ; L1=0xC7 {  }
+:ROR_DP is L0=0x92 ; L1=0xC7 {  }
+:ROR_X1 is L0=0x90 ; L1=0xC7 {  }
+:ROR_X2 is L0=0x91 ; L1=0xC7 {  }
+:ROR_USP is L0=0xA1 ; L1=0xC7 {  }
+:ROR_SSP is L0=0xA0 ; L1=0xC7 {  }
+:ROR_LRB is L0=0xA4 ; L1=0xC7 {  }
+:ROR_off L1 is L0=0xB4 ; L1 ; L2=0xC7 {  }
+:ROR_zp L1 is L0=0xB5 ; L1 ; L2=0xC7 {  }
+:ROR_DP is L0=0xB2 ; L1=0xC7 {  }
+:ROR_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xC7 {  }
+:ROR_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xC7 {  }
+:ROR_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xC7 {  }
+:RORB_A is DD=0 & L0=0x43 {  }
+:RORB_r0 is L0=0x20 ; L1=0xC7 {  }
+:RORB_r1 is L0=0x21 ; L1=0xC7 {  }
+:RORB_r2 is L0=0x22 ; L1=0xC7 {  }
+:RORB_r3 is L0=0x23 ; L1=0xC7 {  }
+:RORB_r4 is L0=0x24 ; L1=0xC7 {  }
+:RORB_r5 is L0=0x25 ; L1=0xC7 {  }
+:RORB_r6 is L0=0x26 ; L1=0xC7 {  }
+:RORB_r7 is L0=0x27 ; L1=0xC7 {  }
+:RORB_PSWH is L0=0xA2 ; L1=0xC7 {  }
+:RORB_PSWL is L0=0xA3 ; L1=0xC7 {  }
+:RORB_off L1 is L0=0xC4 ; L1 ; L2=0xC7 {  }
+:RORB_zp L1 is L0=0xC5 ; L1 ; L2=0xC7 {  }
+:RORB_DP is L0=0xC2 ; L1=0xC7 {  }
+:RORB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0xC7 {  }
+:RORB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0xC7 {  }
+:RORB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0xC7 {  }
+:RT is L0=0x01 { SSP = SSP + 2; local ra:2 = *:2 (SSP - 2); return [ra]; }
+:RTI is L0=0x02 { SSP = SSP + 2; local ra:2 = *:2 (SSP - 2); return [ra]; }
+:SB_r0_0 is L0=0x20 ; L1=0x18 {  }
+:SB_r0_1 is L0=0x20 ; L1=0x19 {  }
+:SB_r0_2 is L0=0x20 ; L1=0x1A {  }
+:SB_r0_3 is L0=0x20 ; L1=0x1B {  }
+:SB_r0_4 is L0=0x20 ; L1=0x1C {  }
+:SB_r0_5 is L0=0x20 ; L1=0x1D {  }
+:SB_r0_6 is L0=0x20 ; L1=0x1E {  }
+:SB_r0_7 is L0=0x20 ; L1=0x1F {  }
+:SB_r1_0 is L0=0x21 ; L1=0x18 {  }
+:SB_r1_1 is L0=0x21 ; L1=0x19 {  }
+:SB_r1_2 is L0=0x21 ; L1=0x1A {  }
+:SB_r1_3 is L0=0x21 ; L1=0x1B {  }
+:SB_r1_4 is L0=0x21 ; L1=0x1C {  }
+:SB_r1_5 is L0=0x21 ; L1=0x1D {  }
+:SB_r1_6 is L0=0x21 ; L1=0x1E {  }
+:SB_r1_7 is L0=0x21 ; L1=0x1F {  }
+:SB_r2_0 is L0=0x22 ; L1=0x18 {  }
+:SB_r2_1 is L0=0x22 ; L1=0x19 {  }
+:SB_r2_2 is L0=0x22 ; L1=0x1A {  }
+:SB_r2_3 is L0=0x22 ; L1=0x1B {  }
+:SB_r2_4 is L0=0x22 ; L1=0x1C {  }
+:SB_r2_5 is L0=0x22 ; L1=0x1D {  }
+:SB_r2_6 is L0=0x22 ; L1=0x1E {  }
+:SB_r2_7 is L0=0x22 ; L1=0x1F {  }
+:SB_r3_0 is L0=0x23 ; L1=0x18 {  }
+:SB_r3_1 is L0=0x23 ; L1=0x19 {  }
+:SB_r3_2 is L0=0x23 ; L1=0x1A {  }
+:SB_r3_3 is L0=0x23 ; L1=0x1B {  }
+:SB_r3_4 is L0=0x23 ; L1=0x1C {  }
+:SB_r3_5 is L0=0x23 ; L1=0x1D {  }
+:SB_r3_6 is L0=0x23 ; L1=0x1E {  }
+:SB_r3_7 is L0=0x23 ; L1=0x1F {  }
+:SB_r4_0 is L0=0x24 ; L1=0x18 {  }
+:SB_r4_1 is L0=0x24 ; L1=0x19 {  }
+:SB_r4_2 is L0=0x24 ; L1=0x1A {  }
+:SB_r4_3 is L0=0x24 ; L1=0x1B {  }
+:SB_r4_4 is L0=0x24 ; L1=0x1C {  }
+:SB_r4_5 is L0=0x24 ; L1=0x1D {  }
+:SB_r4_6 is L0=0x24 ; L1=0x1E {  }
+:SB_r4_7 is L0=0x24 ; L1=0x1F {  }
+:SB_r5_0 is L0=0x25 ; L1=0x18 {  }
+:SB_r5_1 is L0=0x25 ; L1=0x19 {  }
+:SB_r5_2 is L0=0x25 ; L1=0x1A {  }
+:SB_r5_3 is L0=0x25 ; L1=0x1B {  }
+:SB_r5_4 is L0=0x25 ; L1=0x1C {  }
+:SB_r5_5 is L0=0x25 ; L1=0x1D {  }
+:SB_r5_6 is L0=0x25 ; L1=0x1E {  }
+:SB_r5_7 is L0=0x25 ; L1=0x1F {  }
+:SB_r6_0 is L0=0x26 ; L1=0x18 {  }
+:SB_r6_1 is L0=0x26 ; L1=0x19 {  }
+:SB_r6_2 is L0=0x26 ; L1=0x1A {  }
+:SB_r6_3 is L0=0x26 ; L1=0x1B {  }
+:SB_r6_4 is L0=0x26 ; L1=0x1C {  }
+:SB_r6_5 is L0=0x26 ; L1=0x1D {  }
+:SB_r6_6 is L0=0x26 ; L1=0x1E {  }
+:SB_r6_7 is L0=0x26 ; L1=0x1F {  }
+:SB_r7_0 is L0=0x27 ; L1=0x18 {  }
+:SB_r7_1 is L0=0x27 ; L1=0x19 {  }
+:SB_r7_2 is L0=0x27 ; L1=0x1A {  }
+:SB_r7_3 is L0=0x27 ; L1=0x1B {  }
+:SB_r7_4 is L0=0x27 ; L1=0x1C {  }
+:SB_r7_5 is L0=0x27 ; L1=0x1D {  }
+:SB_r7_6 is L0=0x27 ; L1=0x1E {  }
+:SB_r7_7 is L0=0x27 ; L1=0x1F {  }
+:SB_PSWH_0 is L0=0xA2 ; L1=0x18 {  }
+:SB_PSWH_1 is L0=0xA2 ; L1=0x19 {  }
+:SB_PSWH_2 is L0=0xA2 ; L1=0x1A {  }
+:SB_PSWH_3 is L0=0xA2 ; L1=0x1B {  }
+:SB_PSWH_4 is L0=0xA2 ; L1=0x1C {  }
+:SB_PSWH_5 is L0=0xA2 ; L1=0x1D {  }
+:SB_PSWH_6 is L0=0xA2 ; L1=0x1E {  }
+:SB_PSWH_7 is L0=0xA2 ; L1=0x1F {  }
+:SB_PSWL_0 is L0=0xA3 ; L1=0x18 {  }
+:SB_PSWL_1 is L0=0xA3 ; L1=0x19 {  }
+:SB_PSWL_2 is L0=0xA3 ; L1=0x1A {  }
+:SB_PSWL_3 is L0=0xA3 ; L1=0x1B {  }
+:SB_PSWL_4 is L0=0xA3 ; L1=0x1C {  }
+:SB_PSWL_5 is L0=0xA3 ; L1=0x1D {  }
+:SB_PSWL_6 is L0=0xA3 ; L1=0x1E {  }
+:SB_PSWL_7 is L0=0xA3 ; L1=0x1F {  }
+:SB_off_0 L1 is L0=0xC4 ; L1 ; L2=0x18 {  }
+:SB_off_1 L1 is L0=0xC4 ; L1 ; L2=0x19 {  }
+:SB_off_2 L1 is L0=0xC4 ; L1 ; L2=0x1A {  }
+:SB_off_3 L1 is L0=0xC4 ; L1 ; L2=0x1B {  }
+:SB_off_4 L1 is L0=0xC4 ; L1 ; L2=0x1C {  }
+:SB_off_5 L1 is L0=0xC4 ; L1 ; L2=0x1D {  }
+:SB_off_6 L1 is L0=0xC4 ; L1 ; L2=0x1E {  }
+:SB_off_7 L1 is L0=0xC4 ; L1 ; L2=0x1F {  }
+:SB_zp_0 L1 is L0=0xC5 ; L1 ; L2=0x18 {  }
+:SB_zp_1 L1 is L0=0xC5 ; L1 ; L2=0x19 {  }
+:SB_zp_2 L1 is L0=0xC5 ; L1 ; L2=0x1A {  }
+:SB_zp_3 L1 is L0=0xC5 ; L1 ; L2=0x1B {  }
+:SB_zp_4 L1 is L0=0xC5 ; L1 ; L2=0x1C {  }
+:SB_zp_5 L1 is L0=0xC5 ; L1 ; L2=0x1D {  }
+:SB_zp_6 L1 is L0=0xC5 ; L1 ; L2=0x1E {  }
+:SB_zp_7 L1 is L0=0xC5 ; L1 ; L2=0x1F {  }
+:SB_DP_0 is L0=0xC2 ; L1=0x18 {  }
+:SB_DP_1 is L0=0xC2 ; L1=0x19 {  }
+:SB_DP_2 is L0=0xC2 ; L1=0x1A {  }
+:SB_DP_3 is L0=0xC2 ; L1=0x1B {  }
+:SB_DP_4 is L0=0xC2 ; L1=0x1C {  }
+:SB_DP_5 is L0=0xC2 ; L1=0x1D {  }
+:SB_DP_6 is L0=0xC2 ; L1=0x1E {  }
+:SB_DP_7 is L0=0xC2 ; L1=0x1F {  }
+:SB_usp_USP_0 S1 is L0=0xC3 ; S1 ; L2=0x18 {  }
+:SB_usp_USP_1 S1 is L0=0xC3 ; S1 ; L2=0x19 {  }
+:SB_usp_USP_2 S1 is L0=0xC3 ; S1 ; L2=0x1A {  }
+:SB_usp_USP_3 S1 is L0=0xC3 ; S1 ; L2=0x1B {  }
+:SB_usp_USP_4 S1 is L0=0xC3 ; S1 ; L2=0x1C {  }
+:SB_usp_USP_5 S1 is L0=0xC3 ; S1 ; L2=0x1D {  }
+:SB_usp_USP_6 S1 is L0=0xC3 ; S1 ; L2=0x1E {  }
+:SB_usp_USP_7 S1 is L0=0xC3 ; S1 ; L2=0x1F {  }
+:SB_n_X1_0 W1 is L0=0xC0 ; W1 ; L2=0x18 {  }
+:SB_n_X1_1 W1 is L0=0xC0 ; W1 ; L2=0x19 {  }
+:SB_n_X1_2 W1 is L0=0xC0 ; W1 ; L2=0x1A {  }
+:SB_n_X1_3 W1 is L0=0xC0 ; W1 ; L2=0x1B {  }
+:SB_n_X1_4 W1 is L0=0xC0 ; W1 ; L2=0x1C {  }
+:SB_n_X1_5 W1 is L0=0xC0 ; W1 ; L2=0x1D {  }
+:SB_n_X1_6 W1 is L0=0xC0 ; W1 ; L2=0x1E {  }
+:SB_n_X1_7 W1 is L0=0xC0 ; W1 ; L2=0x1F {  }
+:SB_n_X2_0 W1 is L0=0xC1 ; W1 ; L2=0x18 {  }
+:SB_n_X2_1 W1 is L0=0xC1 ; W1 ; L2=0x19 {  }
+:SB_n_X2_2 W1 is L0=0xC1 ; W1 ; L2=0x1A {  }
+:SB_n_X2_3 W1 is L0=0xC1 ; W1 ; L2=0x1B {  }
+:SB_n_X2_4 W1 is L0=0xC1 ; W1 ; L2=0x1C {  }
+:SB_n_X2_5 W1 is L0=0xC1 ; W1 ; L2=0x1D {  }
+:SB_n_X2_6 W1 is L0=0xC1 ; W1 ; L2=0x1E {  }
+:SB_n_X2_7 W1 is L0=0xC1 ; W1 ; L2=0x1F {  }
+:SBC_A_imm W1 is DD=1 & L0=0xB6 ; W1 {  }
+:SBC_A_er0 is DD=1 & L0=0x38 {  }
+:SBC_A_er1 is DD=1 & L0=0x39 {  }
+:SBC_A_er2 is DD=1 & L0=0x3A {  }
+:SBC_A_er3 is DD=1 & L0=0x3B {  }
+:SBC_A_DP is DD=1 & L0=0x92 ; L1=0xB2 {  }
+:SBC_A_X1 is DD=1 & L0=0x90 ; L1=0xB2 {  }
+:SBC_A_X2 is DD=1 & L0=0x91 ; L1=0xB2 {  }
+:SBC_A_USP is DD=1 & L0=0xA1 ; L1=0xB2 {  }
+:SBC_A_SSP is DD=1 & L0=0xA0 ; L1=0xB2 {  }
+:SBC_A_LRB is DD=1 & L0=0xA4 ; L1=0xB2 {  }
+:SBC_A_off L1 is DD=1 & L0=0xB7 ; L1 {  }
+:SBC_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0xB2 {  }
+:SBC_A_DP is DD=1 & L0=0xB2 ; L1=0xB2 {  }
+:SBC_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0xB2 {  }
+:SBC_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0xB2 {  }
+:SBC_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0xB2 {  }
+:SBC_er0_A is L0=0x44 ; L1=0xB1 {  }
+:SBC_er1_A is L0=0x45 ; L1=0xB1 {  }
+:SBC_er2_A is L0=0x46 ; L1=0xB1 {  }
+:SBC_er3_A is L0=0x47 ; L1=0xB1 {  }
+:SBC_DP_A is L0=0x92 ; L1=0xB1 {  }
+:SBC_X1_A is L0=0x90 ; L1=0xB1 {  }
+:SBC_X2_A is L0=0x91 ; L1=0xB1 {  }
+:SBC_USP_A is L0=0xA1 ; L1=0xB1 {  }
+:SBC_SSP_A is L0=0xA0 ; L1=0xB1 {  }
+:SBC_LRB_A is L0=0xA4 ; L1=0xB1 {  }
+:SBC_off_A L1 is L0=0xB4 ; L1 ; L2=0xB1 {  }
+:SBC_zp_A L1 is L0=0xB5 ; L1 ; L2=0xB1 {  }
+:SBC_DP_A is L0=0xB2 ; L1=0xB1 {  }
+:SBC_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0xB1 {  }
+:SBC_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0xB1 {  }
+:SBC_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0xB1 {  }
+:SBC_er0_off L2 is L0=0x44 ; L1=0xB3 ; L2 {  }
+:SBC_er1_off L2 is L0=0x45 ; L1=0xB3 ; L2 {  }
+:SBC_er2_off L2 is L0=0x46 ; L1=0xB3 ; L2 {  }
+:SBC_er3_off L2 is L0=0x47 ; L1=0xB3 ; L2 {  }
+:SBC_DP_off L2 is L0=0x92 ; L1=0xB3 ; L2 {  }
+:SBC_X1_off L2 is L0=0x90 ; L1=0xB3 ; L2 {  }
+:SBC_X2_off L2 is L0=0x91 ; L1=0xB3 ; L2 {  }
+:SBC_USP_off L2 is L0=0xA1 ; L1=0xB3 ; L2 {  }
+:SBC_SSP_off L2 is L0=0xA0 ; L1=0xB3 ; L2 {  }
+:SBC_LRB_off L2 is L0=0xA4 ; L1=0xB3 ; L2 {  }
+:SBC_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0xB3 ; L3 {  }
+:SBC_zp_off L1, L3 is L0=0xB5 ; L1 ; L2=0xB3 ; L3 {  }
+:SBC_DP_off L2 is L0=0xB2 ; L1=0xB3 ; L2 {  }
+:SBC_usp_USP_off S1, L3 is L0=0xB3 ; S1 ; L2=0xB3 ; L3 {  }
+:SBC_n_X1_off W1, L3 is L0=0xB0 ; W1 ; L2=0xB3 ; L3 {  }
+:SBC_n_X2_off W1, L3 is L0=0xB1 ; W1 ; L2=0xB3 ; L3 {  }
+:SBC_er0_imm W2 is L0=0x44 ; L1=0xB0 ; W2 {  }
+:SBC_er1_imm W2 is L0=0x45 ; L1=0xB0 ; W2 {  }
+:SBC_er2_imm W2 is L0=0x46 ; L1=0xB0 ; W2 {  }
+:SBC_er3_imm W2 is L0=0x47 ; L1=0xB0 ; W2 {  }
+:SBC_DP_imm W2 is L0=0x92 ; L1=0xB0 ; W2 {  }
+:SBC_X1_imm W2 is L0=0x90 ; L1=0xB0 ; W2 {  }
+:SBC_X2_imm W2 is L0=0x91 ; L1=0xB0 ; W2 {  }
+:SBC_USP_imm W2 is L0=0xA1 ; L1=0xB0 ; W2 {  }
+:SBC_SSP_imm W2 is L0=0xA0 ; L1=0xB0 ; W2 {  }
+:SBC_LRB_imm W2 is L0=0xA4 ; L1=0xB0 ; W2 {  }
+:SBC_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0xB0 ; W3 {  }
+:SBC_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0xB0 ; W3 {  }
+:SBC_DP_imm W2 is L0=0xB2 ; L1=0xB0 ; W2 {  }
+:SBC_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xB0 ; W3 {  }
+:SBC_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xB0 ; W3 {  }
+:SBC_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xB0 ; W3 {  }
+:SBCB_A_imm L1 is DD=0 & L0=0xB6 ; L1 {  }
+:SBCB_A_r0 is DD=0 & L0=0x38 {  }
+:SBCB_A_r1 is DD=0 & L0=0x39 {  }
+:SBCB_A_r2 is DD=0 & L0=0x3A {  }
+:SBCB_A_r3 is DD=0 & L0=0x3B {  }
+:SBCB_A_r4 is DD=0 & L0=0x3C {  }
+:SBCB_A_r5 is DD=0 & L0=0x3D {  }
+:SBCB_A_r6 is DD=0 & L0=0x3E {  }
+:SBCB_A_r7 is DD=0 & L0=0x3F {  }
+:SBCB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xB2 {  }
+:SBCB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xB2 {  }
+:SBCB_A_off L1 is DD=0 & L0=0xB7 ; L1 {  }
+:SBCB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xB2 {  }
+:SBCB_A_DP is DD=0 & L0=0xC2 ; L1=0xB2 {  }
+:SBCB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xB2 {  }
+:SBCB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xB2 {  }
+:SBCB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xB2 {  }
+:SBCB_r0_A is L0=0x20 ; L1=0xB1 {  }
+:SBCB_r1_A is L0=0x21 ; L1=0xB1 {  }
+:SBCB_r2_A is L0=0x22 ; L1=0xB1 {  }
+:SBCB_r3_A is L0=0x23 ; L1=0xB1 {  }
+:SBCB_r4_A is L0=0x24 ; L1=0xB1 {  }
+:SBCB_r5_A is L0=0x25 ; L1=0xB1 {  }
+:SBCB_r6_A is L0=0x26 ; L1=0xB1 {  }
+:SBCB_r7_A is L0=0x27 ; L1=0xB1 {  }
+:SBCB_PSWH_A is L0=0xA2 ; L1=0xB1 {  }
+:SBCB_PSWL_A is L0=0xA3 ; L1=0xB1 {  }
+:SBCB_off_A L1 is L0=0xC4 ; L1 ; L2=0xB1 {  }
+:SBCB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xB1 {  }
+:SBCB_DP_A is L0=0xC2 ; L1=0xB1 {  }
+:SBCB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xB1 {  }
+:SBCB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xB1 {  }
+:SBCB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xB1 {  }
+:SBCB_r0_off L2 is L0=0x20 ; L1=0xB3 ; L2 {  }
+:SBCB_r1_off L2 is L0=0x21 ; L1=0xB3 ; L2 {  }
+:SBCB_r2_off L2 is L0=0x22 ; L1=0xB3 ; L2 {  }
+:SBCB_r3_off L2 is L0=0x23 ; L1=0xB3 ; L2 {  }
+:SBCB_r4_off L2 is L0=0x24 ; L1=0xB3 ; L2 {  }
+:SBCB_r5_off L2 is L0=0x25 ; L1=0xB3 ; L2 {  }
+:SBCB_r6_off L2 is L0=0x26 ; L1=0xB3 ; L2 {  }
+:SBCB_r7_off L2 is L0=0x27 ; L1=0xB3 ; L2 {  }
+:SBCB_PSWH_off L2 is L0=0xA2 ; L1=0xB3 ; L2 {  }
+:SBCB_PSWL_off L2 is L0=0xA3 ; L1=0xB3 ; L2 {  }
+:SBCB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xB3 ; L3 {  }
+:SBCB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xB3 ; L3 {  }
+:SBCB_DP_off L2 is L0=0xC2 ; L1=0xB3 ; L2 {  }
+:SBCB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xB3 ; L3 {  }
+:SBCB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xB3 ; L3 {  }
+:SBCB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xB3 ; L3 {  }
+:SBCB_r0_imm L2 is L0=0x20 ; L1=0xB0 ; L2 {  }
+:SBCB_r1_imm L2 is L0=0x21 ; L1=0xB0 ; L2 {  }
+:SBCB_r2_imm L2 is L0=0x22 ; L1=0xB0 ; L2 {  }
+:SBCB_r3_imm L2 is L0=0x23 ; L1=0xB0 ; L2 {  }
+:SBCB_r4_imm L2 is L0=0x24 ; L1=0xB0 ; L2 {  }
+:SBCB_r5_imm L2 is L0=0x25 ; L1=0xB0 ; L2 {  }
+:SBCB_r6_imm L2 is L0=0x26 ; L1=0xB0 ; L2 {  }
+:SBCB_r7_imm L2 is L0=0x27 ; L1=0xB0 ; L2 {  }
+:SBCB_PSWH_imm L2 is L0=0xA2 ; L1=0xB0 ; L2 {  }
+:SBCB_PSWL_imm L2 is L0=0xA3 ; L1=0xB0 ; L2 {  }
+:SBCB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xB0 ; L3 {  }
+:SBCB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xB0 ; L3 {  }
+:SBCB_DP_imm L2 is L0=0xC2 ; L1=0xB0 ; L2 {  }
+:SBCB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xB0 ; L3 {  }
+:SBCB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xB0 ; L3 {  }
+:SBCB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xB0 ; L3 {  }
+:SBR_r0 is L0=0x20 ; L1=0x11 {  }
+:SBR_r1 is L0=0x21 ; L1=0x11 {  }
+:SBR_r2 is L0=0x22 ; L1=0x11 {  }
+:SBR_r3 is L0=0x23 ; L1=0x11 {  }
+:SBR_r4 is L0=0x24 ; L1=0x11 {  }
+:SBR_r5 is L0=0x25 ; L1=0x11 {  }
+:SBR_r6 is L0=0x26 ; L1=0x11 {  }
+:SBR_r7 is L0=0x27 ; L1=0x11 {  }
+:SBR_PSWH is L0=0xA2 ; L1=0x11 {  }
+:SBR_PSWL is L0=0xA3 ; L1=0x11 {  }
+:SBR_off L1 is L0=0xC4 ; L1 ; L2=0x11 {  }
+:SBR_zp L1 is L0=0xC5 ; L1 ; L2=0x11 {  }
+:SBR_DP is L0=0xC2 ; L1=0x11 {  }
+:SBR_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x11 {  }
+:SBR_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x11 {  }
+:SBR_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x11 {  }
+:SC is L0=0x85 {  }
+:SCAL rel8 is L0=0x31 ; rel8 { call rel8; }
+:SJ rel8 is L0=0xCB ; rel8 { goto rel8; }
+:SLL_A is DD=1 & L0=0x53 {  }
+:SLL_er0 is L0=0x44 ; L1=0xD7 {  }
+:SLL_er1 is L0=0x45 ; L1=0xD7 {  }
+:SLL_er2 is L0=0x46 ; L1=0xD7 {  }
+:SLL_er3 is L0=0x47 ; L1=0xD7 {  }
+:SLL_DP is L0=0x92 ; L1=0xD7 {  }
+:SLL_X1 is L0=0x90 ; L1=0xD7 {  }
+:SLL_X2 is L0=0x91 ; L1=0xD7 {  }
+:SLL_USP is L0=0xA1 ; L1=0xD7 {  }
+:SLL_SSP is L0=0xA0 ; L1=0xD7 {  }
+:SLL_LRB is L0=0xA4 ; L1=0xD7 {  }
+:SLL_off L1 is L0=0xB4 ; L1 ; L2=0xD7 {  }
+:SLL_zp L1 is L0=0xB5 ; L1 ; L2=0xD7 {  }
+:SLL_DP is L0=0xB2 ; L1=0xD7 {  }
+:SLL_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xD7 {  }
+:SLL_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xD7 {  }
+:SLL_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xD7 {  }
+:SLLB_A is DD=0 & L0=0x53 {  }
+:SLLB_r0 is L0=0x20 ; L1=0xD7 {  }
+:SLLB_r1 is L0=0x21 ; L1=0xD7 {  }
+:SLLB_r2 is L0=0x22 ; L1=0xD7 {  }
+:SLLB_r3 is L0=0x23 ; L1=0xD7 {  }
+:SLLB_r4 is L0=0x24 ; L1=0xD7 {  }
+:SLLB_r5 is L0=0x25 ; L1=0xD7 {  }
+:SLLB_r6 is L0=0x26 ; L1=0xD7 {  }
+:SLLB_r7 is L0=0x27 ; L1=0xD7 {  }
+:SLLB_PSWH is L0=0xA2 ; L1=0xD7 {  }
+:SLLB_PSWL is L0=0xA3 ; L1=0xD7 {  }
+:SLLB_off L1 is L0=0xC4 ; L1 ; L2=0xD7 {  }
+:SLLB_zp L1 is L0=0xC5 ; L1 ; L2=0xD7 {  }
+:SLLB_DP is L0=0xC2 ; L1=0xD7 {  }
+:SLLB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0xD7 {  }
+:SLLB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0xD7 {  }
+:SLLB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0xD7 {  }
+:SRA_A is DD=1 & L0=0x73 {  }
+:SRA_er0 is L0=0x44 ; L1=0xF7 {  }
+:SRA_er1 is L0=0x45 ; L1=0xF7 {  }
+:SRA_er2 is L0=0x46 ; L1=0xF7 {  }
+:SRA_er3 is L0=0x47 ; L1=0xF7 {  }
+:SRA_DP is L0=0x92 ; L1=0xF7 {  }
+:SRA_X1 is L0=0x90 ; L1=0xF7 {  }
+:SRA_X2 is L0=0x91 ; L1=0xF7 {  }
+:SRA_USP is L0=0xA1 ; L1=0xF7 {  }
+:SRA_SSP is L0=0xA0 ; L1=0xF7 {  }
+:SRA_LRB is L0=0xA4 ; L1=0xF7 {  }
+:SRA_off L1 is L0=0xB4 ; L1 ; L2=0xF7 {  }
+:SRA_zp L1 is L0=0xB5 ; L1 ; L2=0xF7 {  }
+:SRA_DP is L0=0xB2 ; L1=0xF7 {  }
+:SRA_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xF7 {  }
+:SRA_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xF7 {  }
+:SRA_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xF7 {  }
+:SRAB_A is DD=0 & L0=0x73 {  }
+:SRAB_r0 is L0=0x20 ; L1=0xF7 {  }
+:SRAB_r1 is L0=0x21 ; L1=0xF7 {  }
+:SRAB_r2 is L0=0x22 ; L1=0xF7 {  }
+:SRAB_r3 is L0=0x23 ; L1=0xF7 {  }
+:SRAB_r4 is L0=0x24 ; L1=0xF7 {  }
+:SRAB_r5 is L0=0x25 ; L1=0xF7 {  }
+:SRAB_r6 is L0=0x26 ; L1=0xF7 {  }
+:SRAB_r7 is L0=0x27 ; L1=0xF7 {  }
+:SRAB_PSWH is L0=0xA2 ; L1=0xF7 {  }
+:SRAB_PSWL is L0=0xA3 ; L1=0xF7 {  }
+:SRAB_off L1 is L0=0xC4 ; L1 ; L2=0xF7 {  }
+:SRAB_zp L1 is L0=0xC5 ; L1 ; L2=0xF7 {  }
+:SRAB_DP is L0=0xC2 ; L1=0xF7 {  }
+:SRAB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0xF7 {  }
+:SRAB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0xF7 {  }
+:SRAB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0xF7 {  }
+:SRL_A is DD=1 & L0=0x63 {  }
+:SRL_er0 is L0=0x44 ; L1=0xE7 {  }
+:SRL_er1 is L0=0x45 ; L1=0xE7 {  }
+:SRL_er2 is L0=0x46 ; L1=0xE7 {  }
+:SRL_er3 is L0=0x47 ; L1=0xE7 {  }
+:SRL_DP is L0=0x92 ; L1=0xE7 {  }
+:SRL_X1 is L0=0x90 ; L1=0xE7 {  }
+:SRL_X2 is L0=0x91 ; L1=0xE7 {  }
+:SRL_USP is L0=0xA1 ; L1=0xE7 {  }
+:SRL_SSP is L0=0xA0 ; L1=0xE7 {  }
+:SRL_LRB is L0=0xA4 ; L1=0xE7 {  }
+:SRL_off L1 is L0=0xB4 ; L1 ; L2=0xE7 {  }
+:SRL_zp L1 is L0=0xB5 ; L1 ; L2=0xE7 {  }
+:SRL_DP is L0=0xB2 ; L1=0xE7 {  }
+:SRL_usp_USP S1 is L0=0xB3 ; S1 ; L2=0xE7 {  }
+:SRL_n_X1 W1 is L0=0xB0 ; W1 ; L2=0xE7 {  }
+:SRL_n_X2 W1 is L0=0xB1 ; W1 ; L2=0xE7 {  }
+:SRLB_A is DD=0 & L0=0x63 {  }
+:SRLB_r0 is L0=0x20 ; L1=0xE7 {  }
+:SRLB_r1 is L0=0x21 ; L1=0xE7 {  }
+:SRLB_r2 is L0=0x22 ; L1=0xE7 {  }
+:SRLB_r3 is L0=0x23 ; L1=0xE7 {  }
+:SRLB_r4 is L0=0x24 ; L1=0xE7 {  }
+:SRLB_r5 is L0=0x25 ; L1=0xE7 {  }
+:SRLB_r6 is L0=0x26 ; L1=0xE7 {  }
+:SRLB_r7 is L0=0x27 ; L1=0xE7 {  }
+:SRLB_PSWH is L0=0xA2 ; L1=0xE7 {  }
+:SRLB_PSWL is L0=0xA3 ; L1=0xE7 {  }
+:SRLB_off L1 is L0=0xC4 ; L1 ; L2=0xE7 {  }
+:SRLB_zp L1 is L0=0xC5 ; L1 ; L2=0xE7 {  }
+:SRLB_DP is L0=0xC2 ; L1=0xE7 {  }
+:SRLB_usp_USP S1 is L0=0xC3 ; S1 ; L2=0xE7 {  }
+:SRLB_n_X1 W1 is L0=0xC0 ; W1 ; L2=0xE7 {  }
+:SRLB_n_X2 W1 is L0=0xC1 ; W1 ; L2=0xE7 {  }
+:ST_A_er0 is DD=1 & L0=0x88 {  }
+:ST_A_er1 is DD=1 & L0=0x89 {  }
+:ST_A_er2 is DD=1 & L0=0x8A {  }
+:ST_A_er3 is DD=1 & L0=0x8B {  }
+:ST_A_off L1 is DD=1 & L0=0xD4 ; L1 {  }
+:ST_A_zp L1 is DD=1 & L0=0xD5 ; L1 {  }
+:ST_A_DP is DD=1 & L0=0xD2 {  }
+:ST_A_usp_USP S1 is DD=1 & L0=0xD3 ; S1 {  }
+:ST_A_n_X1 W1 is DD=1 & L0=0xD0 ; W1 {  }
+:ST_A_n_X2 W1 is DD=1 & L0=0xD1 ; W1 {  }
+:STB_A_r0 is DD=0 & L0=0x88 {  }
+:STB_A_r1 is DD=0 & L0=0x89 {  }
+:STB_A_r2 is DD=0 & L0=0x8A {  }
+:STB_A_r3 is DD=0 & L0=0x8B {  }
+:STB_A_r4 is DD=0 & L0=0x8C {  }
+:STB_A_r5 is DD=0 & L0=0x8D {  }
+:STB_A_r6 is DD=0 & L0=0x8E {  }
+:STB_A_r7 is DD=0 & L0=0x8F {  }
+:STB_A_off L1 is DD=0 & L0=0xD4 ; L1 {  }
+:STB_A_zp L1 is DD=0 & L0=0xD5 ; L1 {  }
+:STB_A_DP is DD=0 & L0=0xD2 {  }
+:STB_A_usp_USP S1 is DD=0 & L0=0xD3 ; S1 {  }
+:STB_A_n_X1 W1 is DD=0 & L0=0xD0 ; W1 {  }
+:STB_A_n_X2 W1 is DD=0 & L0=0xD1 ; W1 {  }
+:SUB_A_imm W1 is DD=1 & L0=0xA6 ; W1 {  }
+:SUB_A_er0 is DD=1 & L0=0x28 {  }
+:SUB_A_er1 is DD=1 & L0=0x29 {  }
+:SUB_A_er2 is DD=1 & L0=0x2A {  }
+:SUB_A_er3 is DD=1 & L0=0x2B {  }
+:SUB_A_DP is DD=1 & L0=0x92 ; L1=0xA2 {  }
+:SUB_A_X1 is DD=1 & L0=0x90 ; L1=0xA2 {  }
+:SUB_A_X2 is DD=1 & L0=0x91 ; L1=0xA2 {  }
+:SUB_A_USP is DD=1 & L0=0xA1 ; L1=0xA2 {  }
+:SUB_A_SSP is DD=1 & L0=0xA0 ; L1=0xA2 {  }
+:SUB_A_LRB is DD=1 & L0=0xA4 ; L1=0xA2 {  }
+:SUB_A_off L1 is DD=1 & L0=0xA7 ; L1 {  }
+:SUB_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0xA2 {  }
+:SUB_A_DP is DD=1 & L0=0xB2 ; L1=0xA2 {  }
+:SUB_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0xA2 {  }
+:SUB_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0xA2 {  }
+:SUB_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0xA2 {  }
+:SUB_er0_A is L0=0x44 ; L1=0xA1 {  }
+:SUB_er1_A is L0=0x45 ; L1=0xA1 {  }
+:SUB_er2_A is L0=0x46 ; L1=0xA1 {  }
+:SUB_er3_A is L0=0x47 ; L1=0xA1 {  }
+:SUB_DP_A is L0=0x92 ; L1=0xA1 {  }
+:SUB_X1_A is L0=0x90 ; L1=0xA1 {  }
+:SUB_X2_A is L0=0x91 ; L1=0xA1 {  }
+:SUB_USP_A is L0=0xA1 ; L1=0xA1 {  }
+:SUB_SSP_A is L0=0xA0 ; L1=0xA1 {  }
+:SUB_LRB_A is L0=0xA4 ; L1=0xA1 {  }
+:SUB_off_A L1 is L0=0xB4 ; L1 ; L2=0xA1 {  }
+:SUB_zp_A L1 is L0=0xB5 ; L1 ; L2=0xA1 {  }
+:SUB_DP_A is L0=0xB2 ; L1=0xA1 {  }
+:SUB_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0xA1 {  }
+:SUB_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0xA1 {  }
+:SUB_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0xA1 {  }
+:SUB_er0_off L2 is DD=1 & L0=0x44 ; L1=0xA3 ; L2 {  }
+:SUB_er1_off L2 is DD=1 & L0=0x45 ; L1=0xA3 ; L2 {  }
+:SUB_er2_off L2 is DD=1 & L0=0x46 ; L1=0xA3 ; L2 {  }
+:SUB_er3_off L2 is DD=1 & L0=0x47 ; L1=0xA3 ; L2 {  }
+:SUB_DP_off L2 is DD=1 & L0=0x92 ; L1=0xA3 ; L2 {  }
+:SUB_X1_off L2 is DD=1 & L0=0x90 ; L1=0xA3 ; L2 {  }
+:SUB_X2_off L2 is DD=1 & L0=0x91 ; L1=0xA3 ; L2 {  }
+:SUB_USP_off L2 is DD=1 & L0=0xA1 ; L1=0xA3 ; L2 {  }
+:SUB_SSP_off L2 is DD=1 & L0=0xA0 ; L1=0xA3 ; L2 {  }
+:SUB_LRB_off L2 is DD=1 & L0=0xA4 ; L1=0xA3 ; L2 {  }
+:SUB_off_off L1, L3 is DD=1 & L0=0xB4 ; L1 ; L2=0xA3 ; L3 {  }
+:SUB_zp_off L1, L3 is DD=1 & L0=0xB5 ; L1 ; L2=0xA3 ; L3 {  }
+:SUB_DP_off L2 is DD=1 & L0=0xB2 ; L1=0xA3 ; L2 {  }
+:SUB_usp_USP_off S1, L3 is DD=1 & L0=0xB3 ; S1 ; L2=0xA3 ; L3 {  }
+:SUB_n_X1_off W1, L3 is DD=1 & L0=0xB0 ; W1 ; L2=0xA3 ; L3 {  }
+:SUB_n_X2_off W1, L3 is DD=1 & L0=0xB1 ; W1 ; L2=0xA3 ; L3 {  }
+:SUB_er0_imm W2 is L0=0x44 ; L1=0xA0 ; W2 {  }
+:SUB_er1_imm W2 is L0=0x45 ; L1=0xA0 ; W2 {  }
+:SUB_er2_imm W2 is L0=0x46 ; L1=0xA0 ; W2 {  }
+:SUB_er3_imm W2 is L0=0x47 ; L1=0xA0 ; W2 {  }
+:SUB_DP_imm W2 is L0=0x92 ; L1=0xA0 ; W2 {  }
+:SUB_X1_imm W2 is L0=0x90 ; L1=0xA0 ; W2 {  }
+:SUB_X2_imm W2 is L0=0x91 ; L1=0xA0 ; W2 {  }
+:SUB_USP_imm W2 is L0=0xA1 ; L1=0xA0 ; W2 {  }
+:SUB_SSP_imm W2 is L0=0xA0 ; L1=0xA0 ; W2 {  }
+:SUB_LRB_imm W2 is L0=0xA4 ; L1=0xA0 ; W2 {  }
+:SUB_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0xA0 ; W3 {  }
+:SUB_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0xA0 ; W3 {  }
+:SUB_DP_imm W2 is L0=0xB2 ; L1=0xA0 ; W2 {  }
+:SUB_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xA0 ; W3 {  }
+:SUB_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xA0 ; W3 {  }
+:SUB_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xA0 ; W3 {  }
+:SUBB_A_imm L1 is DD=0 & L0=0xA6 ; L1 {  }
+:SUBB_A_r0 is DD=0 & L0=0x28 {  }
+:SUBB_A_r1 is DD=0 & L0=0x29 {  }
+:SUBB_A_r2 is DD=0 & L0=0x2A {  }
+:SUBB_A_r3 is DD=0 & L0=0x2B {  }
+:SUBB_A_r4 is DD=0 & L0=0x2C {  }
+:SUBB_A_r5 is DD=0 & L0=0x2D {  }
+:SUBB_A_r6 is DD=0 & L0=0x2E {  }
+:SUBB_A_r7 is DD=0 & L0=0x2F {  }
+:SUBB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xA2 {  }
+:SUBB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xA2 {  }
+:SUBB_A_off L1 is DD=0 & L0=0xA7 ; L1 {  }
+:SUBB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xA2 {  }
+:SUBB_A_DP is DD=0 & L0=0xC2 ; L1=0xA2 {  }
+:SUBB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xA2 {  }
+:SUBB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xA2 {  }
+:SUBB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xA2 {  }
+:SUBB_r0_A is L0=0x20 ; L1=0xA1 {  }
+:SUBB_r1_A is L0=0x21 ; L1=0xA1 {  }
+:SUBB_r2_A is L0=0x22 ; L1=0xA1 {  }
+:SUBB_r3_A is L0=0x23 ; L1=0xA1 {  }
+:SUBB_r4_A is L0=0x24 ; L1=0xA1 {  }
+:SUBB_r5_A is L0=0x25 ; L1=0xA1 {  }
+:SUBB_r6_A is L0=0x26 ; L1=0xA1 {  }
+:SUBB_r7_A is L0=0x27 ; L1=0xA1 {  }
+:SUBB_PSWH_A is L0=0xA2 ; L1=0xA1 {  }
+:SUBB_PSWL_A is L0=0xA3 ; L1=0xA1 {  }
+:SUBB_off_A L1 is L0=0xC4 ; L1 ; L2=0xA1 {  }
+:SUBB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xA1 {  }
+:SUBB_DP_A is L0=0xC2 ; L1=0xA1 {  }
+:SUBB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xA1 {  }
+:SUBB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xA1 {  }
+:SUBB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xA1 {  }
+:SUBB_r0_off L2 is L0=0x20 ; L1=0xA3 ; L2 {  }
+:SUBB_r1_off L2 is L0=0x21 ; L1=0xA3 ; L2 {  }
+:SUBB_r2_off L2 is L0=0x22 ; L1=0xA3 ; L2 {  }
+:SUBB_r3_off L2 is L0=0x23 ; L1=0xA3 ; L2 {  }
+:SUBB_r4_off L2 is L0=0x24 ; L1=0xA3 ; L2 {  }
+:SUBB_r5_off L2 is L0=0x25 ; L1=0xA3 ; L2 {  }
+:SUBB_r6_off L2 is L0=0x26 ; L1=0xA3 ; L2 {  }
+:SUBB_r7_off L2 is L0=0x27 ; L1=0xA3 ; L2 {  }
+:SUBB_PSWH_off L2 is L0=0xA2 ; L1=0xA3 ; L2 {  }
+:SUBB_PSWL_off L2 is L0=0xA3 ; L1=0xA3 ; L2 {  }
+:SUBB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xA3 ; L3 {  }
+:SUBB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xA3 ; L3 {  }
+:SUBB_DP_off L2 is L0=0xC2 ; L1=0xA3 ; L2 {  }
+:SUBB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xA3 ; L3 {  }
+:SUBB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xA3 ; L3 {  }
+:SUBB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xA3 ; L3 {  }
+:SUBB_r0_imm L2 is L0=0x20 ; L1=0xA0 ; L2 {  }
+:SUBB_r1_imm L2 is L0=0x21 ; L1=0xA0 ; L2 {  }
+:SUBB_r2_imm L2 is L0=0x22 ; L1=0xA0 ; L2 {  }
+:SUBB_r3_imm L2 is L0=0x23 ; L1=0xA0 ; L2 {  }
+:SUBB_r4_imm L2 is L0=0x24 ; L1=0xA0 ; L2 {  }
+:SUBB_r5_imm L2 is L0=0x25 ; L1=0xA0 ; L2 {  }
+:SUBB_r6_imm L2 is L0=0x26 ; L1=0xA0 ; L2 {  }
+:SUBB_r7_imm L2 is L0=0x27 ; L1=0xA0 ; L2 {  }
+:SUBB_PSWH_imm L2 is L0=0xA2 ; L1=0xA0 ; L2 {  }
+:SUBB_PSWL_imm L2 is L0=0xA3 ; L1=0xA0 ; L2 {  }
+:SUBB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xA0 ; L3 {  }
+:SUBB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xA0 ; L3 {  }
+:SUBB_DP_imm L2 is L0=0xC2 ; L1=0xA0 ; L2 {  }
+:SUBB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xA0 ; L3 {  }
+:SUBB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xA0 ; L3 {  }
+:SUBB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xA0 ; L3 {  }
+:SWAP is DD=1 & L0=0x83 {  }
+:SWAPB is DD=0 & L0=0x83 {  }
+:TBR_r0 is L0=0x20 ; L1=0x13 {  }
+:TBR_r1 is L0=0x21 ; L1=0x13 {  }
+:TBR_r2 is L0=0x22 ; L1=0x13 {  }
+:TBR_r3 is L0=0x23 ; L1=0x13 {  }
+:TBR_r4 is L0=0x24 ; L1=0x13 {  }
+:TBR_r5 is L0=0x25 ; L1=0x13 {  }
+:TBR_r6 is L0=0x26 ; L1=0x13 {  }
+:TBR_r7 is L0=0x27 ; L1=0x13 {  }
+:TBR_PSWH is L0=0xA2 ; L1=0x13 {  }
+:TBR_PSWL is L0=0xA3 ; L1=0x13 {  }
+:TBR_off L1 is L0=0xC4 ; L1 ; L2=0x13 {  }
+:TBR_zp L1 is L0=0xC5 ; L1 ; L2=0x13 {  }
+:TBR_DP is L0=0xC2 ; L1=0x13 {  }
+:TBR_usp_USP S1 is L0=0xC3 ; S1 ; L2=0x13 {  }
+:TBR_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x13 {  }
+:TBR_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x13 {  }
+:VCAL_0 is L0=0x10 { local p:2 = *:2 0x0028:2; call [p]; }
+:VCAL_1 is L0=0x11 { local p:2 = *:2 0x002a:2; call [p]; }
+:VCAL_2 is L0=0x12 { local p:2 = *:2 0x002c:2; call [p]; }
+:VCAL_3 is L0=0x13 { local p:2 = *:2 0x002e:2; call [p]; }
+:VCAL_4 is L0=0x14 { local p:2 = *:2 0x0030:2; call [p]; }
+:VCAL_5 is L0=0x15 { local p:2 = *:2 0x0032:2; call [p]; }
+:VCAL_6 is L0=0x16 { local p:2 = *:2 0x0034:2; call [p]; }
+:VCAL_7 is L0=0x17 { local p:2 = *:2 0x0036:2; call [p]; }
+:XCHG_A_er0 is DD=1 & L0=0x44 ; L1=0x10 {  }
+:XCHG_A_er1 is DD=1 & L0=0x45 ; L1=0x10 {  }
+:XCHG_A_er2 is DD=1 & L0=0x46 ; L1=0x10 {  }
+:XCHG_A_er3 is DD=1 & L0=0x47 ; L1=0x10 {  }
+:XCHG_A_DP is DD=1 & L0=0x92 ; L1=0x10 {  }
+:XCHG_A_X1 is DD=1 & L0=0x90 ; L1=0x10 {  }
+:XCHG_A_X2 is DD=1 & L0=0x91 ; L1=0x10 {  }
+:XCHG_A_USP is DD=1 & L0=0xA1 ; L1=0x10 {  }
+:XCHG_A_SSP is DD=1 & L0=0xA0 ; L1=0x10 {  }
+:XCHG_A_LRB is DD=1 & L0=0xA4 ; L1=0x10 {  }
+:XCHG_A_off L1 is DD=1 & L0=0xB4 ; L1 ; L2=0x10 {  }
+:XCHG_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0x10 {  }
+:XCHG_A_DP is DD=1 & L0=0xB2 ; L1=0x10 {  }
+:XCHG_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0x10 {  }
+:XCHG_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0x10 {  }
+:XCHG_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0x10 {  }
+:XCHGB_A_r0 is DD=0 & L0=0x20 ; L1=0x10 {  }
+:XCHGB_A_r1 is DD=0 & L0=0x21 ; L1=0x10 {  }
+:XCHGB_A_r2 is DD=0 & L0=0x22 ; L1=0x10 {  }
+:XCHGB_A_r3 is DD=0 & L0=0x23 ; L1=0x10 {  }
+:XCHGB_A_r4 is DD=0 & L0=0x24 ; L1=0x10 {  }
+:XCHGB_A_r5 is DD=0 & L0=0x25 ; L1=0x10 {  }
+:XCHGB_A_r6 is DD=0 & L0=0x26 ; L1=0x10 {  }
+:XCHGB_A_r7 is DD=0 & L0=0x27 ; L1=0x10 {  }
+:XCHGB_A_PSWH is DD=0 & L0=0xA2 ; L1=0x10 {  }
+:XCHGB_A_PSWL is DD=0 & L0=0xA3 ; L1=0x10 {  }
+:XCHGB_A_off L1 is DD=0 & L0=0xC4 ; L1 ; L2=0x10 {  }
+:XCHGB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0x10 {  }
+:XCHGB_A_DP is DD=0 & L0=0xC2 ; L1=0x10 {  }
+:XCHGB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0x10 {  }
+:XCHGB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0x10 {  }
+:XCHGB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0x10 {  }
+:XNBL_A_off L1 is L0=0x84 ; L1 {  }
+:XOR_A_imm W1 is DD=1 & L0=0xF6 ; W1 {  }
+:XOR_A_DP is DD=1 & L0=0x92 ; L1=0xF2 {  }
+:XOR_A_X1 is DD=1 & L0=0x90 ; L1=0xF2 {  }
+:XOR_A_X2 is DD=1 & L0=0x91 ; L1=0xF2 {  }
+:XOR_A_USP is DD=1 & L0=0xA1 ; L1=0xF2 {  }
+:XOR_A_SSP is DD=1 & L0=0xA0 ; L1=0xF2 {  }
+:XOR_A_LRB is DD=1 & L0=0xA4 ; L1=0xF2 {  }
+:XOR_A_off L1 is DD=1 & L0=0xF7 ; L1 {  }
+:XOR_A_zp L1 is DD=1 & L0=0xB5 ; L1 ; L2=0xF2 {  }
+:XOR_A_DP is DD=1 & L0=0xB2 ; L1=0xF2 {  }
+:XOR_A_usp_USP S1 is DD=1 & L0=0xB3 ; S1 ; L2=0xF2 {  }
+:XOR_A_n_X1 W1 is DD=1 & L0=0xB0 ; W1 ; L2=0xF2 {  }
+:XOR_A_n_X2 W1 is DD=1 & L0=0xB1 ; W1 ; L2=0xF2 {  }
+:XOR_er0_A is L0=0x44 ; L1=0xF1 {  }
+:XOR_er1_A is L0=0x45 ; L1=0xF1 {  }
+:XOR_er2_A is L0=0x46 ; L1=0xF1 {  }
+:XOR_er3_A is L0=0x47 ; L1=0xF1 {  }
+:XOR_DP_A is L0=0x92 ; L1=0xF1 {  }
+:XOR_X1_A is L0=0x90 ; L1=0xF1 {  }
+:XOR_X2_A is L0=0x91 ; L1=0xF1 {  }
+:XOR_USP_A is L0=0xA1 ; L1=0xF1 {  }
+:XOR_SSP_A is L0=0xA0 ; L1=0xF1 {  }
+:XOR_LRB_A is L0=0xA4 ; L1=0xF1 {  }
+:XOR_off_A L1 is L0=0xB4 ; L1 ; L2=0xF1 {  }
+:XOR_zp_A L1 is L0=0xB5 ; L1 ; L2=0xF1 {  }
+:XOR_DP_A is L0=0xB2 ; L1=0xF1 {  }
+:XOR_usp_USP_A S1 is L0=0xB3 ; S1 ; L2=0xF1 {  }
+:XOR_n_X1_A W1 is L0=0xB0 ; W1 ; L2=0xF1 {  }
+:XOR_n_X2_A W1 is L0=0xB1 ; W1 ; L2=0xF1 {  }
+:XOR_er0_off L2 is L0=0x44 ; L1=0xF3 ; L2 {  }
+:XOR_er1_off L2 is L0=0x45 ; L1=0xF3 ; L2 {  }
+:XOR_er2_off L2 is L0=0x46 ; L1=0xF3 ; L2 {  }
+:XOR_er3_off L2 is L0=0x47 ; L1=0xF3 ; L2 {  }
+:XOR_DP_off L2 is L0=0x92 ; L1=0xF3 ; L2 {  }
+:XOR_X1_off L2 is L0=0x90 ; L1=0xF3 ; L2 {  }
+:XOR_X2_off L2 is L0=0x91 ; L1=0xF3 ; L2 {  }
+:XOR_USP_off L2 is L0=0xA1 ; L1=0xF3 ; L2 {  }
+:XOR_SSP_off L2 is L0=0xA0 ; L1=0xF3 ; L2 {  }
+:XOR_LRB_off L2 is L0=0xA4 ; L1=0xF3 ; L2 {  }
+:XOR_off_off L1, L3 is L0=0xB4 ; L1 ; L2=0xF3 ; L3 {  }
+:XOR_zp_off L1, L3 is L0=0xB5 ; L1 ; L2=0xF3 ; L3 {  }
+:XOR_DP_off L2 is L0=0xB2 ; L1=0xF3 ; L2 {  }
+:XOR_usp_USP_off S1, L3 is L0=0xB3 ; S1 ; L2=0xF3 ; L3 {  }
+:XOR_n_X1_off W1, L3 is L0=0xB0 ; W1 ; L2=0xF3 ; L3 {  }
+:XOR_n_X2_off W1, L3 is L0=0xB1 ; W1 ; L2=0xF3 ; L3 {  }
+:XOR_er0_imm W2 is L0=0x44 ; L1=0xF0 ; W2 {  }
+:XOR_er1_imm W2 is L0=0x45 ; L1=0xF0 ; W2 {  }
+:XOR_er2_imm W2 is L0=0x46 ; L1=0xF0 ; W2 {  }
+:XOR_er3_imm W2 is L0=0x47 ; L1=0xF0 ; W2 {  }
+:XOR_DP_imm W2 is L0=0x92 ; L1=0xF0 ; W2 {  }
+:XOR_X1_imm W2 is L0=0x90 ; L1=0xF0 ; W2 {  }
+:XOR_X2_imm W2 is L0=0x91 ; L1=0xF0 ; W2 {  }
+:XOR_USP_imm W2 is L0=0xA1 ; L1=0xF0 ; W2 {  }
+:XOR_SSP_imm W2 is L0=0xA0 ; L1=0xF0 ; W2 {  }
+:XOR_LRB_imm W2 is L0=0xA4 ; L1=0xF0 ; W2 {  }
+:XOR_off_imm L1, W3 is L0=0xB4 ; L1 ; L2=0xF0 ; W3 {  }
+:XOR_zp_imm L1, W3 is L0=0xB5 ; L1 ; L2=0xF0 ; W3 {  }
+:XOR_DP_imm W2 is L0=0xB2 ; L1=0xF0 ; W2 {  }
+:XOR_usp_USP_imm S1, W3 is L0=0xB3 ; S1 ; L2=0xF0 ; W3 {  }
+:XOR_n_X1_imm W1, W3 is L0=0xB0 ; W1 ; L2=0xF0 ; W3 {  }
+:XOR_n_X2_imm W1, W3 is L0=0xB1 ; W1 ; L2=0xF0 ; W3 {  }
+:XORB_A_imm L1 is DD=0 & L0=0xF6 ; L1 {  }
+:XORB_A_r0 is DD=0 & L0=0x20 ; L1=0xF2 {  }
+:XORB_A_r1 is DD=0 & L0=0x21 ; L1=0xF2 {  }
+:XORB_A_r2 is DD=0 & L0=0x22 ; L1=0xF2 {  }
+:XORB_A_r3 is DD=0 & L0=0x23 ; L1=0xF2 {  }
+:XORB_A_r4 is DD=0 & L0=0x24 ; L1=0xF2 {  }
+:XORB_A_r5 is DD=0 & L0=0x25 ; L1=0xF2 {  }
+:XORB_A_r6 is DD=0 & L0=0x26 ; L1=0xF2 {  }
+:XORB_A_r7 is DD=0 & L0=0x27 ; L1=0xF2 {  }
+:XORB_A_PSWH is DD=0 & L0=0xA2 ; L1=0xF2 {  }
+:XORB_A_PSWL is DD=0 & L0=0xA3 ; L1=0xF2 {  }
+:XORB_A_off L1 is DD=0 & L0=0xF7 ; L1 {  }
+:XORB_A_zp L1 is DD=0 & L0=0xC5 ; L1 ; L2=0xF2 {  }
+:XORB_A_DP is DD=0 & L0=0xC2 ; L1=0xF2 {  }
+:XORB_A_usp_USP S1 is DD=0 & L0=0xC3 ; S1 ; L2=0xF2 {  }
+:XORB_A_n_X1 W1 is DD=0 & L0=0xC0 ; W1 ; L2=0xF2 {  }
+:XORB_A_n_X2 W1 is DD=0 & L0=0xC1 ; W1 ; L2=0xF2 {  }
+:XORB_r0_A is L0=0x20 ; L1=0xF1 {  }
+:XORB_r1_A is L0=0x21 ; L1=0xF1 {  }
+:XORB_r2_A is L0=0x22 ; L1=0xF1 {  }
+:XORB_r3_A is L0=0x23 ; L1=0xF1 {  }
+:XORB_r4_A is L0=0x24 ; L1=0xF1 {  }
+:XORB_r5_A is L0=0x25 ; L1=0xF1 {  }
+:XORB_r6_A is L0=0x26 ; L1=0xF1 {  }
+:XORB_r7_A is L0=0x27 ; L1=0xF1 {  }
+:XORB_PSWH_A is L0=0xA2 ; L1=0xF1 {  }
+:XORB_PSWL_A is L0=0xA3 ; L1=0xF1 {  }
+:XORB_off_A L1 is L0=0xC4 ; L1 ; L2=0xF1 {  }
+:XORB_zp_A L1 is L0=0xC5 ; L1 ; L2=0xF1 {  }
+:XORB_DP_A is L0=0xC2 ; L1=0xF1 {  }
+:XORB_usp_USP_A S1 is L0=0xC3 ; S1 ; L2=0xF1 {  }
+:XORB_n_X1_A W1 is L0=0xC0 ; W1 ; L2=0xF1 {  }
+:XORB_n_X2_A W1 is L0=0xC1 ; W1 ; L2=0xF1 {  }
+:XORB_r0_off L2 is L0=0x20 ; L1=0xF3 ; L2 {  }
+:XORB_r1_off L2 is L0=0x21 ; L1=0xF3 ; L2 {  }
+:XORB_r2_off L2 is L0=0x22 ; L1=0xF3 ; L2 {  }
+:XORB_r3_off L2 is L0=0x23 ; L1=0xF3 ; L2 {  }
+:XORB_r4_off L2 is L0=0x24 ; L1=0xF3 ; L2 {  }
+:XORB_r5_off L2 is L0=0x25 ; L1=0xF3 ; L2 {  }
+:XORB_r6_off L2 is L0=0x26 ; L1=0xF3 ; L2 {  }
+:XORB_r7_off L2 is L0=0x27 ; L1=0xF3 ; L2 {  }
+:XORB_PSWH_off L2 is L0=0xA2 ; L1=0xF3 ; L2 {  }
+:XORB_PSWL_off L2 is L0=0xA3 ; L1=0xF3 ; L2 {  }
+:XORB_off_off L1, L3 is L0=0xC4 ; L1 ; L2=0xF3 ; L3 {  }
+:XORB_zp_off L1, L3 is L0=0xC5 ; L1 ; L2=0xF3 ; L3 {  }
+:XORB_DP_off L2 is L0=0xC2 ; L1=0xF3 ; L2 {  }
+:XORB_usp_USP_off S1, L3 is L0=0xC3 ; S1 ; L2=0xF3 ; L3 {  }
+:XORB_n_X1_off W1, L3 is L0=0xC0 ; W1 ; L2=0xF3 ; L3 {  }
+:XORB_n_X2_off W1, L3 is L0=0xC1 ; W1 ; L2=0xF3 ; L3 {  }
+:XORB_r0_imm L2 is L0=0x20 ; L1=0xF0 ; L2 {  }
+:XORB_r1_imm L2 is L0=0x21 ; L1=0xF0 ; L2 {  }
+:XORB_r2_imm L2 is L0=0x22 ; L1=0xF0 ; L2 {  }
+:XORB_r3_imm L2 is L0=0x23 ; L1=0xF0 ; L2 {  }
+:XORB_r4_imm L2 is L0=0x24 ; L1=0xF0 ; L2 {  }
+:XORB_r5_imm L2 is L0=0x25 ; L1=0xF0 ; L2 {  }
+:XORB_r6_imm L2 is L0=0x26 ; L1=0xF0 ; L2 {  }
+:XORB_r7_imm L2 is L0=0x27 ; L1=0xF0 ; L2 {  }
+:XORB_PSWH_imm L2 is L0=0xA2 ; L1=0xF0 ; L2 {  }
+:XORB_PSWL_imm L2 is L0=0xA3 ; L1=0xF0 ; L2 {  }
+:XORB_off_imm L1, L3 is L0=0xC4 ; L1 ; L2=0xF0 ; L3 {  }
+:XORB_zp_imm L1, L3 is L0=0xC5 ; L1 ; L2=0xF0 ; L3 {  }
+:XORB_DP_imm L2 is L0=0xC2 ; L1=0xF0 ; L2 {  }
+:XORB_usp_USP_imm S1, L3 is L0=0xC3 ; S1 ; L2=0xF0 ; L3 {  }
+:XORB_n_X1_imm W1, L3 is L0=0xC0 ; W1 ; L2=0xF0 ; L3 {  }
+:XORB_n_X2_imm W1, L3 is L0=0xC1 ; W1 ; L2=0xF0 ; L3 {  }
+:SMOVI is L0=0x04 {  }

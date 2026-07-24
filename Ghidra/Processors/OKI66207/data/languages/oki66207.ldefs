@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language_definitions>
+  <language processor="OKI66207"
+            endian="little"
+            size="16"
+            variant="default"
+            version="1.0"
+            slafile="oki66207.sla"
+            processorspec="oki66207.pspec"
+            id="OKI:66207:LE:16:default">
+    <description>OKI 66201/66207/66301 16-bit MCU (Honda ECU)</description>
+    <compiler name="default" spec="oki66207.cspec" id="default"/>
+  </language>
+</language_definitions>
