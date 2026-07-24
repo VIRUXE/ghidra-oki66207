@@ -1,0 +1,111 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sleigh:
+    name: Generate + compile SLEIGH spec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Cache Ghidra
+        id: cache-ghidra
+        uses: actions/cache@v4
+        with:
+          path: ~/ghidra
+          key: ghidra-${{ env.GHIDRA_VERSION }}
+        env:
+          GHIDRA_VERSION: 11.4.2_PUBLIC_20250826
+
+      - name: Install Ghidra
+        if: steps.cache-ghidra.outputs.cache-hit != 'true'
+        env:
+          GHIDRA_VERSION: 11.4.2_PUBLIC_20250826
+          GHIDRA_DIR: ghidra_11.4.2_PUBLIC
+        run: |
+          set -eux
+          url="https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${GHIDRA_VERSION%%_*}_build/ghidra_${GHIDRA_VERSION}.zip"
+          curl -fsSL -o /tmp/ghidra.zip "$url"
+          unzip -q /tmp/ghidra.zip -d /tmp/ghidra-unpack
+          mkdir -p ~/ghidra
+          mv "/tmp/ghidra-unpack/$GHIDRA_DIR" ~/ghidra/install
+
+      - name: Regenerate the spec from the opcode tables
+        run: |
+          set -eux
+          LANG_DIR=Ghidra/Processors/OKI66207/data/languages
+          python3 tools/gen_sleigh.py src/66207.op      "$LANG_DIR/oki66207.slaspec"
+          python3 tools/gen_pspec.py  src/66207_regs.h  "$LANG_DIR/oki66207.pspec"
+
+      - name: Fail if the committed spec is stale
+        run: |
+          if ! git diff --quiet -- Ghidra/Processors/OKI66207/data/languages; then
+            echo "::error::Committed spec differs from generator output."
+            echo "Run tools/gen_sleigh.py and tools/gen_pspec.py, then commit."
+            git --no-pager diff --stat -- Ghidra/Processors/OKI66207/data/languages
+            exit 1
+          fi
+
+      - name: Install the processor module
+        run: |
+          set -eux
+          cp -r Ghidra/Processors/OKI66207 ~/ghidra/install/Ghidra/Processors/
+
+      - name: Compile the SLEIGH spec
+        run: |
+          set -eux
+          LANG_DIR=~/ghidra/install/Ghidra/Processors/OKI66207/data/languages
+          # sleigh exits 0 even on some errors, so scan its output too
+          ~/ghidra/install/support/sleigh "$LANG_DIR/oki66207.slaspec" 2>&1 | tee /tmp/sleigh.log
+          if grep -qE '^ERROR|No output produced' /tmp/sleigh.log; then
+            echo "::error::SLEIGH compilation reported errors"; exit 1
+          fi
+          test -s "$LANG_DIR/oki66207.sla"
+
+      - name: Smoke-test on a synthetic ROM
+        run: |
+          set -eux
+          # Build a tiny image whose vector table points at real instructions,
+          # then check headless import + disassembly succeeds.
+          python3 - <<'PY'
+          import struct
+          rom = bytearray(b'\xff' * 0x8000)
+          entry = 0x0038
+          for v in range(0, 0x38, 2):
+              rom[v:v+2] = struct.pack('<H', entry)
+          code = bytes([
+              0xB5, 0x04, 0x15,        # CLR  PSW
+              0x57, 0x41, 0x00,        # MOV  LRB, #0x0041
+              0x67, 0x34, 0x12,        # L    A, #0x1234
+              0x86, 0x01, 0x00,        # ADD  A, #0x0001
+              0x32, 0x38, 0x00,        # CAL  0x0038
+              0x01,                    # RT
+          ])
+          rom[entry:entry+len(code)] = code
+          open('/tmp/smoke.bin','wb').write(bytes(rom))
+          PY
+          ~/ghidra/install/support/analyzeHeadless /tmp/proj smoke \
+            -import /tmp/smoke.bin -processor "OKI:66207:LE:16:default" \
+            -scriptPath tools/ci -postScript SmokeTest.java 2>&1 | tee /tmp/headless.log
+          grep -q 'SMOKE OK' /tmp/headless.log \
+            || { echo "::error::smoke test failed"; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oki66207-sla
+          path: ~/ghidra/install/Ghidra/Processors/OKI66207/data/languages/oki66207.sla
+          if-no-files-found: error

@@ -1,10 +1,20 @@
 # ghidra-oki66207
 
+[![build](https://github.com/VIRUXE/ghidra-oki66207/actions/workflows/build.yml/badge.svg)](https://github.com/VIRUXE/ghidra-oki66207/actions/workflows/build.yml)
+
 A [Ghidra](https://ghidra-sre.org/) processor module for the **OKI 66201 / 66207 /
 66301** (nX-8/200) 16-bit MCU family used in pre-1996 **Honda OBD1 ECUs**.
 
 Disassembles raw ECU ROM images, tracks the word/byte (DD) accumulator mode, and
-recovers control flow so you get real cross-references and a function graph.
+carries full instruction semantics, so you get cross-references, a function graph
+**and readable decompiled C** with named peripheral registers:
+
+```c
+P2 = 0xff;
+TCON0 = TCON0 & 0xfb | 4;
+ADSCAN = 0;
+bVar5 = *pbVar18 & (&DAT_6cd2)[idx];      /* ROM map lookup */
+```
 
 The SLEIGH spec is **auto-generated** from the authoritative `src/66207.op` opcode
 table (the same table that drives the `dasm662` disassembler in
@@ -23,19 +33,45 @@ cp -r Ghidra/Processors/OKI66207 "$GHIDRA_INSTALL_DIR/Ghidra/Processors/"
 ```
 
 Restart Ghidra, import a raw ECU `.bin`, and choose language
-**`OKI:66207:LE:16:default`**. Seed disassembly from the interrupt-vector table at
-`0x0000` (28 little-endian pointers) — a small headless/GUI script that
-disassembles each vector target gets the whole ROM walking.
+**`OKI:66207:LE:16:default`**.
 
-## Regenerating the spec
+Seed disassembly from the reset/interrupt/VCAL vector table at `0x0000` (28
+little-endian pointers) with the bundled script — that gets the whole ROM walking:
 
 ```sh
-python3 tools/gen_sleigh.py src/66207.op \
-  Ghidra/Processors/OKI66207/data/languages/oki66207.slaspec
+"$GHIDRA_INSTALL_DIR/support/analyzeHeadless" /tmp/proj ecu \
+  -import rom.bin -processor "OKI:66207:LE:16:default" \
+  -scriptPath tools/ghidra_scripts \
+  -preScript SeedVectors.java \
+  -postScript ExportC.java out/          # optional: dump all functions to C
+```
+
+`ExportC.java` writes `out/all.c` (every function decompiled) and `out/index.txt`.
+
+## Regenerating the specs
+
+Both specs are generated from the tables in `src/`; CI fails if the committed
+output is stale.
+
+```sh
+LANG_DIR=Ghidra/Processors/OKI66207/data/languages
+python3 tools/gen_sleigh.py src/66207.op     "$LANG_DIR/oki66207.slaspec"
+python3 tools/gen_pspec.py  src/66207_regs.h "$LANG_DIR/oki66207.pspec"
 ```
 
 ## Design notes
 
+- **Two address spaces** — the OKI has *separate* program and data memory, both
+  based at 0. The module models this: `RAM` (the default space) holds the loaded
+  ROM image — code, vectors and ROM tables — while `DATA` holds the SFRs, RAM and
+  the stacks. Collapsing them into one space is wrong and actively harmful: SFR
+  `TM3` at data `0x3c` would otherwise land on top of the NMI handler at code
+  `0x3c`. `LC/LCB/CMPC/CMPCB` read program memory; every other access is `DATA`.
+- **Named peripherals** — the pspec carries the 91 special-function-register
+  symbols (`P0`…`P5`, `TCON0-3`, `TM0-3`, `ADSCAN`, `IRQ`, `IE`, `WDT`, `PWCON0/1`
+  …) parsed straight out of asm662's `66207_regs.h`, plus the reset/interrupt/VCAL
+  vector table, so decompiled output reads `TCON0 = TCON0 & 0xfb | 4;` rather than
+  `bRAM0040 = ...`.
 - **DD context** — the word(1)/byte(0) accumulator mode is a tracked SLEIGH
   context variable, because the same opcode changes length by mode (`0x86` is a
   3-byte `ADD` in word mode, a 2-byte `ADDB` in byte mode). `L`/word ops set DD=1,

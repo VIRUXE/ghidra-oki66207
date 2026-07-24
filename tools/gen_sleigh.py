@@ -99,7 +99,7 @@ def indirect_ctl(rest, opsyms, call):
     if v is None:
         return ""
     kw = "call" if call else "goto"
-    push = "*:2 SSP = inst_next; SSP = SSP - 2; " if call else ""
+    push = "*[DATA]:2 SSP = inst_next; SSP = SSP - 2; " if call else ""
     return " ".join(eas + [push + "local _t:2 = %s;" % v, "%s [_t];" % kw])
 
 BITOPS = {"SB", "RB", "MB", "MBR", "TBR", "JBS", "JBR"}
@@ -169,12 +169,12 @@ def piece_expr(piece, pull, width, eas):
                    if inner.startswith("off") else ("zext(%s:2)" % pull()))
             n = len(eas)
             eas.append("local ea%d:2 = %s;" % (n, iea))
-            ea = "(%s + *:2 ea%d)" % (pull(), n)
+            ea = "(%s + *[DATA]:2 ea%d)" % (pull(), n)
     if ea is None:
         return None  # unhandled -> caller emits no semantics
     n = len(eas)
     eas.append("local ea%d:2 = %s;" % (n, ea))
-    acc = "*:%d ea%d" % (width, n)
+    acc = "*[DATA]:%d ea%d" % (width, n)
     return dict(read=acc, lhs=acc, mem=True, bit=bit)
 
 def value_of(piece, pull, eas):
@@ -206,7 +206,7 @@ def data_semantics(mnem, rest, opsyms):
                 v = value_of(inner, pull, eas)
                 if v is not None:
                     return " ".join(eas + ["local _t:2 = %s;" % v,
-                                           "*:2 SSP = inst_next; SSP = SSP - 2;",
+                                           "*[DATA]:2 SSP = inst_next; SSP = SSP - 2;",
                                            "call [_t];"])
             return ""
 
@@ -412,10 +412,10 @@ def data_semantics(mnem, rest, opsyms):
         S.append("CF = 1;")
     elif base in ("PUSHS", "PUSHU") and len(parsed) == 1:
         sp = "SSP" if base == "PUSHS" else "USP"
-        S += ["*:2 %s = %s;" % (sp, parsed[0]["read"]), "%s = %s - 2;" % (sp, sp)]
+        S += ["*[DATA]:2 %s = %s;" % (sp, parsed[0]["read"]), "%s = %s - 2;" % (sp, sp)]
     elif base in ("POPS", "POPU") and len(parsed) == 1:
         sp = "SSP" if base == "POPS" else "USP"
-        S += ["%s = %s + 2;" % (sp, sp), "%s = *:2 %s;" % (parsed[0]["lhs"], sp)]
+        S += ["%s = %s + 2;" % (sp, sp), "%s = *[DATA]:2 %s;" % (parsed[0]["lhs"], sp)]
     else:
         return ""  # DAA/DAS/MUL/DIV/EXTND/TBR/... : decode only
     return " ".join(S)
@@ -519,7 +519,7 @@ for instr, dd, cond, opc in records:
             tgt = "addr16"
         else:
             tgt = None
-        push = "*:2 SSP = inst_next; SSP = SSP - 2; "
+        push = "*[DATA]:2 SSP = inst_next; SSP = SSP - 2; "
         if tgt:
             body = push + "call %s;" % tgt
         else:
@@ -533,7 +533,7 @@ for instr, dd, cond, opc in records:
             body = "DPL = DPL - 1; if (DPL != 0) goto rel8;"
     elif cond == 'I':
         if mnem in ("RT", "RTI"):         # pop return address from system stack
-            body = "SSP = SSP + 2; local ra:2 = *:2 SSP; return [ra];"
+            body = "SSP = SSP + 2; local ra:2 = *[DATA]:2 SSP; return [ra];"
         elif mnem == "BRK":               # system reset: PC <- [0x0002] (Table 1-1)
             body = "local rv:2 = *:2 0x0002:2; goto [rv];"
         elif mnem == "J":
@@ -542,7 +542,7 @@ for instr, dd, cond, opc in records:
         m = re.search(r"VCAL\s+(\d)", instr)
         if m:
             vaddr = 0x0028 + 2 * int(m.group(1))
-            body = ("*:2 SSP = inst_next; SSP = SSP - 2; "
+            body = ("*[DATA]:2 SSP = inst_next; SSP = SSP - 2; "
                     "local p:2 = *:2 0x%04x:2; call [p];" % vaddr)
     else:                                 # cond 'N' : data / arithmetic / logic / bit
         body = data_semantics(mnem, rest, opsyms)
@@ -562,7 +562,11 @@ HEADER = r'''# OKI 66201/66207/66301 - auto-generated from 66207.op
 define endian=little;
 define alignment=1;
 
+# The OKI has SEPARATE program and data memory spaces, both based at 0.
+#   RAM  = program memory (the loaded ROM image) - code, vectors, ROM tables
+#   DATA = data memory    - SFRs, RAM, the stacks
 define space RAM      type=ram_space      size=2 wordsize=1 default;
+define space DATA     type=ram_space      size=2 wordsize=1;
 define space register type=register_space size=2;
 
 define register offset=0x00 size=2 [ A X1 X2 DP USP SSP LRB PSW PC ];

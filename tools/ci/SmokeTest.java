@@ -1,0 +1,66 @@
+// CI smoke test: disassemble a synthetic ROM and assert the decoder produced
+// the expected instructions, DD tracking and a call reference.
+// Run via: analyzeHeadless <proj> <name> -import smoke.bin
+//            -processor "OKI:66207:LE:16:default" -postScript SmokeTest.java
+import ghidra.app.script.GhidraScript;
+import ghidra.program.model.address.Address;
+import ghidra.program.model.listing.Instruction;
+import ghidra.program.model.symbol.Reference;
+import ghidra.program.model.symbol.RefType;
+
+public class SmokeTest extends GhidraScript {
+    private int failures = 0;
+
+    private void check(boolean ok, String what) {
+        if (ok) {
+            println("  ok   - " + what);
+        } else {
+            println("  FAIL - " + what);
+            failures++;
+        }
+    }
+
+    public void run() throws Exception {
+        Address entry = toAddr(0x0038L);
+        disassemble(entry);
+        createFunction(entry, "smoke_entry");
+
+        // walk the instructions we planted
+        Instruction i = getInstructionAt(entry);
+        check(i != null, "decoded an instruction at 0x0038");
+        if (i == null) { finish(); return; }
+
+        StringBuilder seen = new StringBuilder();
+        int n = 0;
+        boolean sawCall = false;
+        while (i != null && n < 8) {
+            seen.append(i.getMnemonicString()).append(' ');
+            for (Reference r : i.getReferencesFrom()) {
+                if (r.getReferenceType().isCall()) sawCall = true;
+            }
+            i = i.getNext();
+            n++;
+        }
+        String text = seen.toString();
+        println("  decoded: " + text.trim());
+
+        check(text.startsWith("CLR_zp"), "CLR PSW decoded (B5 04 15)");
+        check(text.contains("MOV_LRB_imm"), "MOV LRB,#imm decoded (57 41 00)");
+        // 0x67 is the 3-byte word load: proves DD word-mode selection works
+        check(text.contains("L_A_imm"), "L A,#N16 decoded (67 34 12) - DD word mode");
+        // 0x86 must be the 3-byte ADD here (word mode), not the 2-byte ADDB
+        check(text.contains("ADD_A_imm"), "ADD A,#N16 decoded (86 01 00) - DD context");
+        check(text.contains("RT"), "RT decoded (01)");
+        check(sawCall, "CAL produced a call reference");
+
+        finish();
+    }
+
+    private void finish() {
+        if (failures == 0) {
+            println("SMOKE OK");
+        } else {
+            println("SMOKE FAILED: " + failures + " check(s)");
+        }
+    }
+}

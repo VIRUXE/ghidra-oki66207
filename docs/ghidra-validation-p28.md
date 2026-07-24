@@ -61,6 +61,24 @@ The Ghidra mnemonics fold the fixed register/addressing signature into one token
 bound operands after the mnemonic; the decode, lengths, DD mode and branch
 targets are identical to `dasm662`.
 
+## Peripheral registers
+
+Because the module models program and data memory as separate spaces and ships
+the SFR symbol map, hardware accesses in the reset path decompile by name:
+
+```c
+if ((P4 >> 1 & 1) == 0) goto LAB_RAM_0081;
+P2     = 0xff;
+TCON0  = TCON0 & 0xfb | 4;
+ADSCAN = 0;
+ADSEL  = 0;
+TCON1  = 0xf0;
+SBYCON = SBYCON | 5;
+```
+
+(With a single combined space this is not just uglier but wrong — the SFR `TM3`
+at data `0x3c` collides with the NMI handler at code `0x3c`.)
+
 ## Decompiler output
 
 With full instruction semantics the decompiler recovers idiomatic C. From the
