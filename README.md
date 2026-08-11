@@ -30,17 +30,20 @@ cp -r Ghidra/Processors/OKI66207 "$GHIDRA_INSTALL_DIR/Ghidra/Processors/"
 # (re)compile the SLEIGH spec
 "$GHIDRA_INSTALL_DIR/support/sleigh" \
   "$GHIDRA_INSTALL_DIR/Ghidra/Processors/OKI66207/data/languages/oki66207.slaspec"
+"$GHIDRA_INSTALL_DIR/support/sleigh" \
+  "$GHIDRA_INSTALL_DIR/Ghidra/Processors/OKI66207/data/languages/oki66207_p28.slaspec"
 ```
 
-Restart Ghidra, import a raw ECU `.bin`, and choose language
-**`OKI:66207:LE:16:default`**.
+Restart Ghidra and import the raw ECU `.bin`. For the stock P28 ROM, choose
+**`OKI:66207:LE:16:p28`**; use **`OKI:66207:LE:16:default`** when the ROM's VCAL
+ABI is unknown.
 
 Seed disassembly from the reset/interrupt/VCAL vector table at `0x0000` (28
 little-endian pointers) with the bundled script — that gets the whole ROM walking:
 
 ```sh
 "$GHIDRA_INSTALL_DIR/support/analyzeHeadless" /tmp/proj ecu \
-  -import rom.bin -processor "OKI:66207:LE:16:default" \
+  -import P28.bin -processor "OKI:66207:LE:16:p28" \
   -scriptPath tools/ghidra_scripts \
   -preScript SeedVectors.java \
   -postScript ExportC.java out/          # optional: dump all functions to C
@@ -75,8 +78,9 @@ python3 tools/gen_pspec.py  src/66207_regs.h "$LANG_DIR/oki66207.pspec"
 - **DD context** — the word(1)/byte(0) accumulator mode is a tracked SLEIGH
   context variable, because the same opcode changes length by mode (`0x86` is a
   3-byte `ADD` in word mode, a 2-byte `ADDB` in byte mode). `L`/word ops set DD=1,
-  `LB`/byte ops set DD=0. VCAL-driven DD changes can't be followed statically
-  (same limitation as `dasm662`).
+  `LB`/byte ops set DD=0. Ghidra cannot propagate a callee's DD change back to
+  its caller, so the `p28` variant models the stock P28 ABI guarantee that
+  `VCAL 1` returns in word mode. The generic variant makes no VCAL assumption.
 - **Postfix opcodes** — the disambiguating operation byte can follow the operand
   (e.g. `ADC A,N16[X1]` = `B0,NL,NH,92`); modeled with `;`-separated multi-token
   patterns.
@@ -117,8 +121,9 @@ python3 tools/gen_pspec.py  src/66207_regs.h "$LANG_DIR/oki66207.pspec"
   classification) decodes but has no p-code; it appears in neither the OEM P28 nor
   the D16Z6 ROM. `rN`/`erN` are modeled as fixed registers (the LRB-banked register
   file is not tracked), so byte ops on the accumulator can surface `extraout_AH`
-  artifacts; VCAL-driven DD changes aren't followed statically. Good enough for
-  reading and reasoning about the code, not a cycle-exact emulator.
+  artifacts; callee-driven DD changes outside a selected ROM-specific variant
+  cannot be recovered statically. Good enough for reading and reasoning about
+  the code, not a cycle-exact emulator.
 
 ## Validation
 

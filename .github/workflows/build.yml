@@ -70,10 +70,12 @@ jobs:
           LANG_DIR=~/ghidra/install/Ghidra/Processors/OKI66207/data/languages
           # sleigh can exit 0 while reporting errors, so scan its output too
           ~/ghidra/install/support/sleigh "$LANG_DIR/oki66207.slaspec" 2>&1 | tee /tmp/sleigh.log
+          ~/ghidra/install/support/sleigh "$LANG_DIR/oki66207_p28.slaspec" 2>&1 | tee -a /tmp/sleigh.log
           if grep -qE '^ERROR|No output produced' /tmp/sleigh.log; then
             echo "::error::SLEIGH compilation reported errors"; exit 1
           fi
           test -s "$LANG_DIR/oki66207.sla"
+          test -s "$LANG_DIR/oki66207_p28.sla"
 
       - name: Build a synthetic ROM
         run: |
@@ -88,6 +90,16 @@ jobs:
               0x57, 0x41, 0x00,        # MOV  LRB, #0x0041
               0x67, 0x34, 0x12,        # L    A, #0x1234   (3-byte: DD word mode)
               0x86, 0x01, 0x00,        # ADD  A, #0x0001   (3-byte, not 2-byte ADDB)
+              0x77, 0x01,              # LB   A, #0x01     (switch to DD byte mode)
+              0x11,                    # VCAL 1            (P28 service changes DD)
+              0x88,                    # ST   A, er0        (0x88 is STB A,r0 in byte mode)
+              0x53,                    # SLL  A             (0x53 is SLLB A in byte mode)
+              0xD4, 0x58,              # ST   A, off(0x58) (same bytes are STB in byte mode)
+              0xB5, 0xB0, 0xC2,        # CMP  A, 0x00b0   (word-only constructor)
+              0x77, 0x01,              # LB   A, #0x01     (switch to DD byte mode)
+              0x11,                    # VCAL 1            (P28 service changes DD)
+              0x62, 0x34, 0x12,        # MOV  DP, #0x1234  (does not change DD)
+              0xB2, 0xA2,              # SUB  A, [DP]      (word-only after neutral MOV)
               0x32, 0x38, 0x00,        # CAL  0x0038
               0x01,                    # RT
           ])
@@ -100,7 +112,7 @@ jobs:
           set -eux
           mkdir -p /tmp/proj          # analyzeHeadless requires an existing dir
           ~/ghidra/install/support/analyzeHeadless /tmp/proj smoke \
-            -import /tmp/smoke.bin -processor "OKI:66207:LE:16:default" \
+            -import /tmp/smoke.bin -processor "OKI:66207:LE:16:p28" \
             -scriptPath tools/ci -postScript SmokeTest.java 2>&1 | tee /tmp/headless.log
           grep -q 'SMOKE OK' /tmp/headless.log \
             || { echo "::error::smoke test failed"; exit 1; }
@@ -108,5 +120,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: oki66207-sla
-          path: ~/ghidra/install/Ghidra/Processors/OKI66207/data/languages/oki66207.sla
+          path: |
+            ~/ghidra/install/Ghidra/Processors/OKI66207/data/languages/oki66207.sla
+            ~/ghidra/install/Ghidra/Processors/OKI66207/data/languages/oki66207_p28.sla
           if-no-files-found: error

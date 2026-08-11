@@ -22,12 +22,12 @@ LANG=Ghidra/Processors/OKI66207/data/languages
 # 1. build the module
 python3 tools/gen_sleigh.py src/66207.op $LANG/oki66207.slaspec
 cp -r Ghidra/Processors/OKI66207 "$GHIDRA/Ghidra/Processors/"
-$GHIDRA/support/sleigh "$GHIDRA/Ghidra/Processors/OKI66207/$LANG/oki66207.slaspec" \
-  2>/dev/null || $GHIDRA/support/sleigh "$GHIDRA/Ghidra/Processors/OKI66207/data/languages/oki66207.slaspec"
+$GHIDRA/support/sleigh \
+  "$GHIDRA/Ghidra/Processors/OKI66207/data/languages/oki66207_p28.slaspec"
 
 # 2. import + analyze the raw ROM, seeding from the interrupt vector table
 $GHIDRA/support/analyzeHeadless /tmp/proj p28 \
-  -import P28.bin -processor "OKI:66207:LE:16:default" \
+  -import P28.bin -processor "OKI:66207:LE:16:p28" \
   -preScript Seed.java          # disassembles from the 28 vectors at 0x0000
 ```
 

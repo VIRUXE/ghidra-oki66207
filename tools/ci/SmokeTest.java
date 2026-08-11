@@ -1,7 +1,7 @@
 // CI smoke test: disassemble a synthetic ROM and assert the decoder produced
-// the expected instructions, DD tracking and a call reference.
+// the expected instructions, DD tracking/recovery and call references.
 // Run via: analyzeHeadless <proj> <name> -import smoke.bin
-//            -processor "OKI:66207:LE:16:default" -postScript SmokeTest.java
+//            -processor "OKI:66207:LE:16:p28" -postScript SmokeTest.java
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.listing.Instruction;
@@ -32,11 +32,14 @@ public class SmokeTest extends GhidraScript {
 
         StringBuilder seen = new StringBuilder();
         int n = 0;
-        boolean sawCall = false;
-        while (i != null && n < 8) {
-            seen.append(i.getMnemonicString()).append(' ');
+        boolean sawCalReference = false;
+        while (i != null && n < 16) {
+            String mnemonic = i.getMnemonicString();
+            seen.append(mnemonic).append(' ');
             for (Reference r : i.getReferencesFrom()) {
-                if (r.getReferenceType().isCall()) sawCall = true;
+                if (mnemonic.equals("CAL") && r.getReferenceType().isCall()) {
+                    sawCalReference = true;
+                }
             }
             i = i.getNext();
             n++;
@@ -50,8 +53,19 @@ public class SmokeTest extends GhidraScript {
         check(text.contains("L_A_imm"), "L A,#N16 decoded (67 34 12) - DD word mode");
         // 0x86 must be the 3-byte ADD here (word mode), not the 2-byte ADDB
         check(text.contains("ADD_A_imm"), "ADD A,#N16 decoded (86 01 00) - DD context");
+        check(text.contains("VCAL_1"), "VCAL 1 decoded");
+        // Stock P28 VCAL 1 returns in word mode, but Ghidra cannot propagate a
+        // callee's context change back to its caller. The P28 variant models the
+        // return ABI, including bytes that otherwise decode silently in either
+        // mode rather than failing as an unresolved constructor.
+        check(text.contains("ST_A_er0"), "0x88 decoded as word ST after VCAL 1");
+        check(text.contains("SLL_A"), "0x53 decoded as word SLL after VCAL 1");
+        check(text.contains("ST_A_off"), "0xd4 decoded as word ST after VCAL 1");
+        check(text.contains("CMP_A_zp"), "CMP A,N8 decoded after VCAL 1");
+        check(text.contains("SUB_A_DP"), "SUB A,[DP] decoded after neutral MOV");
+        check(text.contains("CAL"), "CAL decoded");
         check(text.contains("RT"), "RT decoded (01)");
-        check(sawCall, "CAL produced a call reference");
+        check(sawCalReference, "CAL produced a call reference");
 
         finish();
     }
