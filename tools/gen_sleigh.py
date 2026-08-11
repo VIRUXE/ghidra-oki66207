@@ -600,6 +600,12 @@ rel8: reloc  is srel   [ reloc = inst_next + srel; ]  { export *:2 reloc; }
 addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 '''
 
+def constructor_line(display, pattern, ctxset, body):
+    disp = display.replace('"', '')
+    if ctxset:
+        return ":%s is %s [ %s ] { %s }\n" % (disp, pattern, ctxset, body)
+    return ":%s is %s { %s }\n" % (disp, pattern, body)
+
 with open(OUT, "w") as f:
     f.write(HEADER)
     f.write("\n")
@@ -608,11 +614,17 @@ with open(OUT, "w") as f:
         if " " in display:
             mn, ops = display.split(None, 1)
             head = '%s^" "^%s' % ('"%s"' % mn, "")  # not used; keep simple below
-        # SLEIGH constructor line
-        disp = display.replace('"', '')
         # escape special: SLEIGH display is literal text; operands are symbol names
-        if ctxset:
-            f.write(":%s is %s [ %s ] { %s }\n" % (disp, pattern, ctxset, body))
+        if display == "VCAL_1":
+            # The stock P28's vector-1 interpolation service always returns in
+            # word mode. Other ROMs can assign a different service to VCAL 1,
+            # so only the P28 wrapper defines this context behavior.
+            f.write("@if defined(P28_VCAL1_DD)\n")
+            f.write(constructor_line(display, pattern,
+                                     "DD=1; globalset(inst_next,DD);", body))
+            f.write("@else\n")
+            f.write(constructor_line(display, pattern, ctxset, body))
+            f.write("@endif\n")
         else:
-            f.write(":%s is %s { %s }\n" % (disp, pattern, body))
+            f.write(constructor_line(display, pattern, ctxset, body))
 sys.stderr.write("wrote %s\n" % OUT)

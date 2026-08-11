@@ -1,0 +1,3 @@
+# Stock Honda P28 variant: VCAL 1 returns a word and leaves DD=1.
+@define P28_VCAL1_DD "1"
+@include "oki66207.slaspec"

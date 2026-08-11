@@ -11,4 +11,15 @@
     <description>OKI 66201/66207/66301 16-bit MCU (Honda ECU)</description>
     <compiler name="default" spec="oki66207.cspec" id="default"/>
   </language>
+  <language processor="OKI66207"
+            endian="little"
+            size="16"
+            variant="p28"
+            version="1.0"
+            slafile="oki66207_p28.sla"
+            processorspec="oki66207.pspec"
+            id="OKI:66207:LE:16:p28">
+    <description>OKI 66207 16-bit MCU (stock Honda P28 VCAL ABI)</description>
+    <compiler name="default" spec="oki66207.cspec" id="default"/>
+  </language>
 </language_definitions>

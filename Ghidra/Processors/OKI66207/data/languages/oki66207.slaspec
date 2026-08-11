@@ -2478,7 +2478,11 @@ addr16: reloc is waddr [ reloc = waddr + 0; ]             { export *:2 reloc; }
 :TBR_n_X1 W1 is L0=0xC0 ; W1 ; L2=0x13 { local ea0:2 = (W1 + X1); local _sh:1 = AL & 7; local _m:1 = 1 << _sh; ZF = (*[DATA]:1 ea0 & _m) == 0; }
 :TBR_n_X2 W1 is L0=0xC1 ; W1 ; L2=0x13 { local ea0:2 = (W1 + X2); local _sh:1 = AL & 7; local _m:1 = 1 << _sh; ZF = (*[DATA]:1 ea0 & _m) == 0; }
 :VCAL_0 is L0=0x10 { *[DATA]:2 SSP = inst_next; SSP = SSP - 2; local p:2 = *:2 0x0028:2; call [p]; }
+@if defined(P28_VCAL1_DD)
+:VCAL_1 is L0=0x11 [ DD=1; globalset(inst_next,DD); ] { *[DATA]:2 SSP = inst_next; SSP = SSP - 2; local p:2 = *:2 0x002a:2; call [p]; }
+@else
 :VCAL_1 is L0=0x11 { *[DATA]:2 SSP = inst_next; SSP = SSP - 2; local p:2 = *:2 0x002a:2; call [p]; }
+@endif
 :VCAL_2 is L0=0x12 { *[DATA]:2 SSP = inst_next; SSP = SSP - 2; local p:2 = *:2 0x002c:2; call [p]; }
 :VCAL_3 is L0=0x13 { *[DATA]:2 SSP = inst_next; SSP = SSP - 2; local p:2 = *:2 0x002e:2; call [p]; }
 :VCAL_4 is L0=0x14 { *[DATA]:2 SSP = inst_next; SSP = SSP - 2; local p:2 = *:2 0x0030:2; call [p]; }
